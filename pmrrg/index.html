@@ -68,7 +68,7 @@ textarea,select{background:var(--bg);color:var(--txt);border:1px solid var(--bdr
 
 <section id="chirp-wrap" class="panel" style="display:none;">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <strong style="color:var(--warn);">NORTH ISLAND FREQUENCY & REPEATER DIRECTORY (Click any row to load TX)</strong>
+    <strong style="color:var(--warn);">NORTH ISLAND FREQUENCY & REPEATER DIRECTORY <span style="font-weight:normal;color:var(--mut);font-size:12.5px;">(Click any row to load TX — or download the ready-to-flash CHIRP CSV for Baofeng, TYT, Yaesu & Kenwood handhelds)</span></strong>
     <div style="display:flex;gap:8px;align-items:center;"><input id="chirp-filter" oninput="filterChirp()" placeholder="Filter channel or freq..." style="padding:5px 8px;background:var(--elev);color:var(--txt);border:1px solid var(--bdr);border-radius:6px;"><button class="btn btn-alt" onclick="downloadChirpCsv()" style="padding:5px 10px;font-size:13px;">⬇ Download CHIRP CSV</button></div>
   </div>
   <div style="max-height:240px;overflow-y:auto;">
