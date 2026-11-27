@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radio HAT — Off-Grid RF, CHIRP Table &amp; Antenna Craft | wan0.fyi</title>
+<style>
+@font-face{font-family:"Quicksand";src:url("fonts/Quicksand-Bold.ttf");font-weight:700;}
+@font-face{font-family:"Quicksand";src:url("fonts/Quicksand-Regular.ttf");font-weight:400;}
+:root{--bg:#f6f8f7;--surface:#ffffff;--surface-alt:#eef3f1;--text:#182421;--muted:#4a5d57;--accent:#2b6353;--border:#d2ddd9;}
+html[data-theme="dark"]{--bg:#0f161a;--surface:#162127;--surface-alt:#1c2a32;--text:#e8dec8;--muted:#b4c4cb;--accent:#5c8a7d;--border:#2a3c46;}
+*{box-sizing:border-box;font-family:"Quicksand","Segoe UI",sans-serif;}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.6;}
+.wrap{max-width:1040px;margin:0 auto;padding:20px;}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;}
+table{width:100%;border-collapse:collapse;font-family:"DejaVu Sans Mono",monospace;font-size:.88rem;}
+th,td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:left;}
+th{background:var(--surface-alt);}
+.btn{padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-weight:700;cursor:pointer;text-decoration:none;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><strong>RADIO &amp; HARDWARE HAT</strong> // Off-Grid RF &amp; North Island Channel Matrix</div>
+    <div style="display:flex;gap:10px;">
+      <a class="btn" href="index.html">&larr; wan0.fyi Home</a>
+      <a class="btn" href="https://pmrrg.wan0.fyi">PMRRG Ops Node</a>
+      <button class="btn" onclick="toggleTheme()">Dark / Light</button>
+    </div>
+  </header>
+
+  <section class="card">
+    <h2>North Island Emergency &amp; Working Frequency Table</h2>
+    <p>Keep VHF Channel 16 (156.800 MHz) strictly clear for distress and initial hailing. Unplug unused handheld microphones so stuck keys never jam the distress frequency.</p>
+    <table>
+      <thead><tr><th>CH</th><th>LABEL</th><th>FREQ (MHz)</th><th>ROLE &amp; DISCIPLINE</th></tr></thead>
+      <tbody>
+        <tr><td>FRS 1</td><td>PUBLIC-1</td><td>462.5625</td><td>Primary 2W Public Emergency Bulletin (Anonymous Receive)</td></tr>
+        <tr><td>FRS 2–7</td><td>LOCAL-2..7</td><td>462.5875–462.7125</td><td>Neighbourhood &amp; Upland Muster Check-In Channels</td></tr>
+        <tr><td>MAR 16</td><td>DISTRESS</td><td>156.8000</td><td>Maritime Distress, Safety &amp; Calling Only (Listen Only)</td></tr>
+        <tr><td>MAR 06</td><td>SAFETY</td><td>156.3000</td><td>Inter-Ship Safety, Floatplane &amp; Water Taxi Coordination</td></tr>
+        <tr><td>MAR 66A</td><td>HARBOUR</td><td>156.3250</td><td>Port McNeill Harbour &amp; Marina Operations</td></tr>
+        <tr><td>MAR 68</td><td>WORK-68</td><td>156.4250</td><td>Non-Commercial Marine Working Channel</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Field Hardware Notes: Masthead FRS &amp; 12 AWG PVC J-Pole</h2>
+    <ul>
+      <li><strong>Zero-Coax Masthead Box:</strong> Because certified ISED RSS-210 FRS radios use fixed antennas, mounting the whole weather-sealed transceiver at the top of the mast with UV-rated zip ties and running DC power + audio lines down eliminates 462 MHz coax loss.</li>
+      <li><strong>Battery Eliminator &amp; Audio Isolator:</strong> Remove the rear battery backplate to snap in a regulated 12V-to-battery-eliminator adapter, and place a ground-loop audio isolator inline to prevent generator hum.</li>
+      <li><strong>12 AWG Insulated PVC J-Pole:</strong> Mount the dedicated RTL-SDR receive J-pole on its own non-conductive PVC stick clear of commercial tower steel to monitor VHF marine and harbour traffic without front-end overload.</li>
+    </ul>
+  </section>
+</div>
+<script>
+function toggleTheme(){
+  const next = (document.documentElement.getAttribute("data-theme")==="dark") ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("wan0_theme", next);
+}
+document.documentElement.setAttribute("data-theme", localStorage.getItem("wan0_theme") || "light");
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<script src="wan0_voice.js"></script>
+</body>
+</html>

@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAN0.FYI // Regional EOC &amp; Response Hub Directory</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --alt:#1f2630; --border:#30363d; --amber:#ffb300; --cyan:#4dd0e1; --green:#3fb950; --text:#e6edf3; --muted:#9ea7b3; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+  header { background:var(--card); border-bottom:1px solid var(--border); padding:24px 20px; text-align:center; }
+  .tag { display:inline-block; font-family:monospace; font-size:12px; color:var(--amber); border:1px solid #4d3800; background:#1f1805; padding:3px 9px; border-radius:4px; margin-bottom:10px; }
+  h1, h2 { font-family: 'Quicksand', system-ui, sans-serif; }
+  h1 { margin:0 0 6px; font-size:24px; color:#fff; }
+  .sub { max-width:720px; margin:0 auto 14px; color:var(--muted); font-size:14px; }
+  a.btn { display:inline-block; background:var(--alt); color:var(--cyan); border:1px solid #2b4c59; padding:8px 14px; border-radius:5px; text-decoration:none; font-size:13px; font-weight:600; margin:3px; }
+  a.btn.pri { background:var(--amber); color:#111; border-color:var(--amber); }
+  main { max-width:1040px; margin:24px auto; padding:0 16px; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:18px; margin-bottom:20px; overflow-x:auto; }
+  h2 { margin:0 0 10px; font-size:16px; color:var(--amber); text-transform:uppercase; letter-spacing:0.5px; }
+  table { width:100%; border-collapse:collapse; font-size:13.5px; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-size:11.5px; text-transform:uppercase; }
+  .hub-link { font-family:monospace; color:var(--cyan); font-weight:700; text-decoration:none; }
+  .hub-link:hover { color:var(--amber); text-decoration:underline; }
+  .status { display:inline-block; font-family:monospace; font-size:11px; padding:2px 7px; border-radius:4px; background:rgba(63,185,80,0.15); color:var(--green); border:1px solid var(--green); }
+  .note { font-size:13px; color:var(--muted); background:var(--alt); border:1px solid var(--border); border-radius:6px; padding:12px; }
+  footer { text-align:center; padding:20px; border-top:1px solid var(--border); color:var(--muted); font-size:12.5px; }
+</style>
+</head>
+<body>
+<header>
+  <div class="tag">REGIONAL RESPONSE MATRIX // NORTH ISLAND &amp; MOUNT WADDINGTON</div>
+  <h1>WAN0.FYI // Regional EOC &amp; Hub Directory</h1>
+  <p class="sub">Hand-maintainable directory of active municipal EOC hubs, grassroots HAT training nodes, local FRS/VHF channels, operator IDs, and direct contact lines.</p>
+  <div>
+    <a class="btn" href="index.html">← Matrix Home</a>
+    <a class="btn pri" href="index.html">Open Radio Intake Desk</a>
+  </div>
+</header>
+<main>
+  <div class="card">
+    <h2>Active North Island Subdomain Hubs</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Hub / Subdomain</th>
+          <th>Jurisdiction &amp; Coverage</th>
+          <th>Primary FRS / VHF Channels</th>
+          <th>Operator ID &amp; Phone</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- COPY ANY <tr> BLOCK BELOW TO ADD A NEW TOWN OR EOC MEMBER -->
+        <tr>
+          <td><a class="hub-link" href="https://wan0.fyi">pmrrg.wan0.fyi</a><br><span style="color:var(--muted);font-size:12px;">PMRRG Training &amp; Relay</span></td>
+          <td>Port McNeill Regional Resource Group<br><span style="color:var(--muted);font-size:12px;">HAT 65% Intake &amp; Seed Bank Hub</span></td>
+          <td>FRS CH 09 (0.5W) Mine Rd<br>FRS CH 02 (2.0W) Bowl / VHF 16</td>
+          <td>ID: <strong>PMRRG-01</strong><br>Tel: <em>(Add local desk #)</em></td>
+          <td><span class="status">UP &amp; ON</span></td>
+        </tr>
+        <tr>
+          <td><a class="hub-link" href="https://wan0.fyi">portmcneill.wan0.fyi</a><br><span style="color:var(--muted);font-size:12px;">Town of Port McNeill</span></td>
+          <td>Municipal EOC &amp; Downtown Bowl<br><span style="color:var(--muted);font-size:12px;">Waterfront, Airport Corridor</span></td>
+          <td>FRS CH 02 (2.0W) Bowl<br>Official EOC VHF / UHF</td>
+          <td>ID: <strong>EOC-PMC</strong><br>Tel: <em>(250) 956-3111</em></td>
+          <td><span class="status">STANDBY</span></td>
+        </tr>
+        <tr>
+          <td><a class="hub-link" href="https://wan0.fyi">porthardy.wan0.fyi</a><br><span style="color:var(--muted);font-size:12px;">District of Port Hardy</span></td>
+          <td>North Tip Municipal EOC &amp; PHRRG<br><span style="color:var(--muted);font-size:12px;">Hardy Bay, Bear Cove, Airport</span></td>
+          <td>FRS CH 04 (2.0W) / CH 10 (0.5W)<br>Marine VHF Ch 16 / LADD 2</td>
+          <td>ID: <strong>EOC-PHD</strong><br>Tel: <em>(250) 949-6665</em></td>
+          <td><span class="status">STANDBY</span></td>
+        </tr>
+        <tr>
+          <td><a class="hub-link" href="https://wan0.fyi">portalice.wan0.fyi</a><br><span style="color:var(--muted);font-size:12px;">Village of Port Alice</span></td>
+          <td>Neroutsos Inlet Municipal EOC<br><span style="color:var(--muted);font-size:12px;">Townsite &amp; Inlet Corridor</span></td>
+          <td>FRS CH 05 (2.0W) / CH 11 (0.5W)<br>Marine VHF Ch 16 / 06</td>
+          <td>ID: <strong>EOC-PAL</strong><br>Tel: <em>(250) 284-3391</em></td>
+          <td><span class="status">STANDBY</span></td>
+        </tr>
+        <tr>
+          <td><a class="hub-link" href="https://wan0.fyi">rdmw.wan0.fyi</a><br><span style="color:var(--muted);font-size:12px;">Mount Waddington RD</span></td>
+          <td>Electoral Areas A, B, C &amp; D<br><span style="color:var(--muted);font-size:12px;">Hyde Creek, Cluxewe, Telegraph Cove</span></td>
+          <td>FRS CH 12 (0.5W) Hyde Creek<br>FRS CH 07 (2.0W) Telegraph Cove</td>
+          <td>ID: <strong>EOC-RDMW</strong><br>Tel: <em>(250) 956-3301</em></td>
+          <td><span class="status">STANDBY</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+  <div class="note">
+    <strong>Self-Hosted &amp; Member Maintenance Note:</strong> Every hub runs the exact same flat-rate WAN0.FYI package. To add a new town, fire hall, or prepper relay node, copy any <code>&lt;tr&gt;</code> row in <code>eoc_directory.html</code> and point your subdomain or local host to your bench box.
+  </div>
+</main>
+<footer>WAN0.FYI • Regional EOC &amp; HAT Directory • Unceded Kwakwaka'wakw Territory</footer>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<script src="wan0_voice.js"></script>
+</body>
+</html>

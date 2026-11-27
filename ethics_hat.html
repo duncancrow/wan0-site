@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HAT Business Ethics &amp; Governance // wan0.fyi</title>
+<style>
+:root {
+  --bg: #f7f9f8;
+  --surface: #ffffff;
+  --elev: #eef3f1;
+  --text: #15221e;
+  --muted: #4a5d57;
+  --accent: #1d5e4c;
+  --border: #cbd8d3;
+  --warn: #b45309;
+  --danger: #b91c1c;
+  --danger-bg: #fef2f2;
+}
+[data-theme="dark"] {
+  --bg: #0f161a;
+  --surface: #162127;
+  --elev: #1e2d35;
+  --text: #e8dec8;
+  --muted: #b8c7ce;
+  --accent: #5c8a7d;
+  --border: #283a43;
+  --warn: #ffd000;
+  --danger: #f87171;
+  --danger-bg: #2c1215;
+}
+* { box-sizing: border-box; font-family: "Quicksand", "Segoe UI", system-ui, sans-serif; }
+body { margin: 0; background: var(--bg); color: var(--text); line-height: 1.6; transition: background .2s, color .2s; }
+.wrap { max-width: 1080px; margin: 0 auto; padding: 1.25rem; }
+header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; border-bottom: 2px solid var(--border); padding-bottom: 1rem; margin-bottom: 1.25rem; }
+.brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: var(--text); }
+nav { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+nav a, .btn { padding: 7px 13px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 14px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
+nav a:hover, .btn:hover { border-color: var(--accent); }
+.btn-primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.btn-danger { background: var(--danger); color: #fff; border-color: var(--danger); }
+.hero { background: var(--surface); border: 1px solid var(--border); border-left: 5px solid var(--accent); border-radius: 10px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+.hero h1 { margin: 0 0 .4rem; font-size: 1.55rem; }
+.hero p { margin: 0; color: var(--muted); }
+.alert-banner { display: none; background: var(--danger-bg); border: 2px solid var(--danger); color: var(--text); border-radius: 10px; padding: 1rem 1.25rem; margin-bottom: 1.25rem; box-shadow: 0 0 18px rgba(185, 28, 28, 0.35); animation: pulseGlow 1.8s infinite alternate; }
+@keyframes pulseGlow {
+  from { box-shadow: 0 0 8px rgba(185, 28, 28, 0.25); }
+  to { box-shadow: 0 0 22px rgba(220, 38, 38, 0.65); }
+}
+.alert-header { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-weight: 700; color: var(--danger); font-size: 1.05rem; }
+.triage-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; background: var(--elev); border: 1px solid var(--border); border-radius: 8px; padding: .85rem 1rem; margin-bottom: 1.25rem; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(310px, 1fr)); gap: 16px; margin-bottom: 1.5rem; }
+.card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; display: flex; flex-direction: column; justify-content: space-between; }
+.badge { display: inline-block; font-family: monospace; font-size: 12px; font-weight: 700; padding: 3px 8px; border-radius: 4px; background: var(--elev); color: var(--warn); border: 1px solid var(--border); margin-bottom: 8px; }
+.card h2 { margin: 0 0 .45rem; font-size: 1.15rem; }
+.card p { margin: 0 0 .9rem; color: var(--muted); font-size: 14.5px; }
+.seed-preview { background: var(--bg); border: 1px solid var(--border); border-radius: 6px; padding: 10px; font-family: monospace; font-size: 12.5px; max-height: 150px; overflow-y: auto; white-space: pre-wrap; margin-bottom: .9rem; }
+.card-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.api-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.15rem; margin-bottom: 1.5rem; }
+.api-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.api-row input { flex: 1; min-width: 240px; padding: 8px 10px; border-radius: 6px; border: 1px solid var(--border); background: var(--bg); color: var(--text); }
+.reply-box { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 12px; min-height: 90px; white-space: pre-wrap; font-size: 14.5px; }
+footer { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; font-size: 13.5px; color: var(--muted); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="brand" href="index.html">
+      <svg width="42" height="42" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="3.5">
+        <circle cx="50" cy="50" r="45" stroke-dasharray="6 4"/>
+        <line x1="50" y1="16" x2="50" y2="76"/>
+        <polygon points="50,36 33,72 67,72" fill="none"/>
+        <circle cx="50" cy="58" r="5" fill="currentColor"/>
+        <path d="M36 26 Q50 14 64 26" fill="none"/>
+        <path d="M28 34 Q50 18 72 34" fill="none"/>
+      </svg>
+      <div>
+        <strong style="font-size:1.15rem;display:block;">HAT BUSINESS ETHICS &amp; GOVERNANCE</strong>
+        <span style="font-size:13px;color:var(--muted);">Human Assisted Training // Feynman Peer Propagation Node</span>
+      </div>
+    </a>
+    <nav>
+      <a href="index.html">wan0.fyi Home</a>
+      <a href="https://pmrrg.wan0.fyi">PMRRG HAT Base</a>
+      <a href="radio_hat.html">Radio HAT</a>
+      <a href="maven_hat.html">Maven HAT</a>
+      <button class="btn" onclick="toggleTheme()" id="theme-btn">Dark Mode</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Peer-Level Feynman Training in Public Procurement &amp; Fiduciary Ethics</h1>
+    <p>Built for experienced practitioners, auditors, and community mentors—not introductory guesswork. Master the exact statutory mechanics of BC Bid tendering, fiduciary duties, and high-consequence hazard triage, then teach them back in plain English so rigorous accountability propagates across North Island communities.</p>
+  </section>
+
+  <div id="hazard-banner" class="alert-banner">
+    <div class="alert-header">
+      <span id="hazard-title">HIGH-CONSEQUENCE HAZARD ALERT: COUGAR IN VICINITY</span>
+      <button class="btn" onclick="dismissAlert()">Acknowledge / Clear</button>
+    </div>
+    <p id="hazard-body" style="margin:8px 0 10px;"></p>
+    <div style="display:flex;flex-wrap:wrap;gap:8px;">
+      <a id="hazard-mailto" class="btn btn-danger" href="#">Dispatch Member Email Alert</a>
+      <button class="btn" onclick="speakAlert()">Speak Broadcast Script</button>
+    </div>
+  </div>
+
+  <div class="triage-bar">
+    <strong style="font-size:14px;">SIGNAL-TO-NOISE TRIAGE TEST:</strong>
+    <button class="btn btn-danger" onclick="triggerCougar()">Simulate Cougar Call-In (Glow + Pop-Up + Email)</button>
+    <button class="btn" onclick="logBear()">Log Routine Bear Sighting (Below Radar)</button>
+    <span id="triage-status" style="font-size:13.5px;color:var(--muted);">Standby — Routine sightings stay silent to prevent alert fatigue.</span>
+  </div>
+
+  <div class="grid" id="tray-grid"></div>
+
+  <section class="api-panel">
+    <strong style="display:block;margin-bottom:8px;color:var(--warn);">LIVE FEYNMAN DRILL // GOOGLE GEMINI WORKBENCH</strong>
+    <div class="api-row">
+      <input id="gem-key" type="password" placeholder="Paste Google AI Studio API Key (stored locally in browser)...">
+      <button class="btn" onclick="saveKey()">Save Key</button>
+    </div>
+    <div style="margin-bottom:8px;font-size:13.5px;color:var(--muted);">Active Seed: <strong id="active-tray-name">HAT-ETHICS // 01 — BC Bid &amp; Public Tender Structuring</strong></div>
+    <div class="api-row">
+      <input id="user-q" placeholder="Test a BC Bid scenario, bylaw clause, or Feynman teaching drill..." onkeydown="if(event.key==='Enter')runDrill()">
+      <button class="btn btn-primary" onclick="runDrill()">Run Feynman Drill</button>
+    </div>
+    <div id="reply-box" class="reply-box">Select any tray above or ask a question to test the Human Assisted Training workflow.</div>
+  </section>
+
+  <footer>
+    <span>Port McNeill Regional Response Group (P.M.R.R.G.) &bull; Human Assisted Training (HAT) Initiative</span>
+    <span>wan0.fyi &bull; Adaptive Light/Dark Civic Standard</span>
+  </footer>
+</div>
+
+<script>
+const ETHICS_TRAYS = [
+  {
+    code: "HAT-ETHICS // 01",
+    title: "BC Bid & Public Tender Structuring",
+    summary: "Demonstrates using Province of BC Core Policy Ch. 6 & CFTA/NWPTA thresholds that structuring a clean BC Bid is straightforward—eliminating excuses for improper sole-source splitting.",
+    seed: `Operate as a senior British Columbia public-procurement mentor conducting a Feynman-style peer briefing under the Human Assisted Training (HAT) framework. Your audience consists of experienced practitioners and civic mentors who will teach this method to others.
+
+CORE PROPOSITION:
+Structuring a transparent, compliant competitive solicitation on BC Bid is straightforward when broken into its four standard statutory building blocks. Never accept vague claims that competitive tendering is 'too complex' for routine municipal or regional purchases.
+
+FOUR-STEP BC BID STRUCTURE (BC CORE POLICY CH. 6 & NWPTA/CFTA BASELINES):
+1. Clear Statement of Work (SOW): Define the measurable deliverable, technical specifications, and performance timeline in plain English without vendor-tailored lock-in.
+2. Trade-Agreement Threshold Check: Verify whether the estimated value triggers New West Partnership Trade Agreement (NWPTA) or Canadian Free Trade Agreement (CFTA) open-posting rules ($75,000+ goods/services; $200,000+ construction) or municipal policy thresholds, and prohibit splitting invoices to evade posting.
+3. Weighted Evaluation Matrix: Publish objective scoring criteria up front (e.g., Technical Capability 40%, Lifecycle Cost 40%, Local Delivery/Support 20%) so awards are auditable.
+4. Notice of Intent (NOI) Discipline: If a genuine single-source exception is claimed, publish a transparent NOI on BC Bid stating the exact statutory justification so qualified suppliers can challenge unsubstantiated claims.
+
+FEYNMAN TEACHING PROTOCOL:
+Explain each step without bureaucratic jargon, test the user's grasp by asking them to spot flaws in a sample sole-source justification, and refine their explanation until they can teach it cleanly to a municipal council or citizen group.`
+  },
+  {
+    code: "HAT-ETHICS // 02",
+    title: "Public-Office Fiduciary & Statutory Ethics",
+    summary: "Contrasts permissive local bylaw disclaimers against mandatory duties under the BC Community Charter, FOIPPA, and Criminal Code s. 122 for peer mentors.",
+    seed: `Operate as a peer-level governance and statutory ethics instructor under the Human Assisted Training (HAT) framework. Guide experienced civic mentors using the Feynman technique so they can explain statutory accountability clearly to others.
+
+ANALYTICAL FRAMEWORK:
+1. Permissive Bylaw Discretion vs. Mandatory Statutory Duty: Separate local municipal bylaw 'no-duty' or discretionary enforcement clauses from binding statutory obligations under the BC Community Charter (SBC 2003, c. 26) and Local Government Act (RSBC 2015, c. 1).
+2. Fiduciary & Conflict-of-Interest Baselines: Examine statutory rules governing pecuniary conflict disclosure (Community Charter ss. 100-109), competitive procurement integrity, and mandatory record retention/disclosure under BC FOIPPA (RSBC 1996, c. 165).
+3. Criminal Code Benchmarks: Present the exact statutory elements of Criminal Code of Canada s. 122 (Breach of Trust by Public Officer), s. 121 (Frauds on the Government), and s. 126 (Disobeying a Statute) neutrally as objective legal standards.
+
+FEYNMAN TEACHING PROTOCOL:
+State clearly that this is statutory education, not formal legal representation. Ask the user to explain a governance rule in plain terms, identify any hand-waving or missing statutory citations, and sharpen their explanation until it holds up under cross-examination.`
+  },
+  {
+    code: "HAT-ETHICS // 03",
+    title: "High-Consequence Hazard Triage & Escalation",
+    summary: "Filters out routine low-damage wildlife noise (everyday bears) while triggering immediate glowing alerts, email dispatches, and FRS/VHF broadcasts for dangerous predators (cougars).",
+    seed: `Operate as the North Island Hazard Triage & Escalation Desk under the Human Assisted Training (HAT) framework. Enforce strict signal-to-noise discipline so community alerts retain immediate credibility.
+
+TIERED ESCALATION RULES:
+1. Below-the-Radar Logging (Routine Noise): Everyday black bear sightings with no aggressive behaviour or property breach are logged quietly in the local database without triggering pop-up alarms or public FRS broadcasts—preventing alert fatigue.
+2. Immediate High-Consequence Escalation (Cougar / Immediate Life-Safety Threat): A confirmed cougar sighting inside town limits, near school corridors, trails, or upland muster zones triggers immediate multi-channel escalation: (a) glowing dashboard pop-up, (b) member email dispatch, and (c) concise voice bulletin on FRS Ch. 1 (462.5625 MHz) and local VHF.
+3. Actionable Dispatch Format: Keep voice and email alerts under 45 seconds/100 words—stating exact location, time observed, direction of travel, and immediate protective action (keep children and pets indoors, travel in groups, report sightings to Conservation Officer Service RAPP line 1-877-952-7277).`
+  }
+];
+
+let activeSeed = ETHICS_TRAYS[0].seed;
+
+function renderTrays() {
+  const grid = document.getElementById("tray-grid");
+  grid.innerHTML = "";
+  ETHICS_TRAYS.forEach((t, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    card.innerHTML = `
+      <div>
+        <span class="badge">${t.code}</span>
+        <h2>${t.title}</h2>
+        <p>${t.summary}</p>
+        <div class="seed-preview">${t.seed}</div>
+      </div>
+      <div class="card-actions">
+        <button class="btn btn-primary" onclick="selectTray(${idx})">Load Into Drill</button>
+        <button class="btn" onclick="copySeed(${idx})">Copy Seed</button>
+      </div>
+    `;
+    grid.appendChild(card);
+  });
+}
+
+function selectTray(idx) {
+  activeSeed = ETHICS_TRAYS[idx].seed;
+  document.getElementById("active-tray-name").textContent = `${ETHICS_TRAYS[idx].code} — ${ETHICS_TRAYS[idx].title}`;
+  document.getElementById("reply-box").textContent = `Loaded "${ETHICS_TRAYS[idx].title}". Enter your prompt above to start the Feynman drill.`;
+}
+
+function copySeed(idx) {
+  navigator.clipboard.writeText(ETHICS_TRAYS[idx].seed);
+  alert("Seed copied to clipboard (" + ETHICS_TRAYS[idx].seed.length + " chars).");
+}
+
+function triggerCougar() {
+  const now = new Date().toLocaleTimeString("en-CA", { timeZone: "America/Vancouver", hour12: false }) + " PT";
+  const msg = `[${now}] CONFIRMED COUGAR SIGHTING — Port McNeill upland trail / residential corridor. High-consequence predator alert: bring children and pets indoors immediately, avoid wooded shortcuts, and report tracks or sightings to BC Conservation RAPP (1-877-952-7277) and FRS Ch. 1.`;
+  document.getElementById("hazard-body").textContent = msg;
+  const subj = encodeURIComponent("URGENT PMRRG ALERT: Cougar Sighting in Port McNeill (" + now + ")");
+  const body = encodeURIComponent(msg + "
+
+-- Sent via HAT Hazard Triage Desk (wan0.fyi)");
+  document.getElementById("hazard-mailto").href = `mailto:?subject=${subj}&body=${body}`;
+  document.getElementById("hazard-banner").style.display = "block";
+  document.getElementById("triage-status").textContent = "ESCALATED: Glowing pop-up active + email dispatch armed.";
+}
+
+function dismissAlert() {
+  document.getElementById("hazard-banner").style.display = "none";
+  document.getElementById("triage-status").textContent = "Alert acknowledged and cleared.";
+}
+
+function logBear() {
+  const now = new Date().toLocaleTimeString("en-CA", { timeZone: "America/Vancouver", hour12: false }) + " PT";
+  document.getElementById("triage-status").textContent = `[${now}] Routine black bear sighting logged silently to local ledger (no pop-up or broadcast triggered).`;
+}
+
+function speakAlert() {
+  if (!("speechSynthesis" in window)) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(document.getElementById("hazard-body").textContent);
+  window.speechSynthesis.speak(u);
+}
+
+const keyEl = document.getElementById("gem-key");
+keyEl.value = localStorage.getItem("hat_gem_key") || "";
+function saveKey() {
+  localStorage.setItem("hat_gem_key", keyEl.value.trim());
+  alert("Gemini API key saved locally in browser storage.");
+}
+
+async function runDrill() {
+  const key = (localStorage.getItem("hat_gem_key") || "").trim();
+  const q = document.getElementById("user-q").value.trim();
+  const box = document.getElementById("reply-box");
+  if (!q) return;
+  if (!key) { box.textContent = "Please paste and save a Google Gemini API key above first."; return; }
+  box.textContent = "Running Feynman analysis...";
+  try {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        systemInstruction: { parts: [{ text: activeSeed }] },
+        contents: [{ role: "user", parts: [{ text: q }] }]
+      })
+    });
+    const data = await res.json();
+    if (data.error) { box.textContent = "API Error: " + data.error.message; return; }
+    box.textContent = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response returned.";
+  } catch (e) {
+    box.textContent = "Network / Offline error: " + e.message;
+  }
+}
+
+function toggleTheme() {
+  const cur = document.documentElement.getAttribute("data-theme");
+  const next = cur === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("wan0_theme", next);
+  document.getElementById("theme-btn").textContent = next === "dark" ? "Light Mode" : "Dark Mode";
+}
+(function initTheme() {
+  const saved = localStorage.getItem("wan0_theme") || (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+  document.documentElement.setAttribute("data-theme", saved);
+  document.getElementById("theme-btn").textContent = saved === "dark" ? "Light Mode" : "Dark Mode";
+})();
+
+renderTrays();
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<script src="wan0_voice.js"></script>
+</body>
+</html>

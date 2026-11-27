@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.json">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Maven HAT — Mechanistic Physiology &amp; Northern Craft | wan0.fyi</title>
+<style>
+@font-face{font-family:"Quicksand";src:url("fonts/Quicksand-Bold.ttf");font-weight:700;}
+@font-face{font-family:"Quicksand";src:url("fonts/Quicksand-Regular.ttf");font-weight:400;}
+:root{--bg:#f6f8f7;--surface:#ffffff;--surface-alt:#eef3f1;--text:#182421;--muted:#4a5d57;--accent:#2b6353;--border:#d2ddd9;}
+html[data-theme="dark"]{--bg:#0f161a;--surface:#162127;--surface-alt:#1c2a32;--text:#e8dec8;--muted:#b4c4cb;--accent:#5c8a7d;--border:#2a3c46;}
+*{box-sizing:border-box;font-family:"Quicksand","Segoe UI",sans-serif;}
+body{margin:0;background:var(--bg);color:var(--text);line-height:1.65;}
+.wrap{max-width:1040px;margin:0 auto;padding:20px;}
+header{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--border);padding-bottom:14px;margin-bottom:22px;flex-wrap:wrap;gap:10px;}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px;margin-bottom:20px;}
+.btn{padding:6px 12px;border-radius:6px;border:1px solid var(--border);background:var(--surface-alt);color:var(--text);font-weight:700;cursor:pointer;text-decoration:none;font-size:0.9rem;display:inline-flex;align-items:center;gap:5px;}
+.btn-accent{background:var(--accent);color:#fff;border-color:var(--accent);}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:12px;border-top:1px dashed var(--border);align-items:center;}
+.tag{font-size:0.78rem;padding:2px 8px;border-radius:999px;background:var(--surface-alt);color:var(--muted);border:1px solid var(--border);}
+#toast{position:fixed;bottom:18px;right:18px;background:var(--accent);color:#fff;padding:10px 16px;border-radius:8px;font-weight:700;display:none;z-index:99;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div><strong>MAVEN HEALTH &amp; CRAFT HAT</strong> // First-Principles Physiology &amp; Boreal Rigor</div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn" href="index.html">&larr; wan0.fyi Home</a>
+      <a class="btn btn-accent" href="/matrix">Seed Tray Matrix</a>
+      <a class="btn" href="pmrrg/index.html">PMRRG Field Index</a>
+      <a class="btn" href="https://wan0.fyi">PMRRG Ops Node</a>
+      <button class="btn" onclick="toggleTheme()">Dark / Light</button>
+    </div>
+  </header>
+  <section class="card" data-tray="maven-tension" data-title="Threshold Tension &amp; Isometric Mechanotransduction">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2 style="margin:0;">1. Threshold Tension vs. The Sedentary Cascade</h2>
+      <span class="tag">Seed Tray: MAVEN-01</span>
+    </div>
+    <p>Low-tension daily movement noise does not signal DNA to preserve lean tissue or bone density past age 70. Brief, high-tension isometric squeezes (such as wall sits and 10-second maximal holds) generate piezoelectric bone charges and counter the sedentary drop in Growth Hormone and intracellular Glutathione.</p>
+    <div class="actions">
+      <button class="btn btn-accent" onclick="feedTray(this)">+ Feed Seed Tray</button>
+      <button class="btn" onclick="copySeed(this)">&#128203; Copy &le;2000-Char Seed</button>
+      <a class="btn" href="index.html?view=guides">Related: Off-Grid Readiness Guides</a>
+      <a class="btn" href="pmrrg/index.html">Explore 37 Field Trays &rarr;</a>
+    </div>
+  </section>
+
+  <section class="card" data-tray="maven-redox" data-title="Redox &amp; Mitochondrial Fuel Switching">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2 style="margin:0;">2. Metabolic Flexibility Without Starvation Stress</h2>
+      <span class="tag">Seed Tray: MAVEN-02</span>
+    </div>
+    <p>Prolonged fasting mobilizes stored inflammatory cytokines and free iron while starving cells of cysteine, glycine, and glutamine needed to synthesize Glutathione (GSH). Pairing undenatured cold-processed whey isolate (native cystine + lactoferrin) with selenium, B2/B3 cofactors, and brief whole-body vibration pulses supports mitochondrial fuel switching without oxidative stress.</p>
+    <div class="actions">
+      <button class="btn btn-accent" onclick="feedTray(this)">+ Feed Seed Tray</button>
+      <button class="btn" onclick="copySeed(this)">&#128203; Copy &le;2000-Char Seed</button>
+      <a class="btn" href="index.html?view=emergency">Related: 72-Hour Cold-Weather Rations</a>
+      <a class="btn" href="/matrix">Open Matrix Tray View &rarr;</a>
+    </div>
+  </section>
+
+  <section class="card" data-tray="maven-boreal" data-title="Northern Boreal Resin &amp; Pyrolysis Craft">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+      <h2 style="margin:0;">3. Northern Boreal Respiratory &amp; Pyrolysis Craft</h2>
+      <span class="tag">Seed Tray: MAVEN-03</span>
+    </div>
+    <p>Controlled traditional use of boreal conifer resins, birch polypore, and <em>Artemisia</em> species released volatile antimicrobial terpenes and phenols that reduced airborne pathogen loads in enclosed winter dwellings—distinct from modern industrial diesel particulates.</p>
+    <div class="actions">
+      <button class="btn btn-accent" onclick="feedTray(this)">+ Feed Seed Tray</button>
+      <button class="btn" onclick="copySeed(this)">&#128203; Copy &le;2000-Char Seed</button>
+      <a class="btn" href="index.html?view=local">Related: North Island Shelter &amp; Air</a>
+      <a class="btn" href="pmrrg/index.html">Boreal Field Notes &rarr;</a>
+    </div>
+  </section>
+</div>
+<div id="toast"></div>
+<script>
+const SEEDS = {
+  "maven-tension": "SYSTEM SEED [MAVEN-01 // THRESHOLD TENSION]: Analyze brief high-tension isometric loading (10s maximal holds, wall sits) vs low-tension movement noise on mechanotransduction, piezoelectric bone signaling, GH release, and intracellular GSH preservation in older adults. Keep reasoning mechanistic, concise, and grounded in primary physiology.",
+  "maven-redox": "SYSTEM SEED [MAVEN-02 // REDOX & FUEL SWITCHING]: Examine glutathione (GSH) precursor demand (cysteine, glycine, glutamine), undenatured whey cystine/lactoferrin, selenium/B2/B3 cofactors, and brief mechanical vibration vs prolonged fasting iron/cytokine mobilization. Keep analysis mechanistic and first-principles.",
+  "maven-boreal": "SYSTEM SEED [MAVEN-03 // BOREAL PYROLYSIS & TERPENES]: Compare volatile antimicrobial terpenes and phenols from controlled boreal conifer resins, birch polypore (Fomitopsis betulina), and Artemisia species in enclosed winter shelters against modern fossil-fuel particulates. Ground in ethnobotany and atmospheric chemistry."
+};
+
+function showToast(msg){
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.style.display = "block";
+  clearTimeout(window._tt);
+  window._tt = setTimeout(()=>{ t.style.display = "none"; }, 3000);
+}
+
+function copySeed(btn){
+  const card = btn.closest(".card");
+  const payload = SEEDS[card.dataset.tray] || card.innerText.slice(0, 1900);
+  navigator.clipboard.writeText(payload).then(()=> showToast("Copied <=2000-char Seed Payload to clipboard"));
+}
+
+async function feedTray(btn){
+  const card = btn.closest(".card");
+  const id = card.dataset.tray;
+  const title = card.dataset.title;
+  const seed = SEEDS[id];
+  localStorage.setItem("wan0_pending_seed", JSON.stringify({id, title, seed, ts: Date.now()}));
+  try {
+    const res = await fetch("/api/trays", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({category: "Maven HAT", title, seed})
+    });
+    if(res.ok){ showToast("Fed into Node1 Seed Tray Matrix!"); return; }
+  } catch(e){}
+  showToast("Seed staged — opening Matrix...");
+  setTimeout(()=>{ window.location.href = "/matrix?seed=" + encodeURIComponent(id); }, 650);
+}
+
+function toggleTheme(){
+  const next = (document.documentElement.getAttribute("data-theme")==="dark") ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("wan0_theme", next);
+}
+document.documentElement.setAttribute("data-theme", localStorage.getItem("wan0_theme") || "light");
+</script>
+<script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
+<script src="wan0_voice.js"></script>
+</body>
+</html>
