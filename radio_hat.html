@@ -49,6 +49,18 @@ th{background:var(--surface-alt);}
         <tr><td>MAR 68</td><td>WORK-68</td><td>156.4250</td><td>Non-Commercial Marine Working Channel</td></tr>
       </tbody>
     </table>
+   </section>
+
+  <section class="card">
+    <h2>Live Band Tattler &amp; Local TX Playback</h2>
+    <div id="rh-tattler" style="font-family:monospace;font-size:.9em;color:#cde;">Standby (connect to local 127.0.0.1:8765 node for live SDR clips & TX playback).</div>
+    <script>
+      fetch("/api/tattler").then(r=>r.json()).then(rows=>{
+        const el=document.getElementById("rh-tattler");
+        if(!el || !rows || !rows.length) return;
+        el.innerHTML=rows.slice(0,5).map(r=>g=<`\<div style="padding:4px 0;border-bottom:1px solid rgba(128,128,128,.259">[${r.time}] <code>${r.file}</code> <a href="/tx_play?file=${encodeURIComponent(r.file)}" style="background:#c87d00;color:#000;padding:1px 6px;border-radius:4px;font-weight:700;text-decoration:none;margin-left:6px;">▶ TX</a> &dash; &ldquo;${r.text}&rdquo;</div>`).join("");
+      }).catch(()=>{});
+    </script>
   </section>
 
   <section class="card">
