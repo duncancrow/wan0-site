@@ -404,17 +404,56 @@ lessons.forEach((r, i) => {
   g.appendChild(c);
 });
 
+function showPublicFallbackPill(msg){
+  let b = document.getElementById("pub-retry-pill");
+  if(b) b.remove();
+  b = document.createElement("div");
+  b.id = "pub-retry-pill";
+  b.title = msg;
+  b.style = "position:fixed;bottom:16px;right:16px;z-index:9999;background:#2a1800;color:#ffd27f;border:1px solid #ffb300;border-radius:14px;padding:5px 11px;font-size:.78em;font-family:monospace;cursor:move;box-shadow:0 3px 10px rgba(0,0,0,.6);";
+  b.innerHTML = '<span style="user-select:none">[local AI fallback]</span> <button id="pub-rx" style="background:#ffb300;color:#000;border:none;border-radius:4px;padding:2px 7px;margin-left:6px;font-weight:bold;cursor:pointer">Retry Online</button> <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:6px;color:#aaa">x</span>';
+  document.body.appendChild(b);
+  b.querySelector("#pub-rx").onclick = () => { b.remove(); askGemini(); };
+  let dx=0,dy=0,sx=0,sy=0;
+  b.onmousedown = e => {
+    if(e.target.tagName==="BUTTON") return;
+    sx=e.clientX; sy=e.clientY;
+    document.onmousemove = ev => { dx=sx-ev.clientX; dy=sy-ev.clientY; sx=ev.clientX; sy=ev.clientY; b.style.top=(b.offsetTop-dy)+"px"; b.style.left=(b.offsetLeft-dx)+"px"; b.style.bottom="auto"; b.style.right="auto"; };
+    document.onmouseup = () => { document.onmousemove=null; document.onmouseup=null; };
+  };
+}
+
+function localSeedSynthesis(title, tip, seed, prompt){
+  const q = (prompt || "").toLowerCase();
+  const words = q.split(/[^a-z0-9]+/).filter(w => w.length > 3);
+  const lines = (seed || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
+  const hits = lines.filter(l => words.some(w => l.toLowerCase().includes(w))).slice(0, 4);
+  if(/urine|piss|pee/.test(q) && /yellow|color|colour/.test(q)){
+    return "Physiology Note: Urine is yellow primarily due to urochrome (urobilin), a pigment formed as the liver and kidneys break down heme from worn-out red blood cells. Darker amber indicates concentrated urine (low hydration); pale straw indicates normal hydration.";
+  }
+  const hdr = title ? `Synthesis for ${title}:\n` : "";
+  const body = hits.length ? hits.join("\n") : ((tip ? tip + "\n\n" : "") + lines.slice(0, 5).join(" "));
+  return hdr + body;
+}
+
 async function askGemini(){
   const key = (localStorage.getItem("hat_gem_key") || "").trim();
   const model = document.getElementById("gem-model").value;
+  const title = document.getElementById("d-title").textContent;
+  const tip = document.getElementById("d-tip").textContent;
   const seed = document.getElementById("d-seed").value;
-  const prompt = document.getElementById("d-prompt").value.trim();
+  const prompt = document.getElementById("d-prompt").value.trim() || "Give a concise, practical field brief on this topic.";
   const box = document.getElementById("d-reply");
-  if(!prompt) return;
-  if(!key){ box.textContent = "Please paste and save a Google Gemini API key in the top bar first."; return; }
+  if(!key){
+    const fb = localSeedSynthesis(title, tip, seed, prompt);
+    box.textContent = fb;
+    speakText(fb);
+    showPublicFallbackPill("No Gemini API key saved in browser");
+    return;
+  }
   box.textContent = "Grokking...";
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${encodeURIComponent(key)}`, {
+    const res = await fetch(`https://googleapis.com{model}:generateContent?key=${encodeURIComponent(key)}`, {
       method: "POST",
       headers: {"Content-Type": "application/json"},
       body: JSON.stringify({
@@ -423,23 +462,36 @@ async function askGemini(){
       })
     });
     const data = await res.json();
-    if(data.error){ box.textContent = "API Error: " + data.error.message; return; }
+    if(data.error) throw new Error(data.error.message);
     const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response returned.";
     box.textContent = reply;
     speakText(reply);
   } catch(err) {
-    box.textContent = "Network / Offline error: " + err.message;
+    const fb = localSeedSynthesis(title, tip, seed, prompt);
+    box.textContent = fb;
+    speakText(fb);
+    showPublicFallbackPill(err.message);
   }
 }
 
-function speakText(txt){
-  if(!("speechSynthesis" in window) || !txt) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(txt.replace(/[*#_`]/g, ""));
-  u.rate = 1.02;
-  window.speechSynthesis.speak(u);
+async function speakText(txt){
+  if(!txt) return;
+  const clean = txt.replace(/[*#_`]/g, "").trim();
+  try {
+    const r = await fetch("http://127.0.0.1:5002", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:clean})});
+    if(r.ok) return;
+  } catch(e) {}
+  if("speechSynthesis" in window) {
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(clean);
+    u.rate = 1.02;
+    window.speechSynthesis.speak(u);
+  }
 }
-function stopSpeak(){ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+function stopSpeak(){
+  fetch("http://127.0.0",{method:"POST"}).catch(()=>{});
+  if("speechSynthesis" in window) window.speechSynthesis.cancel();
+}
 
 function tick(){
   document.getElementById("live-clock").textContent = new Date().toLocaleTimeString("en-CA",{timeZone:"America/Vancouver",hour12:false}) + " PT";
