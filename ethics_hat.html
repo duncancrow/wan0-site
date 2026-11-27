@@ -226,9 +226,7 @@ function triggerCougar() {
   const msg = `[${now}] CONFIRMED COUGAR SIGHTING — Port McNeill upland trail / residential corridor. High-consequence predator alert: bring children and pets indoors immediately, avoid wooded shortcuts, and report tracks or sightings to BC Conservation RAPP (1-877-952-7277) and FRS Ch. 1.`;
   document.getElementById("hazard-body").textContent = msg;
   const subj = encodeURIComponent("URGENT PMRRG ALERT: Cougar Sighting in Port McNeill (" + now + ")");
-  const body = encodeURIComponent(msg + "
-
--- Sent via HAT Hazard Triage Desk (wan0.fyi)");
+  const body = encodeURIComponent(msg + "\n-- Sent via HAT Hazard Triage Desk (wan0.fyi)");
   document.getElementById("hazard-mailto").href = `mailto:?subject=${subj}&body=${body}`;
   document.getElementById("hazard-banner").style.display = "block";
   document.getElementById("triage-status").textContent = "ESCALATED: Glowing pop-up active + email dispatch armed.";
@@ -266,7 +264,7 @@ async function runDrill() {
   if (!key) { box.textContent = "Please paste and save a Google Gemini API key above first."; return; }
   box.textContent = "Running Feynman analysis...";
   try {
-    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(key)}`, {
+    const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-3.8-flash:generateContent?key=${encodeURIComponent(key)}`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({
