@@ -50,7 +50,7 @@ textarea,select{background:var(--bg);color:var(--txt);border:1px solid var(--bdr
     <span id="tray-cnt" style="color:var(--mut);margin-left:8px;"></span>
   </div>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="btn btn-alt" onclick="toggleChirp()">CHIRP Table</button>
+    <button class="btn btn-alt" onclick="toggleChirp()">Frequency Directory</button>
     <div id="live-clock" style="font-family:'DejaVu Sans Mono',monospace;font-size:1.15rem;color:var(--warn);">00:00:00 PT</div>
   </div>
 </header>
@@ -68,7 +68,7 @@ textarea,select{background:var(--bg);color:var(--txt);border:1px solid var(--bdr
 
 <section id="chirp-wrap" class="panel" style="display:none;">
   <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <strong style="color:var(--warn);">NORTH ISLAND CHIRP CHANNEL MAP (Click any row to load TX)</strong>
+    <strong style="color:var(--warn);">NORTH ISLAND FREQUENCY & REPEATER DIRECTORY (Click any row to load TX)</strong>
     <input id="chirp-filter" oninput="filterChirp()" placeholder="Filter channel or freq..." style="padding:5px 8px;background:var(--elev);color:var(--txt);border:1px solid var(--bdr);border-radius:6px;">
   </div>
   <div style="max-height:240px;overflow-y:auto;">
