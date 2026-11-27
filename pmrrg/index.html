@@ -423,17 +423,39 @@ function showPublicFallbackPill(msg){
   };
 }
 
+function chunkSeedParagraphs(raw, targetLen=320){
+  const blocks = (raw || "").split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
+  const chunks = [];
+  for(const b of blocks){
+    if(b.length <= targetLen * 1.4){ chunks.push(b); continue; }
+    const sents = b.split(/(?<=[.!?])\s+/).filter(Boolean);
+    let cur = "";
+    for(const st of sents){
+      if(cur && (cur.length + st.length + 1) > targetLen){ chunks.push(cur.trim()); cur = st; }
+      else { cur = cur ? cur + " " + st : st; }
+    }
+    if(cur.trim()) chunks.push(cur.trim());
+  }
+  return chunks;
+}
+
 function localSeedSynthesis(title, tip, seed, prompt){
   const q = (prompt || "").toLowerCase();
-  const words = q.split(/[^a-z0-9]+/).filter(w => w.length > 3);
-  const lines = (seed || "").split(/\n+/).map(s => s.trim()).filter(Boolean);
-  const hits = lines.filter(l => words.some(w => l.toLowerCase().includes(w))).slice(0, 4);
+  const words = [...new Set(q.split(/[^a-z0-9]+/).filter(w => w.length > 2 && !/^(what|when|where|which|how|why|does|this|that|with|from|into|about|give|brief|field)$/.test(w)))];
   if(/urine|piss|pee/.test(q) && /yellow|color|colour/.test(q)){
     return "Physiology Note: Urine is yellow primarily due to urochrome (urobilin), a pigment formed as the liver and kidneys break down heme from worn-out red blood cells. Darker amber indicates concentrated urine (low hydration); pale straw indicates normal hydration.";
   }
-  const hdr = title ? `Synthesis for ${title}:\n` : "";
-  const body = hits.length ? hits.join("\n") : ((tip ? tip + "\n\n" : "") + lines.slice(0, 5).join(" "));
-  return hdr + body;
+  const paras = chunkSeedParagraphs(seed, 320);
+  const scored = paras.map((para, idx) => {
+    const low = para.toLowerCase();
+    const hits = words.reduce((acc, w) => acc + (low.includes(w) ? 2 : 0), 0);
+    const phraseBonus = (q.length > 6 && low.includes(q)) ? 5 : 0;
+    return { para, idx, score: hits + phraseBonus };
+  });
+  const top = scored.filter(x => x.score > 0).sort((a, b) => b.score - a.score || a.idx - b.idx).slice(0, 2).sort((a, b) => a.idx - b.idx).map(x => x.para);
+  const hdr = `[Local Seed Synthesis | Q: "${prompt}"]\n\n`;
+  if(top.length) return hdr + top.join("\n\n");
+  return hdr + (tip ? tip + "\n\n" : "") + paras.slice(0, 2).join("\n\n");
 }
 
 async function askGemini(){
@@ -463,7 +485,7 @@ async function askGemini(){
     });
     const data = await res.json();
     if(data.error) throw new Error(data.error.message);
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response returned.";
+    const reply = data.candidates?.?.content?.parts?.?.text || "No response returned.";
     box.textContent = reply;
     speakText(reply);
   } catch(err) {
@@ -477,14 +499,18 @@ async function askGemini(){
 async function speakText(txt){
   if(!txt) return;
   const clean = txt.replace(/[*#_`]/g, "").trim();
-  try {
-    const r = await fetch("http://127.0.0.1:5002", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:clean})});
-    if(r.ok) return;
+  
+    try {
+      const r = await fetch("http://127.0.0.1:5002", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:clean})});
+      if(r.ok) return;
   } catch(e) {}
   if("speechSynthesis" in window) {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(clean);
-    u.rate = 1.02;
+    const vs = window.speechSynthesis.getVoices();
+    const pref = vs.find(v => /Natural|Google|en-CA|en-US/i.test(v.name + " " + v.lang) && !/espeak/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang));
+    if(pref) u.voice = pref;
+    u.rate = 1.0;
     window.speechSynthesis.speak(u);
   }
 }
