@@ -385,8 +385,8 @@ async function gemFetch(key, model, payload){
   if(!key.startsWith("AIza")){
     const u = key.startsWith("sk-or-") ? "https://openrouter.ai" : "https://apivale.com";
     const md = key.startsWith("sk-or-") ? "google/gemini-flash-latest" : "deepseek-v4-flash";
-    const sys = payload.systemInstruction?.[0]?.parts?.[0]?.[0]?.[0]?.text || "";
-    const usr = payload.contents?.[0]?.[0]?.[0]?.parts?.[0]?.[0]?.[0]?.text || "";
+    const sys = payload.systemInstruction?.[0]?.[0]?.[0]?.parts?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.text || "";
+    const usr = payload.contents?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.parts?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.text || "";
     return fetch(u, {method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:md,messages:[{role:"system",content:sys},{role:"user",content:usr}]})});
   }
   let m = localStorage.getItem("hat_gem_auto_model") || model;
@@ -421,7 +421,7 @@ async function askGemini(){
       });
     const data = await res.json();
     if(data.error){ box.textContent = "API Error: " + data.error.message; return; }
-    const reply = data.choices?.[0]?.[0]?.[0]?.message?.[0]?.content || data.candidates?.[0]?.[0]?.[0]?.content?.[0]?.parts?.[0]?.[0]?.[0]?.text || "No response returned.";
+    const reply = data.choices?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.message?.[0]?.[0]?.[0]?.content || data.candidates?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.content?.[0]?.[0]?.[0]?.parts?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.text || "No response returned.";
     box.textContent = reply;
     speakText(reply);
   } catch(err) {
@@ -474,7 +474,7 @@ renderL();
   const origShow = HTMLDialogElement.prototype.showModal;
   HTMLDialogElement.prototype.showModal = function(){
     if(this.id === "dlg"){
-      const t = document.getElementById("d-title")?.[0]?.textContent || "";
+      const t = document.getElementById("d-title")?.[0]?.[0]?.[0]?.textContent || "";
       activeCode = t.split(" — ").at(0).trim();
       if(savedSeeds[activeCode]) document.getElementById("d-seed").value = savedSeeds[activeCode];
       const rep = document.getElementById("d-reply");
@@ -493,7 +493,7 @@ renderL();
         };
         document.getElementById("btn-distill").onclick = async function(){
           const seedEl = document.getElementById("d-seed");
-          const replyTxt = (document.getElementById("d-reply")?.[0]?.innerText || "").trim();
+          const replyTxt = (document.getElementById("d-reply")?.[0]?.[0]?.[0]?.innerText || "").trim();
           if(!replyTxt || replyTxt.startsWith("Ready.")) return;
           const distilled = (seedEl.value.trim() + "\n\nDISTILLED FIELD UPDATE:\n" + replyTxt).slice(0, 2000);
           seedEl.value = distilled;
