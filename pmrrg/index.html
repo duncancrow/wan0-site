@@ -382,7 +382,15 @@ lessons.forEach((r, i) => {
 });
 
 async function gemFetch(key, model, payload){
+  if(!key.startsWith("AIza")){
+    const u = key.startsWith("sk-or-") ? "https://openrouter.ai" : "https://apivale.com";
+    const md = key.startsWith("sk-or-") ? "google/gemini-flash-latest" : "deepseek-v4-flash";
+    const sys = payload.systemInstruction?.parts?.[0]?.text || "";
+    const usr = payload.contents?.[0]?.parts?.[0]?.text || "";
+    return fetch(u, {method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:md,messages:[{role:"system",content:sys},{role:"user",content:usr}]})});
+  }
   let m = localStorage.getItem("hat_gem_auto_model") || model;
+  if(/gemini-2/.test(m)){ localStorage.removeItem("hat_gem_auto_model"); m = model; }
   const go = (md) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${md}:generateContent?key=${encodeURIComponent(key)}`, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
   let res = await go(m);
   if(res.status === 404 || res.status === 400){
@@ -413,7 +421,7 @@ async function askGemini(){
       });
     const data = await res.json();
     if(data.error){ box.textContent = "API Error: " + data.error.message; return; }
-    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response returned.";
+    const reply = data.choices?.[0]?.message?.content || data.candidates?.[0]?.content?.parts?.[0]?.text || "No response returned.";
     box.textContent = reply;
     speakText(reply);
   } catch(err) {
