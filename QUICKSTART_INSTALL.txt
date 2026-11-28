@@ -1,0 +1,5 @@
+WAN0.FYI // HAT MATRIX — UNZIP & RUN QUICKSTART
+1. LOCAL DESKTOP (WINDOWS/MAC/LINUX): Unzip wan0_portable_crossplatform.zip anywhere.
+   - Windows: double-click START_WINDOWS.bat   |   Mac/Linux: run bash START_MAC_LINUX.sh
+   - Optional offline AI: install Ollama (ollama.com) and run: ollama pull llama3.2:3b
+2. OWN STATIC DOMAIN (PORKBUN / ANY HOST): Upload wan0_publish.zip to web root and click Extract/Unzip.

@@ -26,13 +26,89 @@
     if(document.getElementById("wan0-voice-dock")) return;
     const d = document.createElement("div");
     d.id = "wan0-voice-dock";
-    d.style.cssText = "position:fixed;bottom:14px;left:14px;z-index:999;display:flex;gap:6px;background:rgba(15,22,26,0.92);border:1px solid #2b6353;padding:6px 10px;border-radius:999px;box-shadow:0 3px 12px rgba(0,0,0,.35);";
-    d.innerHTML = '<button type="button" id="w0-read" style="background:#2b6353;color:#fff;border:none;border-radius:999px;padding:4px 10px;font-weight:700;cursor:pointer;font-size:.82rem;">🔊 Read Page</button><button type="button" id="w0-mute" style="background:#334155;color:#fff;border:none;border-radius:999px;padding:4px 9px;font-weight:700;cursor:pointer;font-size:.82rem;">⏹ Stop</button>';
-    document.body.appendChild(d);
-    document.getElementById("w0-read").onclick = function(){
-      const main = document.querySelector("main, .wrap, .container") || document.body;
-      window.speakText(main.innerText.slice(0, 3500));
+    d.style.cssText = "position:relative;width:100%;z-index:989;display:flex;flex-wrap:wrap;align-items:center;gap:6px;background:rgba(15,22,26,0.97);border-top:2px solid #2b6353;padding:8px 14px;box-shadow:0 4px 16px rgba(0,0,0,.45);color:#e2e8f0;font-family:sans-serif;font-size:1.15rem;padding:10px 14px;";
+    document.getElementById("w0-mute").onclick = function(){ window.killAllAudio(); };
+    const hub=document.getElementById("wan0-hub"); if(hub){hub.appendChild(d);}else{document.body.prepend(d);}
+    const outBox = document.getElementById("w0-coach-out"), sel = document.getElementById("w0-clip-sel"), pttBtn = document.getElementById("w0-ptt");
+    function refreshClips(){
+      fetch("/api/clips_list").then(r=>r.json()).then(j=>{
+        sel.innerHTML = '<option value="">-- Stored Clips --</option>' + (j.files||[]).map(f=>`<option value="${f}">${f}</option>`).join("");
+      }).catch(()=>{});
+    }
+    refreshClips();
+    async function sendAudioPayload(payload){
+      outBox.style.display = "block"; outBox.innerHTML = "<em>⏳ Gemini listening to raw audio...</em>";
+      try {
+        const res = await fetch("/ask_audio", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)});
+        const j = await res.json();
+        const badge = j.recall ? '<span style="background:#f59e0b;color:#000;font-weight:800;padding:2px 6px;border-radius:4px;margin-right:6px;">⭐ RECALL CLIP</span>' : '';
+        outBox.style.borderLeftColor = j.recall ? "#f59e0b" : "#2ecc40";
+        outBox.innerHTML = badge + "<strong>[" + (j.file||"PTT") + "]</strong> " + String(j.reply||"").replace(/\n/g, "<br>");
+        window.speakText(j.reply); refreshClips();
+      } catch(e){ outBox.innerHTML = "<span style='color:#f87171'>Audio endpoint unreachable.</span>"; }
+    }
+    document.getElementById("w0-coach-clip").onclick = function(){
+      if(!sel.value){ refreshClips(); outBox.style.display="block"; outBox.textContent="Select a stored clip first."; return; }
+      sendAudioPayload({file: sel.value});
     };
-    document.getElementById("w0-mute").onclick = window.stopSpeak;
+    let rec = null, chunks = [], recording = false;
+    pttBtn.onclick = async function(){
+      if(!recording){
+        try {
+          const stream = await navigator.mediaDevices.getUserMedia({audio:true});
+          rec = new MediaRecorder(stream); chunks = [];
+          rec.ondataavailable = e => { if(e.data.size > 0) chunks.push(e.data); };
+          rec.onstop = () => {
+            stream.getTracks().forEach(t => t.stop());
+            const blob = new Blob(chunks, {type: rec.mimeType || "audio/webm"});
+            const reader = new FileReader();
+            reader.onloadend = () => sendAudioPayload({b64: reader.result.split(",").pop(), mime: blob.type});
+            reader.readAsDataURL(blob);
+          };
+          rec.start(); recording = true; pttBtn.textContent = "⏹ Stop / Send"; pttBtn.style.background = "#f59e0b"; pttBtn.style.color = "#000"; const hb=document.getElementById("w0-hdr-ptt"); if(hb){hb.textContent="⏹ Stop / Send";hb.style.background="#f59e0b";hb.style.color="#000";hb.style.borderColor="#fde047";}
+        } catch(e){ outBox.style.display="block"; outBox.textContent="Mic blocked (use localhost or HTTPS): " + e; }
+      } else { rec.stop(); recording = false; pttBtn.textContent = "🎙️ Talk"; pttBtn.style.background = "#16a34a"; pttBtn.style.color = "#fff"; const hb=document.getElementById("w0-hdr-ptt"); if(hb){hb.textContent="🎙️ Talk";hb.style.background="#16a34a";hb.style.color="#fff";hb.style.borderColor="#4ade80";} }
+    };
+    document.getElementById("w0-read").onclick = function(){ window.speakText((document.querySelector("main, .wrap, .container")||document.body).innerText.slice(0,3500)); };
+    document.getElementById("w0-mute").onclick = function(){ window.killAllAudio(); };
   });
 })();
+(function(){
+  const iv = setInterval(()=>{
+    const ptt = document.getElementById("w0-ptt"), loop = document.getElementById("w0-loop");
+    if(!ptt) return; clearInterval(iv);
+    const origSpeak = window.speakText;
+    window.speakText = async function(t){ await origSpeak(t); if(loop && loop.checked && ptt.textContent.includes("Talk") && !ptt.textContent.includes("...")){ setTimeout(()=>ptt.click(), 600); } };
+    const origClick = ptt.onclick;
+    ptt.onclick = async function(){
+      await origClick.call(this);
+      if(!ptt.textContent.includes("Talking")) return;
+      try {
+        const st = await navigator.mediaDevices.getUserMedia({audio:true});
+        const ac = new AudioContext(), an = ac.createAnalyser(), src = ac.createMediaStreamSource(st);
+        src.connect(an); const buf = new Uint8Array(an.fftSize); let spoke = false, quiet = 0;
+        const tmr = setInterval(()=>{
+          if(!ptt.textContent.includes("Talking")){ clearInterval(tmr); st.getTracks().forEach(x=>x.stop()); ac.close(); return; }
+          an.getByteTimeDomainData(buf);
+          const rms = Math.sqrt(buf.reduce((a,v)=>a+(v-128)*(v-128),0)/buf.length);
+          if(rms > 6){ spoke = true; quiet = 0; } else if(spoke && ++quiet > 18){ clearInterval(tmr); st.getTracks().forEach(x=>x.stop()); ac.close(); ptt.click(); }
+        }, 100);
+      } catch(e){}
+    };
+  }, 300);
+})();
+window.killAllAudio = function(){
+  const l = document.getElementById("w0-loop"); if(l) l.checked = false;
+  window.stopSpeak();
+  document.querySelectorAll("audio").forEach(a => { try{ a.pause(); a.currentTime = 0; }catch(e){} });
+  const p = document.getElementById("w0-ptt"); if(p && p.textContent.includes("Talking")) p.click();
+};
+document.addEventListener("click", e => {
+  if(e.target && /silence|kill/i.test(e.target.textContent || "")) window.killAllAudio();
+});
+
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.id !== 'w--talk' && (/PTT|🎝/i.test(b.textContent))) document.getElementById 'w--talk')?.click(); }); // w0-ptt-bind
+
+setTimeout(() => { const t = document.getElementById('w0-talk'); if (t && !document.getElementById('w0-reload')) { const b = document.createElement('Button'); b.id = 'w0-reload'; b.textContent = '🔄 Refresh'; b.style.cssText = 'margin-left:8px;padding:10px 14px;font-size:1.15rem;background:#2b3a42;color:#e8dec8;border:1px solid #5c8a7d;border-radius:6px;cursor:pointer;'; b.onclick = () => location.reload(true); t.parentNode.insertBefore(b, t.nextSibling); } }, 300); // w0-reload
+
+fetch("/api/lan_ip").then(r=>r.json()).then(d=>{ const t=document.getElementById("w0-talk"); if(t&&!document.getElementById("w0-lan")){ const sp=document.createElement("span"); sp.id="w0-lan"; sp.textContent="📡 "+d.url; sp.style.cssText="margin-left:8px;padding:4px 8px;background:#162127;color:#ffd000;border:1px solid #3c505c;border-radius:6px;font-family:monospace;font-size:.9rem;"; t.parentNode.insertBefore(sp, t.nextSibling); } }).catch(()=>{});

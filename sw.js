@@ -1,1 +1,1 @@
-const C="wan0-v1",A=["./","./index.html","./maven_hat.html","./radio_hat.html","./ethics_hat.html","./eoc_directory.html","./hat_operator_guide.html","./tech_spec.html","./pmrrg/index.html","./manifest.json"];self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(A))));self.addEventListener("fetch",e=>e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request))));
+self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.map(k => caches.delete(k))))));

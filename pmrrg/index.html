@@ -41,6 +41,7 @@ dialog::backdrop{background:rgba(0,0,0,.72);}
 textarea,select{background:var(--bg);color:var(--txt);border:1px solid var(--bdr);border-radius:8px;padding:10px;font-size:14.5px;line-height:1.5;}
 .chat-box{background:var(--bg);border:1px solid var(--bdr);border-radius:8px;padding:10px;max-height:220px;overflow-y:auto;margin-top:10px;font-size:14.5px;white-space:pre-wrap;}
 </style>
+<link rel="stylesheet" href="../wan0_polish.css">
 </head>
 <body>
 
@@ -50,34 +51,10 @@ textarea,select{background:var(--bg);color:var(--txt);border:1px solid var(--bdr
     <span id="tray-cnt" style="color:var(--mut);margin-left:8px;"></span>
   </div>
   <div style="display:flex;gap:12px;align-items:center;">
-    <button class="btn btn-alt" onclick="toggleChirp()">Frequency Directory</button>
+    <button class="btn btn-alt" onclick="toggleChirp()">CHIRP Table</button>
     <div id="live-clock" style="font-family:'DejaVu Sans Mono',monospace;font-size:1.15rem;color:var(--warn);">00:00:00 PT</div>
   </div>
 </header>
-
-<div class="api-bar">
-  <strong style="color:var(--warn);font-size:13.5px;">GEMINI API KEY:</strong>
-  <input id="gem-key" type="password" placeholder="Paste Google AI Studio API Key (stored locally)...">
-  <select id="gem-model" style="padding:6px 8px;font-size:13.5px;">
-    <option value="gemini-3.8-flash">gemini-3.8-flash (Fast)</option>
-    <option value="gemini-3.8-pro">gemini-3.8-pro (Deep)</option>
-  </select>
-  <button class="btn" onclick="saveKey()">Save Key</button>
-  <span id="key-status" style="font-size:13px;color:var(--mut);"></span>
-</div>
-
-<section id="chirp-wrap" class="panel" style="display:none;">
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-    <strong style="color:var(--warn);">NORTH ISLAND FREQUENCY & REPEATER DIRECTORY <span style="font-weight:normal;color:var(--mut);font-size:12.5px;">(Click any row to load TX — or download the ready-to-flash CHIRP CSV for Baofeng, TYT, Yaesu & Kenwood handhelds)</span></strong>
-    <div style="display:flex;gap:8px;align-items:center;"><input id="chirp-filter" oninput="filterChirp()" placeholder="Filter channel or freq..." style="padding:5px 8px;background:var(--elev);color:var(--txt);border:1px solid var(--bdr);border-radius:6px;"><button class="btn btn-alt" onclick="downloadChirpCsv()" style="padding:5px 10px;font-size:13px;">⬇ Download CHIRP CSV</button></div>
-  </div>
-  <div style="max-height:240px;overflow-y:auto;">
-    <table class="chirp-tbl">
-      <thead><tr><th>CH</th><th>NAME</th><th>FREQ (MHz)</th><th>MODE / NOTES</th></tr></thead>
-      <tbody id="chirp-body"></tbody>
-    </table>
-  </div>
-</section>
 
 <section class="panel">
   <div class="log-row">
@@ -326,37 +303,31 @@ const lessons = [
 
 </script>
 <script>
-const CHIRP_ROWS = [{"ch": "1", "name": "FRS1", "freq": "462.5625", "note": "FRS 1 (2W Public Emergency Bulletin / Valley Broadcast)"}, {"ch": "2", "name": "FRS2", "freq": "462.5875", "note": "FRS 2 (2W Secondary Simplex)"}, {"ch": "3", "name": "FRS3", "freq": "462.6125", "note": "FRS 3 (2W Secondary Simplex)"}, {"ch": "4", "name": "FRS4", "freq": "462.6375", "note": "FRS 4 (2W Upland Muster / Secondary Simplex)"}, {"ch": "5", "name": "FRS5", "freq": "462.6625", "note": "FRS 5 (2W Secondary Simplex)"}, {"ch": "6", "name": "FRS6", "freq": "462.6875", "note": "FRS 6 (2W Secondary Simplex)"}, {"ch": "7", "name": "FRS7", "freq": "462.7125", "note": "FRS 7 (2W Secondary Simplex)"}, {"ch": "15", "name": "GMR15", "freq": "462.5500", "note": "FRS/GMRS 15 (2W/5W High-Band Simplex)"}, {"ch": "16", "name": "GMR16", "freq": "462.5750", "note": "FRS/GMRS 16 (2W/5W Simplex)"}, {"ch": "17", "name": "GMR17", "freq": "462.6000", "note": "FRS/GMRS 17 (2W/5W Simplex)"}, {"ch": "18", "name": "GMR18", "freq": "462.6250", "note": "FRS/GMRS 18 (2W/5W Simplex)"}, {"ch": "19", "name": "GMR19", "freq": "462.6500", "note": "FRS/GMRS 19 (2W/5W Simplex)"}, {"ch": "20", "name": "GMR2O", "freq": "462.6750", "note": "FRS/GMRS 20 (2W/5W Local Commercial / Boat-to-Boat)"}, {"ch": "21", "name": "GMR21", "freq": "462.7000", "note": "FRS/GMRS 21 (2W/5W Simplex)"}, {"ch": "22", "name": "GMR22", "freq": "462.7250", "note": "FRS/GMRS 22 (2W/5W Simplex)"}, {"ch": "23", "name": "HOME", "freq": "151.8500", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "24", "name": "MR-16", "freq": "156.8000", "note": "Marine VHF CH 16 — International Distress, Safety & Calling (Port Hardy / Port McNeill / Telegraph Cove)"}, {"ch": "25", "name": "MR-68", "freq": "156.4250", "note": "Marine VHF CH 68 — Non-Commercial / Marina & Telegraph Cove Working"}, {"ch": "26", "name": "LADD1", "freq": "154.1000", "note": "BC LADD 1 — Resource Road / Logging Dispatch"}, {"ch": "27", "name": "LADD2", "freq": "158.9400", "note": "BC LADD 2 — North Island Resource Road / Logging Dispatch"}, {"ch": "28", "name": "LADD3", "freq": "154.3250", "note": "BC LADD 3 — Resource Road / Logging Dispatch"}, {"ch": "29", "name": "LADD4", "freq": "173.3700", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "30", "name": "LADD5", "freq": "153.0500", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "31", "name": "RR-1", "freq": "150.0800", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "32", "name": "RR-2", "freq": "150.1100", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "33", "name": "RR-3", "freq": "150.1400", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "34", "name": "RR-4", "freq": "150.1800", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "35", "name": "RR-5", "freq": "150.2000", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "36", "name": "RR-6", "freq": "150.2450", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "37", "name": "RR-7", "freq": "150.2600", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "38", "name": "RR-8", "freq": "150.3200", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "39", "name": "RR-9", "freq": "150.3650", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "40", "name": "RR-1O", "freq": "150.4100", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "41", "name": "RR-11", "freq": "150.4400", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "42", "name": "RR-12", "freq": "150.5000", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "43", "name": "RR-13", "freq": "150.5300", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "44", "name": "RR-14", "freq": "150.5450", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "45", "name": "RR-15", "freq": "150.5600", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "46", "name": "RR-16", "freq": "150.5900", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "47", "name": "RR-17", "freq": "150.6800", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "48", "name": "RR-18", "freq": "150.7100", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "49", "name": "RR-19", "freq": "150.7700", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "50", "name": "RR-2O", "freq": "150.8300", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "51", "name": "RR-21", "freq": "151.0100", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "52", "name": "RR-22", "freq": "151.1300", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "53", "name": "RR-23", "freq": "151.1900", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "54", "name": "RR-24", "freq": "151.2200", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "55", "name": "RR-25", "freq": "151.3100", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "56", "name": "RR-26", "freq": "151.3400", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "57", "name": "RR-27", "freq": "151.3700", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "58", "name": "RR-28", "freq": "151.4300", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "59", "name": "RR-29", "freq": "151.4600", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "60", "name": "RR-3O", "freq": "151.4900", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "61", "name": "RR-31", "freq": "151.5200", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "62", "name": "RR-32", "freq": "151.5800", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "63", "name": "RR-33", "freq": "151.6100", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "64", "name": "RR-34", "freq": "151.6400", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "65", "name": "RR-35", "freq": "151.6700", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "66", "name": "MURS1", "freq": "151.8200", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "67", "name": "MURS2", "freq": "151.8800", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "68", "name": "MURS3", "freq": "151.9400", "note": "BC Resource Road / MURS VHF Simplex (RX / Emergency Ref)"}, {"ch": "69", "name": "MURS4", "freq": "154.5700", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "70", "name": "MURS5", "freq": "154.6000", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "71", "name": "LD-1", "freq": "141.1500", "note": "SAR / Emergency Mutual Aid VHF (RX / Emergency Ref)"}, {"ch": "72", "name": "LD-2", "freq": "141.1800", "note": "SAR / Emergency Mutual Aid VHF (RX / Emergency Ref)"}, {"ch": "73", "name": "LD-3", "freq": "141.2100", "note": "SAR / Emergency Mutual Aid VHF (RX / Emergency Ref)"}, {"ch": "74", "name": "LD-4", "freq": "141.2400", "note": "SAR / Emergency Mutual Aid VHF (RX / Emergency Ref)"}, {"ch": "75", "name": "LD-5", "freq": "141.3000", "note": "SAR / Emergency Mutual Aid VHF (RX / Emergency Ref)"}, {"ch": "76", "name": "LD-6", "freq": "140.3700", "note": "SAR / Emergency Mutual Aid VHF (RX / Emergency Ref)"}, {"ch": "77", "name": "LD-7", "freq": "141.0900", "note": "SAR / Emergency Mutual Aid VHF (RX / Emergency Ref)"}, {"ch": "78", "name": "LD-8", "freq": "140.5800", "note": "SAR / Emergency Mutual Aid VHF (RX / Emergency Ref)"}, {"ch": "79", "name": "LD-9", "freq": "419.8375", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "80", "name": "LD-1O", "freq": "146.0100", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "81", "name": "LD-11", "freq": "146.0100", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "82", "name": "LD-12", "freq": "146.0100", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "83", "name": "LD-13", "freq": "146.0100", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "84", "name": "LD-14", "freq": "146.0100", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "85", "name": "WOSSR", "freq": "146.8800", "note": "North Island 2m VE7 Repeater (-600 kHz offset)"}, {"ch": "86", "name": "GOLDR", "freq": "152.4500", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "87", "name": "RRMAC", "freq": "168.2900", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "88", "name": "RRTW", "freq": "153.6800", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "89", "name": "RRWES", "freq": "152.2400", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "90", "name": "WX-1", "freq": "162.5500", "note": "Environment Canada Marine & Public Weather (WX1)"}, {"ch": "91", "name": "WX-4", "freq": "161.6500", "note": "Environment Canada Continuous Marine Broadcast (CMB)"}, {"ch": "92", "name": "WPRPT", "freq": "171.7050", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "93", "name": "BCARC", "freq": "146.5200", "note": "2m National Amateur Simplex Calling (VE7 / VA7)"}, {"ch": "94", "name": "BC4X4", "freq": "146.4600", "note": "North Island VHF/UHF Codeplug Slot (RX / Emergency Ref)"}, {"ch": "95", "name": "NIAR1", "freq": "146.9400", "note": "Port McNeill / Port Hardy 2m VE7 Repeater (-600 kHz offset)"}, {"ch": "96", "name": "NIAEM", "freq": "146.9200", "note": "North Island 2m VE7 Repeater"}, {"ch": "97", "name": "SAYWR", "freq": "146.7000", "note": "North Island 2m VE7 Repeater (-600 kHz offset)"}, {"ch": "98", "name": "NANVR", "freq": "145.4300", "note": "North Island 2m VE7 Repeater (-600 kHz offset)"}, {"ch": "99", "name": "CAMPR", "freq": "146.8200", "note": "North Island 2m VE7 Repeater (-600 kHz offset)"}, {"ch": "TAFL-1", "name": "PH-MUNI1", "freq": "157.4700", "note": "District of Port Hardy Municipal / Public Works (TAFL Public Licensee)"}, {"ch": "TAFL-2", "name": "PH-MUNI2", "freq": "158.4000", "note": "District of Port Hardy Municipal TX Portables (TAFL Public Licensee)"}, {"ch": "TAFL-3", "name": "PH-MUNI3", "freq": "159.6000", "note": "District of Port Hardy Municipal 7360 Columbia St (TAFL Public Licensee)"}, {"ch": "TAFL-4", "name": "PM-MUNI", "freq": "153.0200", "note": "Town of Port McNeill Mobiles (TAFL Public Licensee)"}, {"ch": "TAFL-5", "name": "RDMW-FD", "freq": "155.7600", "note": "Regional District of Mount Waddington Fire / Hyde Creek / Port McNeill"}, {"ch": "TAFL-6", "name": "UHF-OPS", "freq": "453.3125", "note": "North Island Licensed UHF Commercial / Municipal Operations"}, {"ch": "MAR-06", "name": "MAR06", "freq": "156.3000", "note": "Marine Inter-Ship Safety & Telegraph Cove / Alert Bay Floatplane & Water Taxi"}, {"ch": "MAR-66", "name": "MAR66A", "freq": "156.3250", "note": "Port McNeill & Telegraph Cove Harbour / Marina Operations"}, {"ch": "ISED", "name": "VE7-DIR", "freq": "144-440", "note": "Licensed Amateurs (Port Hardy / Port McNeill / Telegraph Cove): apc-cap.ic.gc.ca"}];
+const CHIRP_ROWS = [
+  {ch:"1", name:"FRS1", freq:"462.5625", note:"2W Public Emergency Bulletin / Valley Broadcast"},
+  {ch:"2", name:"FRS2", freq:"462.5875", note:"2W Secondary Simplex"},
+  {ch:"3", name:"FRS3", freq:"462.6125", note:"2W Secondary Simplex"},
+  {ch:"4", name:"FRS4", freq:"462.6375", note:"2W Secondary Simplex"},
+  {ch:"5", name:"FRS5", freq:"462.6625", note:"2W Secondary Simplex"},
+  {ch:"6", name:"FRS6", freq:"462.6875", note:"2W Secondary Simplex"},
+  {ch:"7", name:"FRS7", freq:"462.7125", note:"2W Secondary Simplex"},
+  {ch:"15", name:"FRS15", freq:"462.5500", note:"2W High-Band Simplex"},
+  {ch:"16", name:"MAR16", freq:"156.8000", note:"VHF Marine Distress, Safety & Calling (Monitor Only)"},
+  {ch:"06", name:"MAR06", freq:"156.3000", note:"Inter-Ship Safety & Floatplane / Water Taxi"},
+  {ch:"66A", name:"MAR66A", freq:"156.3250", note:"Port McNeill Harbour / Marina Operations"},
+  {ch:"68", name:"MAR68", freq:"156.4250", note:"Non-Commercial Marine Working"}
+];
 
 const keyInput = document.getElementById("gem-key");
 const keyStatus = document.getElementById("key-status");
-keyInput.value = localStorage.getItem("hat_gem_key") || "";
-keyStatus.textContent = keyInput.value ? "Key saved locally" : "No key set (paste key to enable live AI)";
+if(keyInput)keyInput.value = localStorage.getItem("hat_gem_key") || "";
+if(keyStatus && keyInput)keyStatus.textContent = keyInput.value ? "Key saved locally" : "No key set (paste key to enable live AI)";
 
 function saveKey(){
   localStorage.setItem("hat_gem_key", keyInput.value.trim());
   keyStatus.textContent = keyInput.value.trim() ? "Key saved locally" : "Key cleared";
 }
 
-function downloadChirpCsv(){
-  const hdr = ["Location","Name","Frequency","Duplex","Offset","Tone","rToneFreq","cToneFreq","DtcsCode","DtcsPolarity","Mode","TStep","Skip","Comment","URCALL","RPT1CALL","RPT2CALL"];
-  const lines = [hdr.join(",")];
-  let loc = 1;
-  CHIRP_ROWS.forEach(x => {
-    const f = parseFloat(x.freq);
-    if (isNaN(f)) return;
-    const dup = x.note.includes("-600") ? "-" : "";
-    const off = dup ? "0.600000" : "0.000000";
-    const mode = (f >= 462.5 && f <= 467.8) ? "NFM" : "FM";
-    const cmt = '"' + String(x.note || "").replace(/"/g, '""') + '"';
-    lines.push([loc++, x.name, f.toFixed(6), dup, off, "", "88.5", "88.5", "023", "NN", mode, "12.50", "", cmt, "", "", ""].join(","));
-  });
-  const blob = new Blob([lines.join("\n")], {type: "text/csv;charset=utf-8;"});
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "north_island_chirp_directory.csv";
-  a.click();
-}
 function toggleChirp(){
   const w = document.getElementById("chirp-wrap");
   w.style.display = w.style.display === "none" ? "block" : "none";
@@ -365,7 +336,7 @@ function toggleChirp(){
 function renderChirp(rows){
   const tb = document.getElementById("chirp-body");
   const dl = document.getElementById("clist");
-  tb.innerHTML = "";
+  if(!tb)return;tb.innerHTML = "";
   dl.innerHTML = "";
   rows.forEach(x => {
     const tr = document.createElement("tr");
@@ -410,120 +381,54 @@ lessons.forEach((r, i) => {
   g.appendChild(c);
 });
 
-function showPublicFallbackPill(msg){
-  let b = document.getElementById("pub-retry-pill");
-  if(b) b.remove();
-  b = document.createElement("div");
-  b.id = "pub-retry-pill";
-  b.title = msg;
-  b.style = "position:fixed;bottom:16px;right:16px;z-index:9999;background:#2a1800;color:#ffd27f;border:1px solid #ffb300;border-radius:14px;padding:5px 11px;font-size:.78em;font-family:monospace;cursor:move;box-shadow:0 3px 10px rgba(0,0,0,.6);";
-  b.innerHTML = '<span style="user-select:none">[local AI fallback]</span> <button id="pub-rx" style="background:#ffb300;color:#000;border:none;border-radius:4px;padding:2px 7px;margin-left:6px;font-weight:bold;cursor:pointer">Retry Online</button> <span onclick="this.parentElement.remove()" style="cursor:pointer;margin-left:6px;color:#aaa">x</span>';
-  document.body.appendChild(b);
-  b.querySelector("#pub-rx").onclick = () => { b.remove(); askGemini(); };
-  let dx=0,dy=0,sx=0,sy=0;
-  b.onmousedown = e => {
-    if(e.target.tagName==="BUTTON") return;
-    sx=e.clientX; sy=e.clientY;
-    document.onmousemove = ev => { dx=sx-ev.clientX; dy=sy-ev.clientY; sx=ev.clientX; sy=ev.clientY; b.style.top=(b.offsetTop-dy)+"px"; b.style.left=(b.offsetLeft-dx)+"px"; b.style.bottom="auto"; b.style.right="auto"; };
-    document.onmouseup = () => { document.onmousemove=null; document.onmouseup=null; };
-  };
-}
-
-function chunkSeedParagraphs(raw, targetLen=320){
-  const blocks = (raw || "").split(/\n{2,}/).map(b => b.trim()).filter(Boolean);
-  const chunks = [];
-  for(const b of blocks){
-    if(b.length <= targetLen * 1.4){ chunks.push(b); continue; }
-    const sents = b.split(/(?<=[.!?])\s+/).filter(Boolean);
-    let cur = "";
-    for(const st of sents){
-      if(cur && (cur.length + st.length + 1) > targetLen){ chunks.push(cur.trim()); cur = st; }
-      else { cur = cur ? cur + " " + st : st; }
+async function gemFetch(key, model, payload){
+  let m = localStorage.getItem("hat_gem_auto_model") || model;
+  const go = (md) => fetch(`https://generativelanguage.googleapis.com/v1beta/models/${md}:generateContent?key=${encodeURIComponent(key)}`, {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
+  let res = await go(m);
+  if(res.status === 404 || res.status === 400){
+    const err = await res.clone().json().catch(()=>({}));
+    const em = ((err.error||{}).message||"").toLowerCase();
+    if(em.includes("no longer available") || em.includes("not found") || em.includes("deprecated")){
+      const lr = await fetch(`https://generativelanguage.googleapis.com/v1beta/models?key=${encodeURIComponent(key)}`);
+      const ld = await lr.json().catch(()=>({}));
+      const cands = (ld.models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes("generateContent") && /gemini.*flash/i.test(x.name)).map(x=>x.name.replace(/^models\//,"")).sort().reverse();
+      if(cands.length){ localStorage.setItem("hat_gem_auto_model", cands[0]); res = await go(cands[0]); }
     }
-    if(cur.trim()) chunks.push(cur.trim());
   }
-  return chunks;
+  return res;
 }
-
-function localSeedSynthesis(title, tip, seed, prompt){
-  const q = (prompt || "").toLowerCase();
-  const words = [...new Set(q.split(/[^a-z0-9]+/).filter(w => w.length > 2 && !/^(what|when|where|which|how|why|does|this|that|with|from|into|about|give|brief|field)$/.test(w)))];
-  if(/urine|piss|pee/.test(q) && /yellow|color|colour/.test(q)){
-    return "Physiology Note: Urine is yellow primarily due to urochrome (urobilin), a pigment formed as the liver and kidneys break down heme from worn-out red blood cells. Darker amber indicates concentrated urine (low hydration); pale straw indicates normal hydration.";
-  }
-  const paras = chunkSeedParagraphs(seed, 320);
-  const scored = paras.map((para, idx) => {
-    const low = para.toLowerCase();
-    const hits = words.reduce((acc, w) => acc + (low.includes(w) ? 2 : 0), 0);
-    const phraseBonus = (q.length > 6 && low.includes(q)) ? 5 : 0;
-    return { para, idx, score: hits + phraseBonus };
-  });
-  const top = scored.filter(x => x.score > 0).sort((a, b) => b.score - a.score || a.idx - b.idx).slice(0, 2).sort((a, b) => a.idx - b.idx).map(x => x.para);
-  const hdr = `[Local Seed Synthesis | Q: "${prompt}"]\n\n`;
-  if(top.length) return hdr + top.join("\n\n");
-  return hdr + (tip ? tip + "\n\n" : "") + paras.slice(0, 2).join("\n\n");
-}
-
 async function askGemini(){
   const key = (localStorage.getItem("hat_gem_key") || "").trim();
   const model = document.getElementById("gem-model").value;
-  const title = document.getElementById("d-title").textContent;
-  const tip = document.getElementById("d-tip").textContent;
   const seed = document.getElementById("d-seed").value;
-  const prompt = document.getElementById("d-prompt").value.trim() || "Give a concise, practical field brief on this topic.";
+  const prompt = document.getElementById("d-prompt").value.trim();
   const box = document.getElementById("d-reply");
-  if(!key){
-    const fb = localSeedSynthesis(title, tip, seed, prompt);
-    box.textContent = fb;
-    speakText(fb);
-    showPublicFallbackPill("No Gemini API key saved in browser");
-    return;
-  }
+  if(!prompt) return;
+  if(!key){ box.textContent = "Please paste and save a Google Gemini API key in the top bar first."; return; }
   box.textContent = "Grokking...";
   try {
-    const res = await fetch(`https://googleapis.com{model}:generateContent?key=${encodeURIComponent(key)}`, {
-      method: "POST",
-      headers: {"Content-Type": "application/json"},
-      body: JSON.stringify({
+    const res = await gemFetch(key, model, {
         systemInstruction: { parts: [{ text: seed }] },
         contents: [{ role: "user", parts: [{ text: prompt }] }]
-      })
-    });
+      });
     const data = await res.json();
-    if(data.error) throw new Error(data.error.message);
-    const reply = data.candidates?.?.content?.parts?.?.text || "No response returned.";
+    if(data.error){ box.textContent = "API Error: " + data.error.message; return; }
+    const reply = data.candidates?.[0]?.content?.parts?.[0]?.text || "No response returned.";
     box.textContent = reply;
     speakText(reply);
   } catch(err) {
-    const fb = localSeedSynthesis(title, tip, seed, prompt);
-    box.textContent = fb;
-    speakText(fb);
-    showPublicFallbackPill(err.message);
+    box.textContent = "Network / Offline error: " + err.message;
   }
 }
 
-async function speakText(txt){
-  if(!txt) return;
-  const clean = txt.replace(/[*#_`]/g, "").trim();
-  
-    try {
-      const r = await fetch("http://127.0.0.1:5002", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({text:clean})});
-      if(r.ok) return;
-  } catch(e) {}
-  if("speechSynthesis" in window) {
-    window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(clean);
-    const vs = window.speechSynthesis.getVoices();
-    const pref = vs.find(v => /Natural|Google|en-CA|en-US/i.test(v.name + " " + v.lang) && !/espeak/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang));
-    if(pref) u.voice = pref;
-    u.rate = 1.0;
-    window.speechSynthesis.speak(u);
-  }
+function speakText(txt){
+  if(!("speechSynthesis" in window) || !txt) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt.replace(/[*#_`]/g, ""));
+  u.rate = 1.02;
+  window.speechSynthesis.speak(u);
 }
-function stopSpeak(){
-  fetch("http://127.0.0",{method:"POST"}).catch(()=>{});
-  if("speechSynthesis" in window) window.speechSynthesis.cancel();
-}
+function stopSpeak(){ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }
 
 function tick(){
   document.getElementById("live-clock").textContent = new Date().toLocaleTimeString("en-CA",{timeZone:"America/Vancouver",hour12:false}) + " PT";
@@ -602,5 +507,6 @@ renderL();
 })();
 </script>
 
+<script src="../wan0_hub.js"></script>
 </body>
 </html>
