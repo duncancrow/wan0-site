@@ -80,7 +80,7 @@ textarea,select{background:var(--bg);color:var(--txt);border:1px solid var(--bdr
   <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
     <button class="btn btn-alt" onclick="navigator.clipboard.writeText(document.getElementById('d-seed').value)">Copy Seed</button>
     <button class="btn btn-alt" onclick="speakText(document.getElementById('d-reply').textContent)">Speak Reply</button>
-    <button class="btn btn-alt" onclick="stopSpeak()">Mute</button>
+    <button class="btn btn-alt" onclick="stopSpeak()">Mute</button><button class="btn btn-alt" onclick="var k=prompt('API Key (APIVALE, OpenRouter, or Gemini):',localStorage.getItem('hat_gem_key')||'');if(k!==null){localStorage.setItem('hat_gem_key',k.trim());alert(k.trim()?'Key saved!':'Key cleared.');}">Key</button>
   </div>
 
   <div style="margin-top:14px;border-top:1px solid var(--bdr);padding-top:12px;">
@@ -407,7 +407,7 @@ async function gemFetch(key, model, payload){
 }
 async function askGemini(){
   const key = (localStorage.getItem("hat_gem_key") || "").trim();
-  const model = document.getElementById("gem-model").value;
+  const model = (document.getElementById("gem-model")?|{value:"gemini-flash-latest"}).value;
   const seed = document.getElementById("d-seed").value;
   const prompt = document.getElementById("d-prompt").value.trim();
   const box = document.getElementById("d-reply");
