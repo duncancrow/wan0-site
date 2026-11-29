@@ -385,7 +385,7 @@ async function gemFetch(key, model, payload){
   if(!key.startsWith("AIza")){
     const u = key.startsWith("sk-or-") ? "https://openrouter.ai/api/v1/chat/completions" : "https://api.apivale.com/v1/chat/completions";
     const md = key.startsWith("sk-or-") ? "google/gemini-flash-latest" : "glm-5.3-flash";
-    const sys = payload.systemInstruction?.[0]?.parts?.[0]?.text || "";
+    const sys = payload.systemInstruction?.parts?.[0]?.text || "";
     const usr = payload.contents?.[0]?.parts?.[0]?.text || "";
     return fetch(u, {method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:md,reasoning:key.startsWith('sk-or-')?undefined:{effort:'low'},messages:[{role:"system",content:sys},{role:"user",content:usr}]})});
   }
@@ -421,7 +421,7 @@ async function askGemini(){
       });
     const data = await res.json();
     if(data.error){ box.textContent = "API Error: " + data.error.message; return; }
-    const reply = data.choices?.[0]?.message?.[0]?.content || data.candidates?.[0]?.content?.[0]?.parts?.[0]?.text || "No response returned.";
+    const reply = data.choices?.[0]?.message?.content || data.candidates?.[0]?.content?.parts?.[0]?.text || "No response returned.";
     box.textContent = reply;
     speakText(reply);
   } catch(err) {
