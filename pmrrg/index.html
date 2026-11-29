@@ -407,7 +407,7 @@ async function gemFetch(key, model, payload){
 }
 async function askGemini(){
   const key = (localStorage.getItem("hat_gem_key") || "").trim();
-  const model = (document.getElementById("gem-model")?|{value:"gemini-flash-latest"}).value;
+  const model = (document.getElementById("gem-model"),,{value:"gemini-flash-latest"}).value;
   const seed = document.getElementById("d-seed").value;
   const prompt = document.getElementById("d-prompt").value.trim();
   const box = document.getElementById("d-reply");
