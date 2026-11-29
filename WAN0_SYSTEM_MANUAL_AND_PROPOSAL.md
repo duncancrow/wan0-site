@@ -39,7 +39,7 @@ Every node ships with a floating, self-healing **Status Drag Rack** (`⠿ ON AIR
 | **Mobile Companion App (Google Play)** | Residents & field volunteers on Android phones | One-tap install, offline-cached local reference maps, community alerts, and quick field cards. | **$5–$10 CAD** *(App store)* |
 | **Turnkey Municipal / EOC Node** | Towns, Regional Districts (RDMW), fire halls & reception centers | Instant digital OS/software package, signed node token, live dual-band radio capture + instant clip recall, self-editable `.csv` Primed Conversations, and an official regional subdomain (`<town>.wan0.fyi`). | **$975 CAD** *(Perpetual — zero annual lock-in)* |
 
-*Note: Public emergency pages hosted on regional subdomains (`pmrrg.wan0.fyi`, `rdmw.wan0.fyi`, `phrrg.wan0.fyi`) remain free for residents to view—requiring zero municipal tokens for public access.*
+*Note: Public emergency pages hosted on regional subdomains (`wan0.fyi/pmrrg`, `rdmw.wan0.fyi`, `phrrg.wan0.fyi`) remain free for residents to view—requiring zero municipal tokens for public access.*
 
 ---
 
