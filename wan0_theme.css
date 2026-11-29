@@ -1,0 +1,8 @@
+@import url('https://googleapis.com');
+:root{--bg:#0b1116;--card:#131c24;--bdr:#233342;--txt:#e6f0f8;--cyn:#7fdbff;--grn:#2ecc40;--gld:#ffdc00;}
+*{box-sizing:border-box;font-family:'Quicksand',system-ui,-apple-system,sans-serif !important;}
+pre,code,textarea.payload{font-family:'DejaVu Sans Mono',monospace !important;}
+body{background:var(--bg) !important;color:var(--txt) !important;line-height:1.6 !important;}
+.tray-card,.card,.panel,.vault-box,.edit-panel,.nav-bar,.scanner-bar{background:var(--card) !important;border:1px solid var(--bdr) !important;border-radius:10px !important;}
+input,textarea,select{background:#0f171e !important;color:var(--txt) !important;border:1px solid var(--bdr) !important;border-radius:8px !important;}
+button,.btn{border-radius:8px !important;font-weight:600 !important;}table{width:100%;border-collapse:collapse;background:var(--card) !important;border:1px solid var(--bdr) !important;}th{background:#16222d !important;color:var(--cyn) !important;padding:10px;text-align:left;}td{padding:9px 10px;border-bottom:1px solid #1c2a36 !important;}
