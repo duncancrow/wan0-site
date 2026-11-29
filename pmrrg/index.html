@@ -387,7 +387,7 @@ async function gemFetch(key, model, payload){
     const md = key.startsWith("sk-or-") ? "google/gemini-flash-latest" : "glm-5.3-flash";
     const sys = payload.systemInstruction?.[0]?.parts?.[0]?.text || "";
     const usr = payload.contents?.[0]?.parts?.[0]?.text || "";
-    return fetch(u, {method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:md,messages:[{role:"system",content:sys},{role:"user",content:usr}]})});
+    return fetch(u, {method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+key},body:JSON.stringify({model:md,reasoning:key.startsWith('sk-or-')?undefined:{effort:'low'},messages:[{role:"system",content:sys},{role:"user",content:usr}]})});
   }
   let m = localStorage.getItem("hat_gem_auto_model") || model;
   if(/gemini-2/.test(m)){ localStorage.removeItem("hat_gem_auto_model"); m = model; }
@@ -412,7 +412,7 @@ async function askGemini(){
   const prompt = document.getElementById("d-prompt").value.trim();
   const box = document.getElementById("d-reply");
   if(!prompt) return;
-  if(!key){ box.textContent = "Please paste and save a Google Gemini API key in the top bar first."; return; }
+  if(!key){ const loc = seed.split(/[.!?]+/).filter(x=>x.trim().length>20).slice(0,3).join(". "); box.textContent = loc + " (Save an API key above for live AI synthesis.)"; speakText(loc); return; }
   box.textContent = "Grokking...";
   try {
     const res = await gemFetch(key, model, {
