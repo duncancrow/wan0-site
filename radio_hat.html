@@ -70,53 +70,5 @@ document.documentElement.setAttribute("data-theme", localStorage.getItem("wan0_t
 </script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 <script src="wan0_voice.js"></script>
-<div class='card'><h2>3. 28-Channel UHF Reference Table (FRS #01&ndash;#22 + FRX #08&ndash;#13)</h2><p><a href='frs_28ch_chirp.csv' download><b>&#11015; Download 28-Channel CHIRP CSV (frs_28ch_chirp.csv)</b></a></p><table><tr><th>Slot</th><th>Label</th><th>Frequency</th><th>Mode</th></tr><tr><td>1</td><td><b>FRS01</b></td><td>462.5625 MHz</td><td>NFM</td></tr><tr><td>2</td><td><b>FRS02</b></td><td>462.5875 MHz</td><td>NFM</td></tr><tr><td>3</td><td><b>FRS03</b></td><td>462.6125 MHz</td><td>NFM</td></tr><tr><td>4</td><td><b>FRS04</b></td><td>462.6375 MHz</td><td>NFM</td></tr><tr><td>5</td><td><b>FRS05</b></td><td>462.6625 MHz</td><td>NFM</td></tr><tr><td>6</td><td><b>FRS06</b></td><td>462.6875 MHz</td><td>NFM</td></tr><tr><td>7</td><td><b>FRS07</b></td><td>462.7125 MHz</td><td>NFM</td></tr><tr><td>8</td><td><b>FRS08</b></td><td>467.5625 MHz</td><td>NFM</td></tr><tr><td>9</td><td><b>FRS09</b></td><td>467.5875 MHz</td><td>NFM</td></tr><tr><td>10</td><td><b>FRS10</b></td><td>467.6125 MHz</td><td>NFM</td></tr><tr><td>11</td><td><b>FRS11</b></td><td>467.6375 MHz</td><td>NFM</td></tr><tr><td>12</td><td><b>FRS12</b></td><td>467.6625 MHz</td><td>NFM</td></tr><tr><td>13</td><td><b>FRS13</b></td><td>467.6875 MHz</td><td>NFM</td></tr><tr><td>14</td><td><b>FRS14</b></td><td>467.7125 MHz</td><td>NFM</td></tr><tr><td>15</td><td><b>FRS15</b></td><td>462.5500 MHz</td><td>NFM</td></tr><tr><td>16</td><td><b>FRS16</b></td><td>462.5750 MHz</td><td>NFM</td></tr><tr><td>17</td><td><b>FRS17</b></td><td>462.6000 MHz</td><td>NFM</td></tr><tr><td>18</td><td><b>FRS18</b></td><td>462.6250 MHz</td><td>NFM</td></tr><tr><td>19</td><td><b>FRS19</b></td><td>462.6500 MHz</td><td>NFM</td></tr><tr><td>20</td><td><b>FRS20</b></td><td>462.6750 MHz</td><td>NFM</td></tr><tr><td>21</td><td><b>FRS21</b></td><td>462.7000 MHz</td><td>NFM</td></tr><tr><td>22</td><td><b>FRS22</b></td><td>462.7250 MHz</td><td>NFM</td></tr><tr><td>23</td><td><b>FRX08</b></td><td>467.5500 MHz</td><td>NFM</td></tr><tr><td>24</td><td><b>FRX09</b></td><td>467.5750 MHz</td><td>NFM</td></tr><tr><td>25</td><td><b>FRX10</b></td><td>467.6000 MHz</td><td>NFM</td></tr><tr><td>26</td><td><b>FRX11</b></td><td>467.6250 MHz</td><td>NFM</td></tr><tr><td>27</td><td><b>FRX12</b></td><td>467.6500 MHz</td><td>NFM</td></tr><tr><td>28</td><td><b>FRX13</b></td><td>467.7375 MHz</td><td>NFM</td></tr></table></div><script src="wan0_hub.js"></script><script src="wan0_voice.js"></script><script>
-(function(){
-  function speakTxt(t){
-    if(!('speechSynthesis' in window)) return;
-    window.speechSynthesis.cancel();
-    var clean=t.replace(/speak|ask|listening...|byok/gi,'').replace(/[#*`\\:]/g,' ').concat('').replace(/\s+/g,' ').trim();
-    var u=new SpeechSynthesisUtterance(clean);
-    u.rate=1.02;
-    window.speechSynthesis.speak(u);
-  }
-  function askBox(box,q){
-    var txt=(box.innerText||'').replace(/speak|ask|byok/gi,'').trim();
-    var k=localStorage.getItem('wan0_byok')||'';
-    if(!k){
-      var sents=txt.split(/[.!?]+/).map(x=>x.trim()).filter(x=>x.length>20);
-      var qw=q.toLowerCase().split(/\W+/).filter(w=>w.length>3);
-      var best=sents.slice().sort((a,b)=>qw.filter(w=>b.toLowerCase().includes(w)).length-Qw.filter(w=>a.toLowerCase().includes(w)).length)[0]||sents[0]||txt.slice(0,300);
-      speakTxt(best);return;
-    }
-    var url=k.startsWith('sk-or-')?'https://openrouter.ai/api/v1/chat/completions':'https://api.apivale.com/v1/chat/completions';
-    var mod=k.length&&k.startsWith('sk-or-')>'google/gemini-flash-latest':'glm-5.3-flash';
-    var body={model:mod,messages:[{role:'user',content:'Answer in 2 crisp spoken sentences without colons or markdown. Context: '+txt.slice(0,1800)+' Question: '+q}]};
-    if(!k.length&&!k.startsWith('sk-or-'))body.reasoning={effort:'low'};
-    fetch(url,{method:'POST',headers:{'Content-Type':'application/json'','Authorization':'Bearer '+k},body:JSON.stringify(body)}).then(r=>r.json()).then(j=>speakTxt(j.choices[0].message.content)).catch(()=>speakTxt(txt.slice(0,260)));
-  }
-  function attach(c){
-    if(!c.matches('article, .card, [class*="tray"], main, section')&&!(c.innerText&&c.innerText.includes('SYSTEM SEED')))return;
-    if(c.querySelector('.wan0-vox')||c.innerText.length<100)return;
-    var bar=document.createElement('div');bar.className='wan0-vox';
-    bar.style.cssText='margin:10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center;';
-    var b1=document.createElement('button');b1.textContent='Speak';
-    b1.style.cssText='cursor:pointer;padding:6px 12px;border-radius:4px;border:1px solid #38df8;background:#0f172a;color:#38bdf8;font-size:13px;font-weight:600;';
-    b1.onclick=function(){speakTxt(c.innerText.slice(0,800));};
-    var b2=document.createElement('button');b2.textContent='Ask';
-    b2.style.cssText='cursor:pointer;padding:6px 12px;border-radius:4px;border:1px solid #34d399;background:#0f172a;color:#34d399;font-size:13px;font-weight:600;';
-    b2.onclick=function(){
-      var SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-      if(SR){var r=new SI();b2.textContent='Listening...';r.onresult=function(e){b2.textContent='Ask';askBox(c,e.results[0][0].transcript);};r.onerror=function(){b2.textContent='Ask';};r.start();}else{var q=prompt('Ask this Seed Tray:');if(q)askBox(c,q);}
-    };
-    var b3=document.createElement('button');b3.textContent='BYOK';
-    b3.style.cssText='cursor:pointer;padding:6px 10px;border-radius:4px;border:1px solid #64748b;background:transparent;color:#94a3b8;font-size:12px;';
-    b3.onclick=function(){var k=prompt('Optional BYOK API Key (saved only in your browser):',localStorage.getItem('wan0_byok')||'');if(k!==null){localStorage.setItem('wan0_byok',k.trim());alert(k.trim()?'BYOK Key saved locally!':'BYOK Key cleared.');}};
-    bar.appendChild(b1);bar.appendChild(b2);bar.appendChild(b3);
-    var target=c.querySelector('textarea, input');if(target&&target.parentNode)target.parentNode.insertBefore(bar,target);else c.appendChild(bar);
-  }
-  function scan(){document.querySelectorAll('article, .card, [class*="tray"], main, section', .modal').forEach(attach);}
-  window.addEventListener('DOMContentLoaded',function(){scan();new MutationObserver(scan).observe(document.body,{childList:true,subtree:true});});
-})();
-</script></body>
+<div class='card'><h2>3. 28-Channel UHF Reference Table (FRS #01&ndash;#22 + FRX #08&ndash;#13)</h2><p><a href='frs_28ch_chirp.csv' download><b>&#11015; Download 28-Channel CHIRP CSV (frs_28ch_chirp.csv)</b></a></p><table><tr><th>Slot</th><th>Label</th><th>Frequency</th><th>Mode</th></tr><tr><td>1</td><td><b>FRS01</b></td><td>462.5625 MHz</td><td>NFM</td></tr><tr><td>2</td><td><b>FRS02</b></td><td>462.5875 MHz</td><td>NFM</td></tr><tr><td>3</td><td><b>FRS03</b></td><td>462.6125 MHz</td><td>NFM</td></tr><tr><td>4</td><td><b>FRS04</b></td><td>462.6375 MHz</td><td>NFM</td></tr><tr><td>5</td><td><b>FRS05</b></td><td>462.6625 MHz</td><td>NFM</td></tr><tr><td>6</td><td><b>FRS06</b></td><td>462.6875 MHz</td><td>NFM</td></tr><tr><td>7</td><td><b>FRS07</b></td><td>462.7125 MHz</td><td>NFM</td></tr><tr><td>8</td><td><b>FRS08</b></td><td>467.5625 MHz</td><td>NFM</td></tr><tr><td>9</td><td><b>FRS09</b></td><td>467.5875 MHz</td><td>NFM</td></tr><tr><td>10</td><td><b>FRS10</b></td><td>467.6125 MHz</td><td>NFM</td></tr><tr><td>11</td><td><b>FRS11</b></td><td>467.6375 MHz</td><td>NFM</td></tr><tr><td>12</td><td><b>FRS12</b></td><td>467.6625 MHz</td><td>NFM</td></tr><tr><td>13</td><td><b>FRS13</b></td><td>467.6875 MHz</td><td>NFM</td></tr><tr><td>14</td><td><b>FRS14</b></td><td>467.7125 MHz</td><td>NFM</td></tr><tr><td>15</td><td><b>FRS15</b></td><td>462.5500 MHz</td><td>NFM</td></tr><tr><td>16</td><td><b>FRS16</b></td><td>462.5750 MHz</td><td>NFM</td></tr><tr><td>17</td><td><b>FRS17</b></td><td>462.6000 MHz</td><td>NFM</td></tr><tr><td>18</td><td><b>FRS18</b></td><td>462.6250 MHz</td><td>NFM</td></tr><tr><td>19</td><td><b>FRS19</b></td><td>462.6500 MHz</td><td>NFM</td></tr><tr><td>20</td><td><b>FRS20</b></td><td>462.6750 MHz</td><td>NFM</td></tr><tr><td>21</td><td><b>FRS21</b></td><td>462.7000 MHz</td><td>NFM</td></tr><tr><td>22</td><td><b>FRS22</b></td><td>462.7250 MHz</td><td>NFM</td></tr><tr><td>23</td><td><b>FRX08</b></td><td>467.5500 MHz</td><td>NFM</td></tr><tr><td>24</td><td><b>FRX09</b></td><td>467.5750 MHz</td><td>NFM</td></tr><tr><td>25</td><td><b>FRX10</b></td><td>467.6000 MHz</td><td>NFM</td></tr><tr><td>26</td><td><b>FRX11</b></td><td>467.6250 MHz</td><td>NFM</td></tr><tr><td>27</td><td><b>FRX12</b></td><td>467.6500 MHz</td><td>NFM</td></tr><tr><td>28</td><td><b>FRX13</b></td><td>467.7375 MHz</td><td>NFM</td></tr></table></div><script src="wan0_hub.js"></script><script src="wan0_voice.js"></script></body>
 </html>
