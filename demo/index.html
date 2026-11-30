@@ -77,10 +77,10 @@ window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt.slice(0
 window.speechSynthesis.speak(u);}
 function toggleVoice(){voiceOn=!voiceOn;const b=document.getElementById("voiceBtn");
 b.textContent=voiceOn?"Voice Tour: ON":"Voice Tour: MUTED";b.className=voiceOn?"go":"warn";}
-function loadTray(){const t=TRAYS[sel.value]||TRAYS||{};
+function loadTray(){const t=TRAYS[sel.value]||TRAYS[0]||{};
 const body=(t.guidance_text||"").split("\n").filter(Boolean);
 document.getElementById("trayExplain").innerHTML="<strong>Why this tray matters:</strong> "+
-"Grounds answers offline.<br><em>Preview:</em> "+(body||"").slice(0,170);}loadTray();
+"Grounds answers offline.<br><em>Preview:</em> "+(body[0]||"").slice(0,170);}loadTray();
 function setTach(p,l){document.getElementById("rpmFill").style.width=p+"%";
 document.getElementById("rpmTxt").textContent=l;}
 function revTach(){setTach(86,"6,950 RPM (Active)");setTimeout(()=>setTach(32,"1,450 RPM"),1600);}
@@ -90,11 +90,11 @@ function streamLines(ls){if(animTimer)clearInterval(animTimer);let i=0;revTach()
 const o=document.getElementById("askOut");o.textContent="";
 animTimer=setInterval(()=>{if(i<ls.length){o.textContent+=(i?"\n":"")+ls[i++];}
 else{clearInterval(animTimer);speak(ls[ls.length-1]);}},420);}
-function runAnimatedSample(){const t=TRAYS[sel.value]||TRAYS||{};
+function runAnimatedSample(){const t=TRAYS[sel.value]||TRAYS[0]||{};
 const p=(t.guidance_text||"Verify channel spacing.").split("\n").filter(Boolean);
 streamLines(["[1/3] Locking Tray: "+(t.title||"SOP"),"[2/3] Filtering off-topic noise...",
 "[3/3] BRIEF: "+p.slice(0,2).join(" ")]);}
-function runCustomAsk(){const t=TRAYS[sel.value]||TRAYS||{};
+function runCustomAsk(){const t=TRAYS[sel.value]||TRAYS[0]||{};
 const q=document.getElementById("qInput").value.trim()||"Primary field action?";
 streamLines(["[1/3] Tray: "+(t.title||"SOP"),"[2/3] Q: "+q,"[3/3] Ready offline."]);}
 function speakOut(){speak(document.getElementById("askOut").textContent);}
@@ -108,13 +108,13 @@ function simPtt(ch,msg,s){revTach();CLIPS.unshift({ch,ts:"NOW",msg,s});renderRac
 const STEPS=[["step1","1. Seed Trays","Pick a tray and run the moving three-step brief."],
 ["step2","2. Tachometer","Tracks engine load while keeping your session isolated."],
 ["step3","3. Tattler Rack","Click Simulate PTT to hear voice-gated splash collapse."]];
-function showTour(){STEPS.forEach(s=>document.getElementById(s).classList.remove("focus-ring"));
-const c=STEPS[tourIdx];document.getElementById(c).classList.add("focus-ring");
-document.getElementById("tourTitle").textContent=c;
+function showTour(){STEPS.forEach(s=>document.getElementById(s[0]).classList.remove("focus-ring"));
+const c=STEPS[tourIdx];document.getElementById(c[0]).classList.add("focus-ring");
+document.getElementById("tourTitle").textContent=c[1];
 document.getElementById("tourBody").textContent=c;
-document.getElementById("tourBox").style.display="block";speak(c);}
+document.getElementById("tourBox").style.display="block";speak(c[2]);}
 function startTour(){tourIdx=0;showTour();}
 function nextTour(){tourIdx=(tourIdx+1)%STEPS.length;showTour();}
-function speakCurrentTour(){speak(STEPS[tourIdx]);}
+function speakCurrentTour(){speak(STEPS[tourIdx][2]);}
 function endTour(){document.getElementById("tourBox").style.display="none";}
 </script></body></html>
