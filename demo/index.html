@@ -115,7 +115,7 @@ const CLIPS=[{ch:"CH08",ts:"21:14",msg:"Port McNeill mobile: clean 25 kHz spacin
 {ch:"CH04",ts:"14:57",msg:"2W test [CH18/19/05 sideband noise collapsed].",s:true}];
 function renderRack(){document.getElementById("tattlerRack").innerHTML=CLIPS.map(c=>
 '<div class="rack-item '+(c.s?'splash':'')+'"><strong>'+c.ch+'</strong> '+c.ts+'<br>'+c.msg+
-'<br><button onclick="speak(''+c.msg+'')">Play Voice</button></div>').join("");}
+'<br><button onclick="speak(this.dataset.msg)" data-msg="'+c.msg+'">Play Voice</button></div>').join("");}
 renderRack();
 function simPtt(ch,msg,s){revTach();CLIPS.unshift({ch,ts:"NOW",msg,s});renderRack();speak(msg);}
 const STEPS=[["step1","1. Seed Trays","Pick a tray and run the moving three-step brief."],
