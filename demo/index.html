@@ -108,14 +108,14 @@ function renderRack(){document.getElementById("tattlerRack").innerHTML=CLIPS.map
 '<div class="rack-item '+(c.s?'splash':'')+'"><strong>'+c.ch+'</strong> '+c.ts+'<br>'+c.msg+
 '<br><button onclick="speak(this.dataset.msg)" data-msg="'+c.msg+'">Play Voice</button></div>').join("");}
 renderRack();
-function simPtt(ch,msg,s,k){revTach();CLIPS.unshift({ch,ts:"NOW",msg,s,k)};renderRack();playClip(k,msg);}
+function simPtt(ch,msg,s,k){revTach();CLIPS.unshift({ch,ts:"NOW",msg,s,k});renderRack();playClip(k,msg);}
 const STEPS=[["step1","1. Seed Trays","Pick a tray and run the moving three-step brief."],
 ["step2","2. Tachometer","Tracks engine load while keeping your session isolated."],
 ["step3","3. Tattler Rack","Click Simulate PTT to hear voice-gated splash collapse."]];
 function showTour(){STEPS.forEach(s=>document.getElementById(s[0]).classList.remove("focus-ring"));
 const c=STEPS[tourIdx];document.getElementById(c[0]).classList.add("focus-ring");
 document.getElementById("tourTitle").textContent=c[1];
-document.getElementById("tourBody").textContent=c;
+document.getElementById("tourBody").textContent=c[2];
 document.getElementById("tourBox").style.display="block";playClip('tour' + tourIdx, c[2]);}
 function startTour(){tourIdx=0;showTour();}
 function nextTour(){tourIdx=(tourIdx+1)%STEPS.length;showTour();}
