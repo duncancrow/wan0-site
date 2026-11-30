@@ -43,6 +43,7 @@ box-shadow:0 10px 28px rgba(0,0,0,.75);z-index:9999;pointer-events:none;}
 <div><span id="modeBadge" class="pill ok">AIR-GAP READY</span>
 <button id="voiceBtn" class="go" onclick="toggleVoice()">Voice Tour: ON</button>
 <button class="gold" onclick="startTour()">Start Spoken Tour</button>
+<button class="go" onclick="playClip('tour0','Piper neural voice online.')">Test Piper Voice</button>
 <a href="../index.html"><button>Back to wan0.fyi</button></a></div></div>
 <div id="tourBox" class="tour"><strong style="color:#ffdc00;" id="tourTitle">Step 1</strong>
 <p id="tourBody" style="margin:6px 0 10px;"></p>
@@ -135,9 +136,9 @@ function playClip(key, fallbackTxt) {
   if (activeAudio) { activeAudio.pause(); activeAudio = null; }
   if ("speechSynthesis" in window) window.speechSynthesis.cancel();
   if (key) {
-    if (b) b.textContent = "Speaking (Piper)...";
+    if (b) { b.textContent = "SPEAKING (PIPER LIVE)"; b.style.background = "#2ecc40"; b.style.color = "#000"; }
     activeAudio = new Audio("audio/" + key + ".ogg");
-    activeAudio.onended = activeAudio.onerror = () => { if (b && voiceOn) b.textContent = "Voice Tour: ON"; };
+    activeAudio.onended = activeAudio.onerror = () => { if (b && voiceOn) { b.textContent = "Voice Tour: ON"; b.style.background = ""; b.style.color = ""; } };
     activeAudio.play().catch(() => speak(fallbackTxt));
     return;
   }
