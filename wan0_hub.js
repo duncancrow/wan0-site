@@ -1,11 +1,11 @@
 (function(){
   const HATS = [
     {lbl:"🚨 EOC",c:"#dc2626",bg:"rgba(220,38,38,.15)",links:[["PMRRG Node","/pmrrg/index.html"],["Seed Matrix","/matrix#wall-o-sain"],["Ch.16 Rule","/index.html"]]},
-    {lbl:"📻 RADIO",c:"#d97706",bg:"rgba(217,119,6,.15)",links:[["Live Clips","/clips"],["All Raw RX","/clips?raw=1"],["Community Radio Guide","manuals/radio_prepper.html"]]},
+    {lbl:"📻 RADIO",c:"#d97706",bg:"rgba(217,119,6,.15)",links:[["Live Clips","/clips"],["All Raw RX","/clips?raw=1"],["Community Radio Guide","/manuals/radio_prepper.html"]]},
     {lbl:"🌲 MAVEN",c:"#16a34a",bg:"rgba(22,163,74,.15)",links:[["Maven Craft","/maven_hat.html"],["Tension Tray","/matrix"],["Boreal Notes","/pmrrg/index.html"]]},
     {lbl:"🌐 WEB",c:"#0284c7",bg:"rgba(2,132,199,.15)",links:[["Fresh Wire","/web_hat.html"],["Weather & Geo","/web_hat.html#geo"],["Merge Trays","/matrix"]]},
     {lbl:"🎤 VOCAL",c:"#9333ea",bg:"rgba(147,51,234,.15)",links:[["PTT & Coach","#ptt"],["Recall Clips","/clips"]]},
-    {lbl:"🧢 YOUR HAT$",c:"#0d9488",bg:"rgba(13,148,136,.15)",links:[["$20 Sovereign Kit","/index.html"],["Portable Zip","/wan0_portable_crossplatform.zip"],["Custom Tray","/matrix"]]}
+    {lbl:"🧢 YOUR HAT$",c:"#0d9488",bg:"rgba(13,148,136,.15)",links:[["$20 Sovereign Kit","/index.html"],["Portable Zip","/wan0-hat-toolkit.zip"],["Custom Tray","/matrix"]]}
   ];
   window.addEventListener("DOMContentLoaded", function(){
     if(document.getElementById("wan0-hub")) return;
