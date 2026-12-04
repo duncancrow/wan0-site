@@ -1,7 +1,7 @@
 (function(){
   const HATS = [
     {lbl:"🚨 EOC",c:"#dc2626",bg:"rgba(220,38,38,.15)",links:[["PMRRG Node","/pmrrg/index.html"],["Seed Matrix","/matrix#wall-o-sain"],["Ch.16 Rule","/index.html"]]},
-    {lbl:"📻 RADIO",c:"#d97706",bg:"rgba(217,119,6,.15)",links:[["Live Clips","/clips"],["All Raw RX","/clips?raw=1"],["Community Radio Guide","radio_hat.html"]]},
+    {lbl:"📻 RADIO",c:"#d97706",bg:"rgba(217,119,6,.15)",links:[["Live Clips","/clips"],["All Raw RX","/clips?raw=1"],["Community Radio Guide","manuals/radio_prepper.html"]]},
     {lbl:"🌲 MAVEN",c:"#16a34a",bg:"rgba(22,163,74,.15)",links:[["Maven Craft","/maven_hat.html"],["Tension Tray","/matrix"],["Boreal Notes","/pmrrg/index.html"]]},
     {lbl:"🌐 WEB",c:"#0284c7",bg:"rgba(2,132,199,.15)",links:[["Fresh Wire","/web_hat.html"],["Weather & Geo","/web_hat.html#geo"],["Merge Trays","/matrix"]]},
     {lbl:"🎤 VOCAL",c:"#9333ea",bg:"rgba(147,51,234,.15)",links:[["PTT & Coach","#ptt"],["Recall Clips","/clips"]]},
