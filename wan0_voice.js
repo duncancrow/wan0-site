@@ -5,20 +5,15 @@
     if("speechSynthesis" in window) window.speechSynthesis.cancel();
   };
   window.speakText = async function(txt){
-    const clean = String(txt || "").replace(/[*#_`>]/g, " ").replace(/\s+/g, " ").trim();
+    const clean = String(txt || "").replace(/[*#_`>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 1200);
     if(!clean) return;
     window.stopSpeak();
     try {
-      const r = await fetch(PIPER_BASE + "/speak", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        body: JSON.stringify({text: clean})
-      });
+      const r = await fetch("/speak?text=" + encodeURIComponent(clean));
       if(r.ok) return;
     } catch(e){}
     if("speechSynthesis" in window){
       const u = new SpeechSynthesisUtterance(clean);
-      u.rate = 1.0;
       window.speechSynthesis.speak(u);
     }
   };

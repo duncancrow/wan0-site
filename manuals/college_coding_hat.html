@@ -1,7 +1,10 @@
 <!DOCTYPE html><html><head><meta charset='UTF-8'><title>3. College, Trade Craft & CODING HAT Builder Guide</title><style>@font-face{font-family:'Quicksand';src:url('Quicksand_Book.otf') format('opentype');font-weight:400;}@font-face{font-family:'Quicksand';src:url('Quicksand_Bold.otf') format('opentype');font-weight:700;}html,body,body *,pre,code{font-family:'Quicksand',sans-serif !important;}body{font-family:'Quicksand',system-ui,sans-serif;background:#111;color:#eee;max-width:820px;margin:24px auto;padding:0 16px;line-height:1.65}
 h1{color:#ffb300;border-bottom:2px solid #333;padding-bottom:8px}
 h2{color:#80deea;font-size:17px;margin-top:26px}
-.card{background:#1b2026;border:1px solid #333;border-radius:6px;padding:16px;margin-bottom:14px}
+.card{cursor:pointer;background:linear-gradient(145deg,#192329,#131b20);border:1px solid #2b3d47;border-left:4px solid #5c8a7d;border-radius:10px;padding:16px 18px;margin-bottom:14px;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;position:relative;}
+.card:hover{transform:translateY(-2px);border-color:#d4b872;border-left-color:#ffd000;box-shadow:0 8px 22px rgba(0,0,0,.45);}
+.card::after{content:"Open in Seed Trays ↗";display:inline-block;margin-top:8px;font-size:.78rem;font-weight:700;color:#d4b872;letter-spacing:.3px;opacity:.82;}
+.card:hover::after{opacity:1;color:#ffd000;}
 .spoken{background:#0b1015;border-left:4px solid #00e676;padding:14px 16px;margin-bottom:18px;color:#e0f7fa;font-size:15px}
 .badge{display:inline-block;background:#263238;color:#00e5ff;border:1px solid #00838F;padding:2px 8px;border-radius:999px;font-size:12px;margin:2px 6px 2px 0;cursor:pointer;text-decoration:none}.badge:hover{background:#00e5ff;color:#000!important}
 a.btn,a.btn2,button{display:inline-block;font-weight:bold;padding:7px 14px;border-radius:4px;text-decoration:none;margin:8px 8px 0 0;font-size:13px;cursor:pointer;border:none}
@@ -30,28 +33,29 @@ Why It Matters: A tiny stock RTL-SDR stub antenna is nearly deaf at 156 MHz Mari
 - RF Choke & Weatherproofing: Wind 4 to 5 tight turns of coax (3-inch loop) right below the U-bend to stop feedline noise, wrap tap points in self-amalgamating silicone tape against salt fog, and mount the wire outside the PVC pipe so rain sheds freely.
 
 3. WATERFALL TUNING WITHOUT SPECIAL TOOLS:
-- Tune your RTL-SDR waterfall to continuous Environment Canada Weatheradio (162.400 or 162.550 MHz). Snip 1/8 inch off the top tip of the long radiator at a time until the green/yellow carrier trace peaks cleanly.</pre></div><div class='card' id='hat-operator-peer-training-guide'><strong>HAT Operator & Peer-Training Guide</strong> <span class='badge'>hat-operator-training</span><pre>Emergency Comms, 95, 4-Step Verification Loop + 2026 CCG Ch 21B/83B Weather + ISED RSS-210 FRS + 5-Min Feynman Drill, Verify live sources; CCG Ch 21B (161.650) & 83B (161.775) replaced Weatheradio March 2026; FRS Ch 1-7/15-22 2W,  Ch 8-14 0.5W; 5-min teach-back.</pre></div><div class='card' id='hack-extend-this-very-distro-with-ai'><strong>Hack & Extend This Very Distro With AI</strong> <span class='badge'>CODING HAT</span><pre>Builder's Note (right alongside the Solder-Free 14 AWG J-Pole and install guide): Every Python script, SQLIte schema, and HTML console in <big><i>this very distro</i></big> lives right on disk in plain readable files. Pop the hood with your favorite AI to add channels, scrapers, or Seed Trays.</pre></div><script>
-const sb=document.createElement('button');
-sb.textContent='🔊 Speak Selection (Piper)';
-sb.style.cssText='position:fixed;bottom:18px;right:18px;z-index:9999;display:none;background:#ffb300;color:#000;padding:10px 16px;border-radius:8px;box-shadow:0 4px 12px #000';
-document.body.appendChild(sb);let selTxt='';
-function speakNow(t){
-  if(!t)return;
-  if(location.hostname==='127.0.0.1'||location.hostname==='localhost'){
-    fetch('/speak?text='+encodeURIComponent(t)).catch(()=>{});
-  }
-  if('speechSynthesis' in window){
-    speechSynthesis.cancel();
-    const u=new SpeechSynthesisUtterance(t);
-    speechSynthesis.speak(u);
-  }
-}
-sb.onmousedown=(e)=>{e.preventDefault();e.stopPropagation();};
-document.addEventListener('mouseup',(e)=>{
-  if(e.target===sb)return;
-  const t=window.getSelection().toString().trim();
-  if(t){selTxt=t;sb.style.display='block';}
-  else{sb.style.display='none';}
+- Tune your RTL-SDR waterfall to continuous Environment Canada Weatheradio (162.400 or 162.550 MHz). Snip 1/8 inch off the top tip of the long radiator at a time until the green/yellow carrier trace peaks cleanly.</pre></div><div class='card' id='hat-operator-peer-training-guide'><strong>HAT Operator & Peer-Training Guide</strong> <span class='badge'>hat-operator-training</span><pre>Emergency Comms, 95, 4-Step Verification Loop + 2026 CCG Ch 21B/83B Weather + ISED RSS-210 FRS + 5-Min Feynman Drill, Verify live sources; CCG Ch 21B (161.650) & 83B (161.775) replaced Weatheradio March 2026; FRS Ch 1-7/15-22 2W,  Ch 8-14 0.5W; 5-min teach-back. <a href="/radio_hat.html" style="color:#ffd000;font-weight:700;">Radio &amp; CCG Frequencies &rarr;</a> &bull; <a href="/sdr_docs" style="color:#7fb3a4;font-weight:700;">SDR Tuner &rarr;</a> &bull; <a href="/code_deck" style="color:#d4b872;font-weight:700;">Deck o&#39; Code &rarr;</a></pre></div><div class='card' id='hack-extend-this-very-distro-with-ai'><strong>Hack & Extend This Very Distro With AI</strong> <span class='badge'>CODING HAT</span><pre>Builder's Note (right alongside the Solder-Free 14 AWG J-Pole and install guide): Every Python script, SQLIte schema, and HTML console in <big><i>this very distro</i></big> lives right on disk in plain readable files. Pop the hood with your favorite AI to add channels, scrapers, or Seed Trays.</pre></div><script src="/wan0_voice.js"></script><script>
+document.addEventListener("click", function(e){
+  if(e.target.closest("input,button,a,.card-chat")) return;
+  const c = e.target.closest(".card");
+  if(!c) return;
+  let box = c.querySelector(".card-chat");
+  if(box){ box.style.display = box.style.display==="none" ? "block" : "none"; return; }
+  box = document.createElement("div");
+  box.className = "card-chat";
+  box.style.cssText = "margin-top:10px;padding:10px;background:#0f161a;border:1px solid #5c8a7d;border-radius:8px;";
+  box.innerHTML = `<div style="display:flex;gap:8px;flex-wrap:wrap;"><input class="cc-q" placeholder="Ask about this card..." style="flex:1;padding:7px;background:#162127;color:#e8dec8;border:1px solid #3c505c;border-radius:6px;"><button class="cc-go" style="background:#9c6b25;color:#f5ebd6;border:1px solid #d4b872;padding:7px 12px;border-radius:6px;font-weight:700;cursor:pointer;">🧠 Ask</button><button class="cc-say" style="background:#2b6353;color:#e8dec8;border:0;padding:7px 12px;border-radius:6px;font-weight:700;cursor:pointer;">🔊 Read</button></div><div class="cc-out" style="margin-top:8px;font-size:.92rem;color:#d6e2df;white-space:pre-wrap;"></div>`;
+  c.appendChild(box);
+  const seed = c.innerText.slice(0, 1200);
+  box.querySelector(".cc-say").onclick = () => window.speakText(seed);
+  const run = async () => {
+    const q = box.querySelector(".cc-q").value.trim(); if(!q) return;
+    const out = box.querySelector(".cc-out"); out.textContent = "⏳ Thinking...";
+    try {
+      const r = await fetch("/ask",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tray_id:1,question:q+"\n\n[CARD]\n"+seed})});
+      const d = await r.json(); out.textContent = (d.reply||"").replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&amp;/g,"&");
+    } catch(err){ out.textContent = "[Offline Card Brief] " + seed.slice(0, 320); }
+  };
+  box.querySelector(".cc-go").onclick = run;
+  box.querySelector(".cc-q").onkeydown = (ev) => { if(ev.key==="Enter") run(); };
 });
-sb.onclick=(e)=>{e.preventDefault();speakNow(selTxt);};
 </script></body></html>
