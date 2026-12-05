@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en-CA"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SDR HAT Docs &amp; Tuner — wan0.fyi</title>
+<link rel="stylesheet" href="wan0_unified.css">
+</head><body><div class="win">
+<div style="display:flex;justify-content:space-between;align-items:center">
+<h1>SDR HAT Field Docs &amp; Tuner</h1>
+<a class="pill" href="/">Home (wan0.fyi)</a></div>
+<div class="card"><h2>1. Hardware Standard: Genuine RTL-SDR Blog V3</h2>
+<p>Our reference nodes standardize on genuine <strong>RTL-SDR Blog V3</strong>
+dongles (R820T2 + 0.5 PPM TCXO) to hold frequency within &plusmn;250 Hz at
+462 MHz from cold boot with <code>PPM = 0</code>.</p>
+<p>For fixed stations, an <strong>insulated 12-gauge copper wire J-pole
+on 1&quot; ID PVC pipe</strong> performs virtually neck-and-neck with a
+roll-up Slim Jim and is often preferred in coastal winds for rigidity,
+salt-spray durability, and low cost.</p></div>
+<div class="card"><h2>2. Interactive SDR Spreadsheet &amp; Tuner</h2>
+<p>FRS Ch 1&ndash;7 and Ch 15&ndash;22 sit just <strong>12.5 kHz apart</strong>
+(Ch 4 at 462.6375 MHz vs. Ch 19 at 462.6500 MHz). Manual RF Gain around
+<strong>22 dB</strong> stops nearby radios from splashing 3 channels.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin:10px 0">
+<button class="pri" onclick="setP(22,0,63,6.8)">Stock V3 (22dB)</button>
+<button onclick="setP(8,0,63,9.0)">Classroom Bench (8dB)</button>
+<button onclick="setP(32,0,63,5.5)">1&quot; PVC J-Pole (32dB)</button>
+<button class="rst" onclick="setP(22,0,63,6.8)">Reset to Stock</button>
+</div>
+<table><tr><th>Parameter</th><th>Value</th><th>Stock</th><th>Effect</th></tr>
+<tr><td>RF Gain (dB)</td><td><input id="g" type="number" value="22"></td>
+<td>22 dB</td><td>Prevents overload &amp; 3-channel splatter.</td></tr>
+<tr><td>Crystal PPM</td><td><input id="p" type="number" value="0"></td>
+<td>0 ppm</td><td>Genuine V3 TCXO uses 0; adjust only for clones.</td></tr>
+<tr><td>NFM Filter Taps</td><td><input id="t" type="number" value="63"></td>
+<td>63 (~9 kHz)</td><td>Separates 12.5 kHz FRS neighbors cleanly.</td></tr>
+<tr><td>Squelch SNR</td><td><input id="s" type="number" step="0.2" value="6.8"></td>
+<td>6.8 dB</td><td>Opens capture gate without static bursts.</td></tr>
+</table>
+<button class="pri" onclick="saveP()">Save Active Preset</button>
+<span id="st" style="color:var(--cyan);margin-left:10px"></span></div>
+<div class="card"><h2>3. Youth &amp; HAM Training Q&amp;A</h2>
+<p><strong>Q: Why is FRS Ch 16 (462.5750 MHz) different from Marine VHF Ch 16
+(156.800 MHz)?</strong><br>A: Separate radio bands sharing the number 16 by
+coincidence. Marine Ch 16 is Coast Guard distress/calling; FRS Ch 16 is
+license-exempt UHF civilian voice.</p></div></div>
+<script>
+function setP(a,b,c,d){g.value=a;p.value=b;t.value=c;s.value=d;saveP();}
+function saveP(){fetch('/api/sdr_preset',{method:'POST',
+headers:{'Content-Type':'application/json'},
+body:JSON.stringify({rf_gain:+g.value,ppm:+p.value,taps:+t.value,snr:+s.value})
+}).then(r=>r.json()).then(d=>{st.textContent='Saved Gain '+d.rf_gain+'dB';});}
+</script><footer class="pmrrg"><div class="brand">Port McNeill Regional Response Group (P.M.R.R.G.) &bull; HAT Project Initiative &bull; Port McNeill, BC</div><div class="sub">Public Civil Portal &bull; Crossplatform Architecture</div></footer></body></html>

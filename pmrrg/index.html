@@ -51,6 +51,11 @@ textarea,select{background:var(--bg);color:var(--txt);border:1px solid var(--bdr
     <span id="tray-cnt" style="color:var(--mut);margin-left:8px;"></span>
   </div>
   <div style="display:flex;gap:12px;align-items:center;">
+    <a href="/" style="color:#ffd000;font-weight:700;text-decoration:none;">&larr; Home</a>
+    <a href="/console" style="color:#7fdbff;font-weight:700;text-decoration:none;">Console</a>
+    <a href="/clips" style="color:#38bdf8;font-weight:700;text-decoration:none;">Clips</a>
+    <a href="/radio_hat.html" style="color:#a7f3d0;font-weight:700;text-decoration:none;">Radio HAT</a>
+    <a href="/manuals/eoc_playbook.html" style="color:#fde68a;font-weight:700;text-decoration:none;">Manuals</a>
     <button class="btn btn-alt" onclick="toggleChirp()">CHIRP Table</button>
     <div id="live-clock" style="font-family:'DejaVu Sans Mono',monospace;font-size:1.15rem;color:var(--warn);">00:00:00 PT</div>
   </div>
@@ -67,6 +72,13 @@ textarea,select{background:var(--bg);color:var(--txt);border:1px solid var(--bdr
   <div id="clips" style="font-family:'DejaVu Sans Mono',monospace;font-size:14px;"></div>
 </section>
 
+<section id="chirp-wrap" class="panel" style="display:block;margin-bottom:14px;">
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;">
+    <strong style="color:var(--warn);">📻 North Island CHIRP Frequency Table (Click Any Row to Load TX)</strong>
+    <input id="chirp-filter" oninput="filterChirp()" placeholder="Filter channel, name, MHz..." style="padding:5px 9px;background:var(--bg);color:var(--txt);border:1px solid var(--bdr);border-radius:6px;">
+  </div>
+  <table class="chirp-tbl"><thead><tr><th>CH</th><th>Name</th><th>Freq (MHz)</th><th>Usage &amp; Notes</th></tr></thead><tbody id="chirp-body"></tbody></table>
+</section>
 <main id="grid" class="tray-grid"></main>
 
 <dialog id="dlg">
@@ -406,27 +418,27 @@ async function gemFetch(key, model, payload){
   return res;
 }
 async function askGemini(){
-  const key = (localStorage.getItem("hat_gem_key") || "").trim();
-  const model = document.getElementById("gem-model").value;
-  const seed = document.getElementById("d-seed").value;
-  const prompt = document.getElementById("d-prompt").value.trim();
+  const seed = (document.getElementById("d-seed").value || "").trim();
+  const prompt = (document.getElementById("d-prompt").value || "").trim();
   const box = document.getElementById("d-reply");
   if(!prompt) return;
-  if(!key){ box.textContent = "Please paste and save a Google Gemini API key in the top bar first."; return; }
   box.textContent = "Grokking...";
   try {
-    const res = await gemFetch(key, model, {
-        systemInstruction: { parts: [{ text: seed }] },
-        contents: [{ role: "user", parts: [{ text: prompt }] }]
-      });
-    const data = await res.json();
-    if(data.error){ box.textContent = "API Error: " + data.error.message; return; }
-    const reply = data.choices?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.message?.[0]?.[0]?.[0]?.content || data.candidates?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.content?.[0]?.[0]?.[0]?.parts?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.[0]?.text || "No response returned.";
-    box.textContent = reply;
-    speakText(reply);
-  } catch(err) {
-    box.textContent = "Network / Offline error: " + err.message;
-  }
+    const res = await fetch("/ask", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tray_id:1,question:prompt+"\n\n[SEED]\n"+seed.slice(0,1400)})});
+    if(res.ok){
+      const d = await res.json();
+      const txt = (d.reply || "").replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">");
+      box.textContent = txt || "No response.";
+      speakText(txt);
+      return;
+    }
+  } catch(e) {}
+  const qw = prompt.toLowerCase().split(/\W+/).filter(w=>w.length>2);
+  const sents = seed.split(/(?<=[.!?])\s+/).filter(s=>s.trim().length>8);
+  const top = sents.sort((a,b)=>qw.filter(w=>b.toLowerCase().includes(w)).length - qw.filter(w=>a.toLowerCase().includes(w)).length).slice(0,3).join(" ");
+  const fb = "[OFFLINE SEED BRIEF] " + (top || seed.slice(0,360));
+  box.textContent = fb;
+  speakText(fb);
 }
 
 function speakText(txt){

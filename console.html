@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en-CA">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WAN0.FYI // HAT &amp; Tactical Radio Desk</title>
+<style>
+  :root { --bg:#0d1117; --card:#161b22; --alt:#1f2630; --border:#30363d; --amber:#ffb300; --cyan:#4dd0e1; --green:#3fb950; --red:#ef4444; --text:#e6edf3; --muted:#9ea7b3; }
+  body.farm { --amber:#3fb950; }
+  body.marine { --amber:#4dd0e1; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:var(--bg); color:var(--text); line-height:1.45; }
+  header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px; background:var(--card); border-bottom:1px solid var(--border); padding:10px 16px; }
+  .left-h { display:flex; flex-wrap:wrap; align-items:center; gap:10px; }
+  h1, h2 { font-family: 'Quicksand', system-ui, sans-serif; }
+  h1 { margin:0; font-size:16px; font-family:'Quicksand',sans-serif; color:#fff; }
+  .badge { font-family:'Quicksand',sans-serif; font-size:11px; color:var(--amber); background:#1f1805; border:1px solid #4d3800; padding:3px 8px; border-radius:4px; }
+  .tattler { display:flex; flex-wrap:wrap; justify-content:space-between; gap:8px; background:#090d12; border-bottom:1px solid var(--border); padding:6px 16px; font-family:'Quicksand',sans-serif; font-size:12px; }
+  .pills { display:flex; flex-wrap:wrap; gap:8px; }
+  .pill { display:inline-flex; align-items:center; gap:5px; background:#12171f; border:1px solid #26303d; padding:2px 8px; border-radius:4px; }
+  .dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 6px var(--green); }
+  button, select, input, textarea, a.btn { font-family:inherit; font-size:13px; color:var(--text); background:var(--alt); border:1px solid var(--border); border-radius:4px; padding:6px 10px; text-decoration:none; }
+  button, a.btn { cursor:pointer; font-weight:600; }
+  button:hover, a.btn:hover { border-color:var(--cyan); color:var(--cyan); }
+  button.pri { background:var(--amber); color:#111; border-color:var(--amber); font-weight:700; }
+  button.pri:hover { color:#000; opacity:0.9; }
+  button.del { border-color:var(--red); color:#fca5a5; }
+  .grid { display:grid; grid-template-columns:1.35fr 1fr; gap:14px; padding:14px 16px; max-width:920px; margin:0 auto; }
+  @media(max-width:960px){ .grid { grid-template-columns:1fr; } }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:14px; display:flex; flex-direction:column; gap:10px; }
+  .ch { display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid var(--border); padding-bottom:6px; }
+  .ch h2 { margin:0; font-size:14px; text-transform:uppercase; color:var(--amber); letter-spacing:0.5px; }
+  .form { display:grid; grid-template-columns:repeat(4,1fr); gap:6px; }
+  .s3 { grid-column:span 3; }
+  @media(max-width:600px){ .form { grid-template-columns:1fr 1fr; } .s3 { grid-column:span 2; } }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { text-align:left; padding:7px 6px; border-bottom:1px solid var(--border); vertical-align:top; }
+  th { color:var(--muted); font-size:11px; text-transform:uppercase; }
+  .tag { padding:2px 6px; border-radius:3px; font-size:11px; font-weight:700; font-family:'Quicksand',sans-serif; }
+  .t-URGENT { background:rgba(239,68,68,0.2); color:#fca5a5; border:1px solid var(--red); }
+  .t-PRIORITY { background:rgba(245,158,11,0.2); color:#fcd34d; border:1px solid #f59e0b; }
+  .t-ROUTINE { background:rgba(63,185,80,0.2); color:#7ee787; border:1px solid var(--green); }
+  textarea { width:100%; min-height:200px; font-family:'Quicksand',sans-serif; font-size:12px; background:#090d12; color:var(--cyan); resize:vertical; }
+  .refs { display:grid; grid-template-columns:1fr 1fr; gap:10px; font-size:12.5px; }
+  .rb { background:var(--alt); border:1px solid var(--border); border-radius:6px; padding:10px; }
+  .rb h3 { margin:0 0 6px; font-size:12.5px; color:var(--amber); }
+  .rb ul { margin:0; padding-left:16px; }
+  @media print {
+    body { background:#fff; color:#000; }
+    header, .tattler, .form, button, a.btn, .np { display:none !important; }
+    .grid { display:block; padding:0; }
+    .card { border:1px solid #000; margin-bottom:12px; background:#fff; }
+    textarea { border:1px solid #000; color:#000; background:#fff; }
+  }
+</style>
+<link rel='stylesheet' href='/wan0_theme.css'></head>
+<body style="background:#0b100e"><div style="max-width:960px;margin:24px auto;border:1px solid #22332c;border-radius:14px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,.55)">
+<header>
+  <div class="left-h">
+    <a class="btn" href="index.html">← Matrix Home</a>
+    <h1>WAN0.FYI // Radio Intake Desk</h1>
+    <span class="badge" id="pBadge">THE HAT PROJECT // 65% FILTER</span>
+  </div>
+  <div class="left-h">
+    <span id="clk" style="font-family:'Quicksand',sans-serif;font-size:13px;color:var(--cyan);">--:--:--</span>
+    <select id="pSel">
+      <option value="hat">Posture: HAT / EOC Push</option>
+      <option value="farm">Posture: Farm / Land Net</option>
+      <option value="marine">Posture: Marine / Privateer</option>
+    </select>
+    <button onclick="window.print()">Print Clipboard</button>
+    <button class="del" onclick="clrLog()">Clear</button>
+  </div>
+</header>
+<div class="tattler">
+  <div class="pills" id="tPills"></div>
+  <div style="color:var(--amber);" id="tHeard">LAST TRAFFIC: STANDBY // UP &amp; ON</div>
+</div>
+<main class="grid">
+  <section class="card">
+    <div class="ch">
+      <h2 id="lTitle">Live FRS Neighbourhood Intake</h2>
+      <span style="font-family:'Quicksand',sans-serif;font-size:12px;color:var(--muted);" id="cnt">TOTAL: 0 | URGENT: 0</span>
+    </div>
+    <form class="form" onsubmit="addRow(event)">
+      <select id="nSel" required></select>
+      <input type="text" id="cIn" placeholder="Caller / Loc (e.g. Mine Rd #42)" required>
+      <select id="catSel" required></select>
+      <select id="prSel">
+        <option value="ROUTINE">ROUTINE (15m Batch)</option>
+        <option value="PRIORITY">PRIORITY (Verify)</option>
+        <option value="URGENT">URGENT (Immediate EOC)</option>
+      </select>
+      <input type="text" id="mIn" class="s3" placeholder="Plain-language report (under 15 sec summary)..." required>
+      <button type="submit" class="pri">Log Traffic</button>
+    </form>
+    <div style="overflow-x:auto;">
+      <table>
+        <thead><tr><th>Time</th><th>Node</th><th>Caller</th><th>Triage</th><th>Report</th><th class="np">Act</th></tr></thead>
+        <tbody id="lBody"></tbody>
+      </table>
+    </div>
+  </section>
+  <section style="display:flex;flex-direction:column;gap:14px;">
+    <div class="card">
+      <div class="ch">
+        <h2 id="rTitle">ICS-213 EOC Escalation Batch</h2>
+        <div class="left-h">
+          <button onclick="mkICS()">Refresh</button>
+          <button class="pri" onclick="cpICS()">Copy ICS-213</button>
+        </div>
+      </div>
+      <textarea id="icsOut" readonly></textarea>
+    </div>
+    <div class="card">
+      <div class="ch"><h2>RF &amp; Triage Seed Card</h2><span class="badge">OFFLINE READY</span></div>
+      <div class="refs" id="rBox"></div>
+    </div>
+  </section>
+</main>
+<script>
+const P = {
+  hat: {
+    badge: "THE HAT PROJECT // 65% FILTER",
+    lTitle: "Live FRS Neighbourhood Intake",
+    rTitle: "ICS-213 EOC Escalation Batch",
+    to: "Port McNeill EOC / ECT Net Control",
+    from: "HAT Desk Operator (Adjacent Screen)",
+    tat: ["MINE-RD-0.5W", "TOWN-BOWL-2W", "HYDE-CRK-CH12", "MAVEN1-LOCAL"],
+    nodes: ["CH 09 (0.5W) - Mine Rd Ridge", "CH 02 (2.0W) - Downtown Bowl", "CH 12 (0.5W) - Hyde Creek Edge", "CH 05 (2.0W) - Cluxewe / Hwy 19", "CH 07 (2.0W) - Telegraph Cove"],
+    cats: ["Wellness Check", "Road / Tree Down", "Power / Utility", "Medical / Life Safety", "Shelter / ESS"],
+    refs: [
+      { t: "RF & Power Boundaries", i: ["Mine Rd: CH 8-14 @ 0.5W LOW.", "Downtown Bowl: CH 1-7 @ 2.0W HIGH.", "Keep calls under 15s; pause 3s."] },
+      { t: "65% Triage Escalation", i: ["URGENT (Medical/Fire): Escalate now.", "ROUTINE: Deduplicate & batch 15m.", "Plain Canadian English—no 10-codes."] }
+    ]
+  },
+  farm: {
+    badge: "WAN0 RESPONSE // FARM & LAND NET",
+    lTitle: "Live Farm & Perimeter Radio Log",
+    rTitle: "Shift SitRep & Maintenance Dispatch",
+    to: "Farm Base / Operations Lead",
+    from: "Base Desk Operator",
+    tat: ["BARN-0.5W", "TIMBER-2W", "PUMP-HOUSE", "WAN0-BOX"],
+    nodes: ["CH 09 (0.5W) - Barn & Shop", "CH 11 (0.5W) - North Pasture", "CH 02 (2.0W) - Upper Timber", "CH 04 (2.0W) - Pump House", "CH 14 (0.5W) - Tractor / UTV"],
+    cats: ["Livestock / Fence", "Water / Irrigation", "Equipment / Power", "Safety / Medical", "Wildlife / Perimeter"],
+    refs: [
+      { t: "Farm Channel Discipline", i: ["Yard: CH 8-14 @ 0.5W LOW.", "Timber: CH 1-7 @ 2.0W HIGH.", "Confirm water & gates at shift change."] },
+      { t: "Priority Dispatch", i: ["URGENT (Injury/Fire/Stock): All-call.", "ROUTINE: Batch for afternoon run.", "Print clipboard before storms."] }
+    ]
+  },
+  marine: {
+    badge: "WAN0 PRIVATEER // VESSEL & OFF-GRID",
+    lTitle: "Live Vessel / Field Tactical Log",
+    rTitle: "Float Plan & Relay SitRep",
+    to: "Base Station / Fleet Relay",
+    from: "Vessel / Field Operator",
+    tat: ["VHF-16/06", "COVE-FRS-2W", "DECK-0.5W", "GPS-LOCAL"],
+    nodes: ["VHF CH 16 / 06 - Hailing", "FRS CH 02 (2.0W) - Cove / Anchorage", "FRS CH 09 (0.5W) - Deck / Tender", "FRS CH 12 (0.5W) - Shore Party", "HF / Sat - Long-Range Sked"],
+    cats: ["Position / Float Plan", "Weather / Sea State", "Fuel / Mechanical", "Medical / Assist", "Cargo / Supply"],
+    refs: [
+      { t: "Deck & Anchorage RF", i: ["Deck/Tender: CH 8-14 @ 0.5W LOW.", "Cove-to-Shore: CH 1-7 @ 2.0W HIGH.", "VHF 16 for distress/hailing only."] },
+      { t: "Relay & AI Protocol", i: ["URGENT: VHF 16 + immediate log.", "ROUTINE: Batch into Float Plan.", "Verify coordinates before relay."] }
+    ]
+  }
+};
+
+function defMode() {
+  const h = window.location.hostname.toLowerCase();
+  if (h.startsWith("farm.")) return "farm";
+  if (h.startsWith("marine.")) return "marine";
+  return localStorage.getItem("wan0_mode") || "hat";
+}
+
+let mode = defMode();
+let logs = JSON.parse(localStorage.getItem("wan0_logs_" + mode) || "[]");
+
+setInterval(() => {
+  document.getElementById("clk").textContent = new Date().toTimeString().slice(0, 8);
+}, 1000);
+
+function setMode(m) {
+  mode = m;
+  localStorage.setItem("wan0_mode", m);
+  const d = P[m];
+  document.body.className = m === "hat" ? "" : m;
+  document.getElementById("pSel").value = m;
+  document.getElementById("pBadge").textContent = d.badge;
+  document.getElementById("lTitle").textContent = d.lTitle;
+  document.getElementById("rTitle").textContent = d.rTitle;
+  document.getElementById("tPills").innerHTML = d.tat.map(t => `<span class="pill"><span class="dot"></span>${t}</span>`).join("");
+  document.getElementById("nSel").innerHTML = d.nodes.map(n => `<option value="${n}">${n}</option>`).join("");
+  document.getElementById("catSel").innerHTML = d.cats.map(c => `<option value="${c}">${c}</option>`).join("");
+  document.getElementById("rBox").innerHTML = d.refs.map(r => `<div class="rb"><h3>${r.t}</h3><ul>${r.i.map(x => `<li>${x}</li>`).join("")}</ul></div>`).join("");
+  logs = JSON.parse(localStorage.getItem("wan0_logs_" + m) || "[]");
+  draw(); mkICS();
+}
+
+document.getElementById("pSel").addEventListener("change", e => setMode(e.target.value));
+
+function addRow(e) {
+  e.preventDefault();
+  logs.unshift({
+    id: Date.now(),
+    t: new Date().toTimeString().slice(0, 5),
+    n: document.getElementById("nSel").value,
+    c: document.getElementById("cIn").value.trim(),
+    cat: document.getElementById("catSel").value,
+    pr: document.getElementById("prSel").value,
+    m: document.getElementById("mIn").value.trim(),
+    sent: false
+  });
+  save();
+  document.getElementById("cIn").value = "";
+  document.getElementById("mIn").value = "";
+  draw(); mkICS();
+}
+
+function tog(id) {
+  logs = logs.map(x => x.id === id ? { ...x, sent: !x.sent } : x);
+  save(); draw(); mkICS();
+}
+
+function del(id) {
+  logs = logs.filter(x => x.id !== id);
+  save(); draw(); mkICS();
+}
+
+function clrLog() {
+  if (!confirm("Clear all logged entries for this posture?")) return;
+  logs = []; save(); draw(); mkICS();
+}
+
+function save() {
+  localStorage.setItem("wan0_logs_" + mode, JSON.stringify(logs));
+}
+
+function esc(s) {
+  return s.replace(/[&<>"']/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[c]));
+}
+
+function draw() {
+  const urg = logs.filter(x => x.pr === "URGENT").length;
+  document.getElementById("cnt").textContent = `TOTAL: ${logs.length} | URGENT: ${urg}`;
+  document.getElementById("tHeard").textContent = logs.length
+    ? `LAST TRAFFIC: ${logs[0].t} (${logs[0].n.split(" - ")[0]}) // UP & ON`
+    : "LAST TRAFFIC: STANDBY // UP & ON";
+  document.getElementById("lBody").innerHTML = logs.map(x => {
+    const pts = x.n.split(" - ");
+    return `<tr style="${x.sent ? 'opacity:0.5;' : ''}">
+      <td style="font-family:'Quicksand',sans-serif;">${x.t}</td>
+      <td><strong>${pts[0]}</strong><br><span style="color:var(--muted);font-size:11px;">${pts[1] || ""}</span></td>
+      <td><strong>${esc(x.c)}</strong><br><span style="color:var(--muted);font-size:11px;">${x.cat}</span></td>
+      <td><span class="tag t-${x.pr}">${x.pr}</span></td>
+      <td>${esc(x.m)}</td>
+      <td class="np" style="white-space:nowrap;">
+        <button onclick="tog(${x.id})">${x.sent ? "Sent ✓" : "Sent"}</button>
+        <button onclick="del(${x.id})">✕</button>
+      </td></tr>`;
+  }).join("");
+}
+
+function mkICS() {
+  const d = P[mode];
+  const now = new Date();
+  const act = logs.filter(x => !x.sent);
+  document.getElementById("icsOut").value = [
+    "=== ICS-213 GENERAL MESSAGE // WAN0.FYI ===",
+    `TO:      ${d.to}`,
+    `FROM:    ${d.from}`,
+    `DATE:    ${now.toISOString().slice(0, 10)}   TIME: ${now.toTimeString().slice(0, 5)} LOCAL`,
+    `SUBJECT: Consolidated SitRep (${act.length} Active Items)`,
+    "-------------------------------------------",
+    act.length ? act.map((x, i) => `${i + 1}. [${x.pr}] ${x.t} | ${x.n.split(" - ")[0]} (${x.c}) - ${x.cat}: ${x.m}`).join("\n") : "No unescalated traffic pending.",
+    "-------------------------------------------",
+    "END OF TRANSMISSION // INITIALS: ____"
+  ].join("\n");
+}
+
+function cpICS() {
+  const b = document.getElementById("icsOut");
+  b.select();
+  navigator.clipboard.writeText(b.value);
+}
+
+setMode(mode);
+</script>
+</div><footer class="pmrrg"><div class="brand">Port McNeill Regional Response Group (P.M.R.R.G.) &bull; HAT Project Initiative &bull; Port McNeill, BC</div><div class="sub">Public Civil Portal &bull; Crossplatform Architecture</div></footer></body>
+</html>

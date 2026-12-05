@@ -1,0 +1,51 @@
+<!DOCTYPE html><html lang="en-CA"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>wan0.fyi // Subpage Tour</title>
+<style>
+:root{--bg:#f6f8f7;--surface:#ffffff;--text:#182421;--muted:#4a5d57;--accent:#2b6353;--border:#d2ddd9;}
+html[data-theme="dark"]{--bg:#0f161a;--surface:#162127;--text:#e8dec8;--muted:#b4c4cb;--accent:#5c8a7d;--border:#2a3c46;}
+*{box-sizing:border-box;font-family:"Quicksand","Segoe UI",sans-serif;}
+body{margin:0;background:var(--bg);color:var(--text);}
+.wrap{max-width:1020px;margin:18px auto;padding:0 16px;}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 16px;margin-bottom:12px;}
+button,a.btn{padding:7px 14px;border-radius:8px;border:1px solid var(--border);background:var(--accent);color:#fff;font-weight:700;cursor:pointer;text-decoration:none;font-size:.9rem;}
+button.alt{background:var(--surface);color:var(--text);}
+.frame-box{background:var(--surface);border:1px solid var(--border);border-radius:14px;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.18);}
+iframe{width:100%;height:74vh;border:0;display:block;background:#fff;}
+.dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px;}
+.dot{padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.82rem;font-weight:700;cursor:pointer;}
+.dot.on{background:var(--accent);color:#fff;border-color:var(--accent);}
+</style></head><body><div class="wrap">
+<div class="bar">
+  <div><strong id="stitle" style="font-size:1.1rem;">1 / 10 — Live Console</strong><div id="ssub" style="font-size:.85rem;color:var(--muted);">960px Bounded Seed Tray Matrix &amp; Tactical Radio Desk</div></div>
+  <div style="display:flex;flex-wrap:wrap;gap:8px;">
+    <button class="alt" onclick="step(-1)">&larr; Prev</button>
+    <button id="playbtn" onclick="togglePlay()">Pause Auto</button>
+    <button class="alt" onclick="step(1)">Next &rarr;</button>
+    <a id="openbtn" class="btn" href="/console" target="_blank">Open Full Page &nearr;</a>
+    <a class="btn" style="background:#4e6963;" href="/">Home</a>
+  </div>
+</div>
+<div class="frame-box"><iframe id="viewer" src="/console"></iframe></div>
+<div class="dots" id="dots"></div>
+</div><script>
+const S=[
+  {t:"Live Console",u:"/console",d:"960px Bounded Seed Tray Matrix & Tactical Radio Desk"},
+  {t:"SDR HAT Docs & Tuner",u:"/sdr_docs",d:"RTL-SDR Blog V3 Spreadsheet Parameters, Q&A & Reset to Stock"},
+  {t:"Recall Clips",u:"/clips",d:"Local-Time Synced RF Captures & Whisper Transcripts"},
+  {t:"Radio & RF HAT",u:"/radio_hat.html",d:"North Island CHIRP Tables, FRS Guide & 12 AWG J-Pole Plans"},
+  {t:"PMRRG Ops Node",u:"/pmrrg/index.html",d:"Emergency Checklists, Muster Routing & Civic Records"},
+  {t:"Web HAT",u:"/web_hat.html",d:"Offline Research, Local Briefs & Procurement Index"},
+  {t:"Maven HAT",u:"/maven_hat.html",d:"Field Science, Coastal Hydrology & Northern Craft"},
+  {t:"7 Operator Manuals",u:"/manuals/eoc_playbook.html",d:"Field Playbooks & Sovereign Comms SOPs"},
+  {t:"Legal Beagle",u:"/ethics_hat.html",d:"Governance, Privacy & Civilian RF Compliance"},
+  {t:"Offline Studio",u:"/wan0-offline-studio.html",d:"Cross-Platform Library Builder & AI Support Demo"}
+];
+let i=0,tm=null;
+function show(n){i=(n+S.length)%S.length;const s=S[i];document.getElementById("stitle").textContent=(i+1)+" / "+S.length+" — "+s.t;document.getElementById("ssub").textContent=s.d;document.getElementById("viewer").src=s.u;document.getElementById("openbtn").href=s.u;document.querySelectorAll(".dot").forEach((b,k)=>b.classList.toggle("on",k===i));}
+function step(d){show(i+d);}
+function togglePlay(){if(tm){clearInterval(tm);tm=null;document.getElementById("playbtn").textContent="Auto Play (6s)";}else{tm=setInterval(()=>step(1),6000);document.getElementById("playbtn").textContent="Pause Auto";}}
+const db=document.getElementById("dots");S.forEach((s,k)=>{const b=document.createElement("button");b.className="dot";b.textContent=s.t;b.onclick=()=>show(k);db.appendChild(b);});
+document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
+show(0);togglePlay();
+</script></body></html>

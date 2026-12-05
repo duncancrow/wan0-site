@@ -107,8 +107,40 @@ document.addEventListener("click", e => {
   if(e.target && /silence|kill/i.test(e.target.textContent || "")) window.killAllAudio();
 });
 
-document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.id !== 'w--talk' && (/PTT|🎝/i.test(b.textContent))) document.getElementById 'w--talk')?.click(); }); // w0-ptt-bind
+document.addEventListener('click', e => { const b = e.target.closest('button'); if (b && b.id !== 'w--talk' && (/PTT|🎝/i.test(b.textContent))) document.getElementById('w0-ptt')?.click(); }); // w0-ptt-bind
 
 setTimeout(() => { const t = document.getElementById('w0-talk'); if (t && !document.getElementById('w0-reload')) { const b = document.createElement('Button'); b.id = 'w0-reload'; b.textContent = '🔄 Refresh'; b.style.cssText = 'margin-left:8px;padding:10px 14px;font-size:1.15rem;background:#2b3a42;color:#e8dec8;border:1px solid #5c8a7d;border-radius:6px;cursor:pointer;'; b.onclick = () => location.reload(true); t.parentNode.insertBefore(b, t.nextSibling); } }, 300); // w0-reload
 
 fetch("/api/lan_ip").then(r=>r.json()).then(d=>{ const t=document.getElementById("w0-talk"); if(t&&!document.getElementById("w0-lan")){ const sp=document.createElement("span"); sp.id="w0-lan"; sp.textContent="📡 "+d.url; sp.style.cssText="margin-left:8px;padding:4px 8px;background:#162127;color:#ffd000;border:1px solid #3c505c;border-radius:6px;font-family:monospace;font-size:.9rem;"; t.parentNode.insertBefore(sp, t.nextSibling); } }).catch(()=>{});
+
+(function(){
+  const st = document.createElement("style");
+  st.textContent = `@keyframes w0ripple{0%{box-shadow:0 0 0 0 rgba(92,138,125,.42),0 0 0 0 rgba(212,184,114,.25)}70%{box-shadow:0 0 0 12px rgba(92,138,125,0),0 0 0 22px rgba(212,184,114,0)}100%{box-shadow:0 0 0 0 rgba(92,138,125,0),0 0 0 0 rgba(212,184,114,0)}}#w0-sel-pill{position:fixed;right:20px;bottom:20px;z-index:9999;display:none;align-items:center;gap:8px;background:#162127;border:1px solid #5c8a7d;border-radius:999px;padding:8px 14px;animation:w0ripple 2.2s infinite ease-out;font-family:"Quicksand",sans-serif;}#w0-sel-pill button{border:0;border-radius:999px;padding:6px 12px;font-weight:700;font-size:.86rem;cursor:pointer;}`;
+  document.head.appendChild(st);
+  const pill = document.createElement("div");
+  pill.id = "w0-sel-pill";
+  pill.innerHTML = `<button id="w0-sel-say" style="background:#2b6353;color:#e8dec8;">🔊 Speak</button><button id="w0-sel-ai" style="background:#9c6b25;color:#f5ebd6;border:1px solid #d4b872;">🧠 Ask AI</button>`;
+  document.body.appendChild(pill);
+  let selTxt = "";
+  document.addEventListener("mouseup", () => {
+    setTimeout(() => {
+      const s = (window.getSelection()?.toString() || "").trim();
+      if(s.length > 3){ selTxt = s.slice(0, 1200); pill.style.display = "flex"; }
+      else { pill.style.display = "none"; }
+    }, 30);
+  });
+  document.getElementById("w0-sel-say").onclick = () => { if(selTxt) window.speakText(selTxt); };
+  document.getElementById("w0-sel-ai").onclick = async () => {
+    if(!selTxt) return;
+    const btn = document.getElementById("w0-sel-ai");
+    btn.textContent = "⏳ Grokking...";
+    try {
+      const r = await fetch("/ask", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tray_id:1,question:"Explain and synthesize this passage concisely:\n\n"+selTxt})});
+      const d = await r.json();
+      const ans = (d.reply||"").replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&amp;/g,"&");
+      window.speakText(ans);
+      alert(ans);
+    } catch(e){ window.speakText(selTxt); }
+    btn.textContent = "🧠 Ask AI";
+  };
+})();
