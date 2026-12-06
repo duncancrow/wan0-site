@@ -441,13 +441,7 @@ async function askGemini(){
   speakText(fb);
 }
 
-function speakText(txt){
-  if(!("speechSynthesis" in window) || !txt) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(txt.replace(/[*#_`]/g, ""));
-  u.rate = 1.02;
-  window.speechSynthesis.speak(u);
-}
+function speakText(txt){ if(window.speakText) window.speakText(txt); }
 function stopSpeak(){ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }
 
 function tick(){
