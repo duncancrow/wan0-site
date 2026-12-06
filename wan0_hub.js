@@ -22,7 +22,7 @@
       bar.appendChild(b);
     });
         if(!document.getElementById("wan0-voice-dock") && !document.querySelector("script[src*=wan0_voice]")){const vs=document.createElement("script");vs.src="/wan0_voice.js";document.body.appendChild(vs);}
-    const ptt=document.createElement("button");ptt.id="w0-hdr-ptt";ptt.type="button";ptt.textContent="🎙️ Talk";ptt.style.cssText="margin-left:auto;background:#16a34a;color:#fff;border:1px solid #4ade80;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer;";ptt.onclick=()=>{const el=document.getElementById("w0-ptt");if(el)el.click();};bar.appendChild(ptt);
+    const ptt=document.createElement("button");ptt.id="w0-hdr-ptt";ptt.type="button";ptt.textContent="🎙️ Talk";ptt.style.cssText="margin-left:auto;background:#16a34a;color:#fff;border:1px solid #4ade80;border-radius:8px;padding:5px 12px;font-weight:700;cursor:pointer;";ptt.onclick=()=>{if(!["127.0.0.1","localhost"].includes(location.hostname)&&window.wan0VoiceChat){window.wan0VoiceChat();return;}const el=document.getElementById("w0-ptt");if(el)el.click();};bar.appendChild(ptt);
     
     
     

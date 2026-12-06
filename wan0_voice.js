@@ -168,3 +168,39 @@ fetch("/api/lan_ip").then(r=>r.json()).then(d=>{ const t=document.getElementById
     btn.textContent = "🧠 Ask AI";
   };
 })();
+
+(function(){
+  let _unlocked = false;
+  function _prime(){
+    if(_unlocked || !("speechSynthesis" in window)) return;
+    _unlocked = true;
+    try{ const u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); }catch(e){}
+  }
+  window.addEventListener("touchstart", _prime, {passive:true, once:true});
+  window.addEventListener("click", _prime, {passive:true, once:true});
+  window.wan0VoiceChat = function(){
+    _prime();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+      const txt = (document.querySelector("main, .wrap, .card") || document.body).innerText.slice(0, 600);
+      if(window.speakText) window.speakText(txt);
+      return;
+    }
+    const hb = document.getElementById("w0-hdr-ptt");
+    const rec = new SR(); rec.lang = "en-CA"; rec.interimResults = false;
+    if(hb){ hb.textContent = "👂 Listening..."; hb.style.background = "#f59e0b"; hb.style.color = "#000"; }
+    rec.onresult = async function(ev){
+      const q = ev.results[0][0].transcript;
+      if(hb){ hb.textContent = "🧠 Thinking..."; }
+      const ctx = (document.querySelector("main, .wrap, .card") || document.body).innerText.slice(0, 1000);
+      const ans = window.wan0Ask ? await window.wan0Ask(q, ctx) : q;
+      if(hb){ hb.textContent = "🔊 Speaking..."; hb.style.background = "#2b6353"; hb.style.color = "#fff"; }
+      if(window.speakText) await window.speakText(ans);
+      if(hb){ hb.textContent = "🎙️ Talk"; hb.style.background = "#16a34a"; hb.style.color = "#fff"; }
+    };
+    rec.onerror = rec.onend = function(){
+      if(hb && hb.textContent.includes("Listening")){ hb.textContent = "🎙️ Talk"; hb.style.background = "#16a34a"; hb.style.color = "#fff"; }
+    };
+    rec.start();
+  };
+})();

@@ -10,3 +10,5 @@ pre{white-space:pre-wrap !important;font-family:'Quicksand',system-ui,-webkit-sy
 @font-face{font-family:'Quicksand';src:url('Quicksand_Book_Oblique.otf');font-weight:400;font-style:italic;}
 @font-face{font-family:'Quicksand';src:url('Quicksand_Bold.otf');font-weight:700;font-style:normal;}
 @font-face{font-family:'Quicksand';src:url('Quicksand_Bold_Oblique.otf');font-weight:700;font-style:italic;}
+
+header svg, nav svg, .brand svg { max-width: 100%; height: auto; flex-shrink: 0; }
