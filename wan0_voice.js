@@ -8,10 +8,9 @@
     const clean = String(txt || "").replace(/[*#_`>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 1200);
     if(!clean) return;
     window.stopSpeak();
-    try {
-      const r = await fetch("/speak?text=" + encodeURIComponent(clean));
-      if(r.ok) return;
-    } catch(e){}
+    if(location.hostname==="127.0.0.1"||location.hostname==="localhost"){
+      try{const r=await fetch("/speak?text="+encodeURIComponent(clean));if(r.ok)return;}catch(e){}
+    }
     if("speechSynthesis" in window){
       const u = new SpeechSynthesisUtterance(clean);
       window.speechSynthesis.speak(u);
@@ -130,9 +129,8 @@ fetch("/api/lan_ip").then(r=>r.json()).then(d=>{ const t=document.getElementById
     const btn = document.getElementById("w0-sel-ai");
     btn.textContent = "⏳ Grokking...";
     try {
-      const r = await fetch("/ask", {method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({tray_id:1,question:"Explain and synthesize this passage concisely:\n\n"+selTxt})});
-      const d = await r.json();
-      const ans = (d.reply||"").replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&amp;/g,"&");
+      const raw = await window.wan0Ask(1, "Explain and synthesize this passage concisely:", selTxt);
+      const ans = (raw||"").replace(/&quot;/g,'"').replace(/&#x27;/g,"'").replace(/&amp;/g,"&");
       window.speakText(ans);
       alert(ans);
     } catch(e){ window.speakText(selTxt); }
