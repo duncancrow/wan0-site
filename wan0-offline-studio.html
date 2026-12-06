@@ -238,8 +238,20 @@ showTray();
 async function askDemoAI(){
   const q=document.getElementById("q").value.trim()||"Summarize this Seed Tray.";
   const ctx=document.getElementById("trayOut").textContent.slice(0,1200);
-  const out=document.getElementById("qOut"); out.textContent="Thinking...";
-  const ans=await window.wan0Ask(q, ctx);
+  const out=document.getElementById("qOut"); out.textContent="Checking AI (5s max, auto-offline fallback)...";
+  let ans="";
+  try{
+    ans=await Promise.race([
+      window.wan0Ask(q, ctx),
+      new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")), 5000))
+    ]);
+  }catch(e){}
+  if(!ans || /unavailable|error|failed|not configured/i.test(ans)){
+    const words=q.toLowerCase().split(/\W+/).filter(w=>w.length>2);
+    const hits=TRAYS.filter(t=>words.some(w=>JSON.stringify(t).toLowerCase().includes(w)));
+    const pick=hits[0]||TRAYS[sel.value]||TRAYS[0];
+    ans="[Offline Seed Tray] "+(pick.title||"")+": "+(pick.guidance_text||"");
+  }
   out.textContent=ans; if(window.speakText) window.speakText(ans);
 }
 </script></body></html>
