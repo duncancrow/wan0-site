@@ -12,7 +12,7 @@ window.pop = function(el){
     const clean = String(txt || "").replace(/[*#_`>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 1200);
     if(!clean) return;
     window.stopSpeak();
-    if(location.hostname==="127.0.0.1"||location.hostname==="localhost"){
+    if(["127.0.0.1","localhost",""].includes(location.hostname)){
       try{const r=await fetch("/speak?text="+encodeURIComponent(clean));if(r.ok)return;}catch(e){}
     }
     if("speechSynthesis" in window){

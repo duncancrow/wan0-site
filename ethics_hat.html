@@ -244,12 +244,7 @@ function logBear() {
   document.getElementById("triage-status").textContent = `[${now}] Routine black bear sighting logged silently to local ledger (no pop-up or broadcast triggered).`;
 }
 
-function speakAlert() {
-  if (!("speechSynthesis" in window)) return;
-  window.speechSynthesis.cancel();
-  const u = new SpeechSynthesisUtterance(document.getElementById("hazard-body").textContent);
-  window.speechSynthesis.speak(u);
-}
+function speakAlert(){window.speakText(document.body.innerText.slice(0,800));}
 
 const keyEl = document.getElementById("gem-key");
 keyEl.value = localStorage.getItem("hat_gem_key") || "";

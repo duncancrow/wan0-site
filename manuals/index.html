@@ -22,7 +22,7 @@ document.addEventListener("click", function(e){
   e.preventDefault();
   fetch(a.getAttribute("href").replace(/^http:\/\/127\.0\.0\.1:8080/, "")).catch(()=>{});
 });
-</script><script src="/wan0_voice.js"></script><script>
+</script><script>
 document.addEventListener("click", function(e){
   if(e.target.closest("input,button,a,.card-chat")) return;
   const c = e.target.closest(".card");
@@ -47,4 +47,4 @@ document.addEventListener("click", function(e){
   box.querySelector(".cc-go").onclick = run;
   box.querySelector(".cc-q").onkeydown = (ev) => { if(ev.key==="Enter") run(); };
 });
-</script></body></html>
+</script><script src='../wan0_voice.js'></script></body></html>

@@ -21,7 +21,7 @@ pre{white-space:pre-wrap;background:#0b1015;padding:12px;border-radius:4px;font-
 <div class="card"><h2>1. Rear-End Seed Tray Console &amp; Offline Query</h2>
 <select id="sel" onchange="showTray()"></select>
 <button onclick="speakTray()">🔊 Speak Tray</button>
-<button class="sec" onclick="speechSynthesis.cancel()">⏹ Stop Voice</button>
+<button class="sec" onclick="window.stopSpeak()">⏹ Stop Voice</button>
 <pre id="trayOut"></pre>
 <textarea id="q" rows="2" style="width:96%" placeholder="Filter or query across all Seed Trays..."></textarea><br>
 <button onclick="searchTrays()">🔍 Search All Trays</button> <button onclick="askDemoAI()" style="background:#2b6353;color:#fff;">🧠 Ask AI + Speak</button>
@@ -231,7 +231,7 @@ const TRAYS = [{"subdomain": "pmrrg.wan0.fyi", "category": "MUSTER", "title": "T
 const sel = document.getElementById("sel");
 TRAYS.forEach((t,i)=>{const o=document.createElement("option");o.value=i;o.textContent=(t.category||"General")+" — "+(t.title||"Tray");sel.appendChild(o);});
 function showTray(){const t=TRAYS[sel.value]||{};document.getElementById("trayOut").textContent=(t.title||"")+"\n\n"+(t.guidance_text||"");}
-function speakTray(){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(document.getElementById("trayOut").textContent));}
+function speakTray(){window.speakText(document.getElementById("trayOut").textContent);}
 function searchTrays(){const q=document.getElementById("q").value.toLowerCase().trim();const hits=TRAYS.filter(t=>JSON.stringify(t).toLowerCase().includes(q));document.getElementById("qOut").textContent=hits.length?hits.map(t=>"["+t.category+"] "+t.title+"\n"+t.guidance_text).join("\n---\n"):"No matching tray found.";}
 showTray();
 </script><script src="wan0_voice.js"></script><script src="wan0_hub.js"></script><script>
