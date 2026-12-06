@@ -17,7 +17,7 @@ window.pop = function(el){
     _spkLock = now;
     const clean = String(txt || "").replace(/[*#_`>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 1200);
     if(!clean) return;
-    window.stopSpeak();
+    if(_spkCtrl){try{_spkCtrl.abort();}catch(e){}}
     _spkCtrl = new AbortController();
     if(["127.0.0.1","localhost",""].includes(location.hostname)){
       try{
@@ -31,22 +31,12 @@ window.pop = function(el){
       }catch(e){ if(e.name==="AbortError") return; }
     }
     if("speechSynthesis" in window){
+      try{window.speechSynthesis.resume();}catch(e){}
       const u = new SpeechSynthesisUtterance(clean);
       window.speechSynthesis.speak(u);
     }
   };
-  window.speakText = async function(txt){
-    const clean = String(txt || "").replace(/[*#_`>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 1200);
-    if(!clean) return;
-    window.stopSpeak();
-    if(["127.0.0.1","localhost",""].includes(location.hostname)){
-      try{const r=await fetch("/speak?text="+encodeURIComponent(clean));if(r.ok)return;}catch(e){}
-    }
-    if("speechSynthesis" in window){
-      const u = new SpeechSynthesisUtterance(clean);
-      window.speechSynthesis.speak(u);
-    }
-  };
+
   window.addEventListener("DOMContentLoaded", function(){
     if(document.getElementById("wan0-voice-dock")) return;
     const d = document.createElement("div");
