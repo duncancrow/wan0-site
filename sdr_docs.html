@@ -48,4 +48,4 @@ function saveP(){fetch('/api/sdr_preset',{method:'POST',
 headers:{'Content-Type':'application/json'},
 body:JSON.stringify({rf_gain:+g.value,ppm:+p.value,taps:+t.value,snr:+s.value})
 }).then(r=>r.json()).then(d=>{st.textContent='Saved Gain '+d.rf_gain+'dB';});}
-</script><footer class="pmrrg"><div class="brand">Port McNeill Regional Response Group (P.M.R.R.G.) &bull; HAT Project Initiative &bull; Port McNeill, BC</div><div class="sub">Public Civil Portal &bull; Crossplatform Architecture</div></footer></body></html>
+</script><footer class="pmrrg"><div class="brand">Port McNeill Regional Response Group (P.M.R.R.G.) &bull; HAT Project Initiative &bull; Port McNeill, BC</div><div class="sub">Public Civil Portal &bull; Crossplatform Architecture</div></footer><script src="wan0_voice.js"></script></body></html>

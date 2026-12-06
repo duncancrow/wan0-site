@@ -435,7 +435,7 @@ async function askGemini(){
 }
 
 function speakText(txt){ if(window.speakText) window.speakText(txt); }
-function stopSpeak(){ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }
+function stopSpeak(){ if("speechSynthesis" in window) window.window.stopSpeak(); }
 
 function tick(){
   document.getElementById("live-clock").textContent = new Date().toLocaleTimeString("en-CA",{timeZone:"America/Vancouver",hour12:false}) + " PT";
