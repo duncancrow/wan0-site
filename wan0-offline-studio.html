@@ -26,7 +26,14 @@ pre{white-space:pre-wrap;background:#0b1015;padding:12px;border-radius:4px;font-
 <textarea id="q" rows="2" style="width:96%" placeholder="Filter or query across all Seed Trays..."></textarea><br>
 <button onclick="searchTrays()">🔍 Search All Trays</button> <button onclick="askDemoAI()" style="background:#2b6353;color:#fff;">🧠 Ask AI + Speak</button>
 <pre id="qOut">Select a Seed Tray above or search any keyword (e.g. Policy 2.2.2, Poirier, FRS, BRF, Tsunami).</pre></div>
-<div class="card"><h2>2. Legal Beagle Accountability &amp; AI Query Practices</h2><pre># HAT Project (&quot;Wee Grace&quot; v1.0) — Legal Beagle: AI Query &amp; Procurement Accountability Practices
+<div class="card"><h2>2. Legal Beagle Accountability &amp; AI Query Practices</h2>
+<div style="margin:10px 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+  <button type="button" onclick="readCard(this)">🔊 Read Section</button>
+  <button type="button" class="sec" onclick="window.stopSpeak()">⏹ Stop</button>
+  <input type="text" placeholder="Ask a question about this section..." style="flex:1;min-width:210px;padding:7px 10px;border-radius:4px;border:1px solid #444;background:#0b1015;color:#eee;">
+  <button type="button" onclick="askCard(this)" style="background:#2b6353;color:#fff;">🧠 Ask AI + Speak</button>
+</div>
+<pre class="card-ans" style="display:none;margin-bottom:10px;"></pre><pre># HAT Project (&quot;Wee Grace&quot; v1.0) — Legal Beagle: AI Query &amp; Procurement Accountability Practices
 Motto: &quot;Dupery pestis est&quot; — Dupery IS the plague.
 
 1. Fred Poirier / CFDCMW Archive (1994-2019, https://injusticenorthisland.com): Multi-decade court transcripts, examinations for discovery, contracts, and operations manual clauses hashed in 01_originals/ as a primary-source AI query benchmark.
@@ -34,7 +41,14 @@ Motto: &quot;Dupery pestis est&quot; — Dupery IS the plague.
 3. BC Public Bidding &amp; Procurement Standards: Track statutory tendering thresholds, public notice rules, sole-source exceptions, and contract amendments under BC municipal law so communities can spot procedural drift early.
 4. &quot;Don&#x27;t Leave Anything Behind&quot; Rule: Archive and SHA-256 hash every supporting annex, discovery page, gazette notice, and receipt—never leave primary records behind. (Sovereign Root Control: Every distro ships with these practices by default, while the local box owner holds full root control to inspect, extend, or flush any module.)
 </pre></div>
-<div class="card"><h2>3. Convo Seed Trays (Living Soil, Wild Nutrition &amp; Greenhouse BRF/-Ponics)</h2><pre># HAT Project (&quot;Wee Grace&quot; v1.0) — Convo Seed Trays 01 &amp; 02
+<div class="card"><h2>3. Convo Seed Trays (Living Soil, Wild Nutrition &amp; Greenhouse BRF/-Ponics)</h2>
+<div style="margin:10px 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+  <button type="button" onclick="readCard(this)">🔊 Read Section</button>
+  <button type="button" class="sec" onclick="window.stopSpeak()">⏹ Stop</button>
+  <input type="text" placeholder="Ask a question about this section..." style="flex:1;min-width:210px;padding:7px 10px;border-radius:4px;border:1px solid #444;background:#0b1015;color:#eee;">
+  <button type="button" onclick="askCard(this)" style="background:#2b6353;color:#fff;">🧠 Ask AI + Speak</button>
+</div>
+<pre class="card-ans" style="display:none;margin-bottom:10px;"></pre><pre># HAT Project (&quot;Wee Grace&quot; v1.0) — Convo Seed Trays 01 &amp; 02
 ## Tray 01: Food as Medicine &amp; Wild Pioneers (Feynman Mechanics + Clinical Bridge)
 - Stinging Nettle (Urtica dioica): 30s boil denatures silica needles (high Fe/Ca); cold root preserves UDA lectin.
 - Broadleaf Plantain (Plantago major): Crushing leaf converts aucubin + releases allantoin for topical cuts/stings.
@@ -49,7 +63,14 @@ Motto: &quot;Dupery pestis est&quot; — Dupery IS the plague.
 - Policy 2.2.2 Procurement Audit (/media/Vault/FOIA_Town_Office): Full unabridged FOIA discovery, SHA-256 hashing, and verbatim bylaw/minutes corroboration method preserved intact.
 - InjusticeNorthIsland.com Archive (1994-2019, /opt/hat/corpora/injusticenorthisland/): Verbatim CFDCMW contracts, operations manual clauses, examinations for discovery, and court transcripts for multi-decade AI query &amp; citation verification.
 </pre></div>
-<div class="card"><h2>4. Full 24KB Governance &amp; Adhesion Monograph + Field Workbook</h2><pre># Institutional Depreciation vs. Sovereign Data Architecture: A Legal-Technical Dissection of AI-Audited Governance
+<div class="card"><h2>4. Full 24KB Governance &amp; Adhesion Monograph + Field Workbook</h2>
+<div style="margin:10px 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center;">
+  <button type="button" onclick="readCard(this)">🔊 Read Section</button>
+  <button type="button" class="sec" onclick="window.stopSpeak()">⏹ Stop</button>
+  <input type="text" placeholder="Ask a question about this section..." style="flex:1;min-width:210px;padding:7px 10px;border-radius:4px;border:1px solid #444;background:#0b1015;color:#eee;">
+  <button type="button" onclick="askCard(this)" style="background:#2b6353;color:#fff;">🧠 Ask AI + Speak</button>
+</div>
+<pre class="card-ans" style="display:none;margin-bottom:10px;"></pre><pre># Institutional Depreciation vs. Sovereign Data Architecture: A Legal-Technical Dissection of AI-Audited Governance
 
 **Document Classification:** HAT Project Library Monograph / Offline Reference Edition  
 **Ecosystem Context:** Human-Assisted Training (HAT) — Field Compliance &amp; Sovereign Audit Protocol  
@@ -235,6 +256,34 @@ function speakTray(){window.speakText(document.getElementById("trayOut").textCon
 function searchTrays(){const q=document.getElementById("q").value.toLowerCase().trim();const hits=TRAYS.filter(t=>JSON.stringify(t).toLowerCase().includes(q));document.getElementById("qOut").textContent=hits.length?hits.map(t=>"["+t.category+"] "+t.title+"\n"+t.guidance_text).join("\n---\n"):"No matching tray found.";}
 showTray();
 </script><script src="wan0_voice.js"></script><script src="wan0_hub.js"></script><script>
+
+function readCard(btn){
+  const pre = btn.closest(".card").querySelector("pre:not(.card-ans)");
+  if(pre && window.speakText) window.speakText(pre.innerText);
+}
+async function askCard(btn){
+  const card = btn.closest(".card");
+  const q = card.querySelector("input").value.trim() || "Summarize the key steps in this section.";
+  const ctx = (card.querySelector("pre:not(.card-ans)")?.innerText || "").slice(0, 1400);
+  const out = card.querySelector(".card-ans");
+  out.style.display = "block";
+  out.textContent = "Checking AI (5s max, auto-offline fallback)...";
+  let ans = "";
+  try{
+    ans = await Promise.race([
+      window.wan0Ask(q, ctx),
+      new Promise((_,rej)=>setTimeout(()=>rej(new Error("timeout")), 5000))
+    ]);
+  }catch(e){}
+  if(!ans || /unavailable|error|failed|not configured/i.test(ans)){
+    const lines = ctx.split("\n").filter(l=>l.trim().length>15);
+    const words = q.toLowerCase().split(/\W+/).filter(w=>w.length>2);
+    const hit = lines.find(l=>words.some(w=>l.toLowerCase().includes(w))) || lines.slice(0,3).join(" ");
+    ans = "[Offline Section Excerpt] " + hit;
+  }
+  out.textContent = ans;
+  if(window.speakText) window.speakText(ans);
+}
 async function askDemoAI(){
   const q=document.getElementById("q").value.trim()||"Summarize this Seed Tray.";
   const ctx=document.getElementById("trayOut").textContent.slice(0,1200);
