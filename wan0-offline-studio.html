@@ -1,11 +1,11 @@
 <!DOCTYPE html><html><head><meta charset="UTF-8"><title>WAN0 // HAT Project — All-In-One Offline Studio ("Wee Grace" v1.0)</title><style>
-body{font-family:system-ui,sans-serif;background:#111;color:#eee;max-width:960px;margin:20px auto;padding:0 16px;line-height:1.6}
+body{font-family:'Quicksand',sans-serif;background:#111;color:#eee;max-width:960px;margin:20px auto;padding:0 16px;line-height:1.6}
 h1{color:#ffb300;border-bottom:2px solid #333;padding-bottom:8px}h2{color:#80deea;font-size:17px;margin-top:22px}
 .card{background:#1b2026;border:1px solid #333;border-radius:6px;padding:16px;margin-bottom:14px}
 select,textarea,button{font-size:14px;padding:8px 12px;border-radius:4px;border:1px solid #444;background:#0b1015;color:#eee;margin:4px 4px 4px 0}
 button{background:#ffb300;color:#000;font-weight:bold;border:none;cursor:pointer}button.sec{background:#263238;color:#00e5ff;border:1px solid #00838F}
 pre{white-space:pre-wrap;background:#0b1015;padding:12px;border-radius:4px;font-size:13.5px;color:#cfd8dc;max-height:420px;overflow:auto}
-</style></head><body>
+</style><link rel="stylesheet" href="wan0_theme.css"></head><body>
 <h1>WAN0 // HAT Project — All-In-One Offline Studio ("Wee Grace" v1.0)</h1>
 <p><em>One single self-contained file: Rear-End Seed Tray Console + Legal Beagle Accountability + 24KB Governance Monograph + Offline Voice.</em></p>
 <div class="card"><h2>1. Rear-End Seed Tray Console &amp; Offline Query</h2>
@@ -14,7 +14,7 @@ pre{white-space:pre-wrap;background:#0b1015;padding:12px;border-radius:4px;font-
 <button class="sec" onclick="speechSynthesis.cancel()">⏹ Stop Voice</button>
 <pre id="trayOut"></pre>
 <textarea id="q" rows="2" style="width:96%" placeholder="Filter or query across all Seed Trays..."></textarea><br>
-<button onclick="searchTrays()">🔍 Search All Trays</button>
+<button onclick="searchTrays()">🔍 Search All Trays</button> <button onclick="askDemoAI()" style="background:#2b6353;color:#fff;">🧠 Ask AI + Speak</button>
 <pre id="qOut">Select a Seed Tray above or search any keyword (e.g. Policy 2.2.2, Poirier, FRS, BRF, Tsunami).</pre></div>
 <div class="card"><h2>2. Legal Beagle Accountability &amp; AI Query Practices</h2><pre># HAT Project (&quot;Wee Grace&quot; v1.0) — Legal Beagle: AI Query &amp; Procurement Accountability Practices
 Motto: &quot;Dupery pestis est&quot; — Dupery IS the plague.
@@ -224,4 +224,12 @@ function showTray(){const t=TRAYS[sel.value]||{};document.getElementById("trayOu
 function speakTray(){speechSynthesis.cancel();speechSynthesis.speak(new SpeechSynthesisUtterance(document.getElementById("trayOut").textContent));}
 function searchTrays(){const q=document.getElementById("q").value.toLowerCase().trim();const hits=TRAYS.filter(t=>JSON.stringify(t).toLowerCase().includes(q));document.getElementById("qOut").textContent=hits.length?hits.map(t=>"["+t.category+"] "+t.title+"\n"+t.guidance_text).join("\n---\n"):"No matching tray found.";}
 showTray();
+</script><script src="wan0_voice.js"></script><script src="wan0_hub.js"></script><script>
+async function askDemoAI(){
+  const q=document.getElementById("q").value.trim()||"Summarize this Seed Tray.";
+  const ctx=document.getElementById("trayOut").textContent.slice(0,1200);
+  const out=document.getElementById("qOut"); out.textContent="Thinking...";
+  const ans=await window.wan0Ask(q, ctx);
+  out.textContent=ans; if(window.speakText) window.speakText(ans);
+}
 </script></body></html>

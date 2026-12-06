@@ -1,4 +1,8 @@
 (function(){
+window.pop = function(el){
+  try{ fetch(el.href, {mode:"no-cors"}); }catch(e){}
+  return false;
+};
   const PIPER_BASE = "http://" + "127.0." + "0.1:5002";
   window.stopSpeak = function(){
     fetch(PIPER_BASE + "/stop", {method:"POST"}).catch(()=>{});
