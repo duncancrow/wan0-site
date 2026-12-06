@@ -19,17 +19,18 @@ window.pop = function(el){
     if(!clean) return;
     if(_spkCtrl){try{_spkCtrl.abort();}catch(e){}}
     _spkCtrl = new AbortController();
-    if(["127.0.0.1","localhost",""].includes(location.hostname)){
-      try{
-        const r = await fetch(PIPER_BASE, {
-          method:"POST",
-          headers:{"Content-Type":"application/json"},
-          body:JSON.stringify({text:clean}),
-          signal:_spkCtrl.signal
-        });
-        if(r.ok) return;
-      }catch(e){ if(e.name==="AbortError") return; }
-    }
+    try{
+      const ac = new AbortController();
+      const tm = setTimeout(()=>ac.abort(), 450);
+      const r = await fetch(PIPER_BASE, {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({text:clean}),
+        signal:ac.signal
+      });
+      clearTimeout(tm);
+      if(r.ok) return;
+    }catch(e){}
     if("speechSynthesis" in window){
       try{window.speechSynthesis.resume();}catch(e){}
       const u = new SpeechSynthesisUtterance(clean);
