@@ -4,9 +4,36 @@ window.pop = function(el){
   return false;
 };
   const PIPER_BASE = "http://" + "127.0." + "0.1:5002";
+  let _spkCtrl = null, _spkLock = 0;
   window.stopSpeak = function(){
+    if(_spkCtrl){ try{_spkCtrl.abort();}catch(e){} _spkCtrl = null; }
     fetch(PIPER_BASE + "/stop", {method:"POST"}).catch(()=>{});
+    fetch("/review_stop").catch(()=>{});
     if("speechSynthesis" in window) window.speechSynthesis.cancel();
+  };
+  window.speakText = async function(txt){
+    const now = Date.now();
+    if(now - _spkLock < 650) return;
+    _spkLock = now;
+    const clean = String(txt || "").replace(/[*#_`>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 1200);
+    if(!clean) return;
+    window.stopSpeak();
+    _spkCtrl = new AbortController();
+    if(["127.0.0.1","localhost",""].includes(location.hostname)){
+      try{
+        const r = await fetch(PIPER_BASE, {
+          method:"POST",
+          headers:{"Content-Type":"application/json"},
+          body:JSON.stringify({text:clean}),
+          signal:_spkCtrl.signal
+        });
+        if(r.ok) return;
+      }catch(e){ if(e.name==="AbortError") return; }
+    }
+    if("speechSynthesis" in window){
+      const u = new SpeechSynthesisUtterance(clean);
+      window.speechSynthesis.speak(u);
+    }
   };
   window.speakText = async function(txt){
     const clean = String(txt || "").replace(/[*#_`>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 1200);
