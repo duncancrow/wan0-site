@@ -34,6 +34,41 @@ th{background:var(--surface-alt);}
       <button class="btn" onclick="toggleTheme()">Dark / Light</button>
     </div>
   </header>
+<div class="card" style="border-left:5px solid #2b6353">
+<h2>Desk Architecture: Public Portal vs. Local 4-Channel Radio Rack</h2>
+<p>For security and simplicity, <strong>wan0.fyi</strong> (the public static portal and single-file Offline Studio) is completely separate from the local <strong>127.0.0.1:8080</strong> desk console (<code>RADIO HAT // CLIP RECALL</code>). Public visitors never trigger local radio transmitters; the diagram and read-only console preview below illustrate how a local operator node works in the field.</p>
+<svg viewBox="0 0 820 220" width="100%" style="max-width:820px;display:block;margin:14px auto;background:#0f161a;border-radius:10px;border:1px solid #2a3c46" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="20" width="230" height="180" rx="8" fill="#162127" stroke="#5c8a7d" stroke-width="2"/>
+  <text x="135" y="48" fill="#e8dec8" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">PUBLIC PORTAL (wan0.fyi)</text>
+  <text x="135" y="76" fill="#b4c4cb" font-family="sans-serif" font-size="12" text-anchor="middle">Static HTML &amp; Offline Studio</text>
+  <text x="135" y="100" fill="#b4c4cb" font-family="sans-serif" font-size="12" text-anchor="middle">Zero RF TX Exposure</text>
+  <text x="135" y="124" fill="#b4c4cb" font-family="sans-serif" font-size="12" text-anchor="middle">USB / Phone Downloadable</text>
+  <rect x="295" y="20" width="240" height="180" rx="8" fill="#162127" stroke="#38bdf8" stroke-width="2"/>
+  <text x="415" y="48" fill="#38bdf8" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">LOCAL DESK (127.0.0.1:8080)</text>
+  <text x="415" y="76" fill="#e8dec8" font-family="monospace" font-size="11" text-anchor="middle">HARD-L  -&gt; Onboard Left (CH01)</text>
+  <text x="415" y="98" fill="#e8dec8" font-family="monospace" font-size="11" text-anchor="middle">HARD-R  -&gt; Onboard Right (CH04)</text>
+  <text x="415" y="122" fill="#38bdf8" font-family="monospace" font-size="11" text-anchor="middle">HARD-L2 -&gt; Behringer #1 Left</text>
+  <text x="415" y="144" fill="#f0abfc" font-family="monospace" font-size="11" text-anchor="middle">HARD-R2 -&gt; Behringer #1 Right</text>
+  <text x="415" y="170" fill="#94a3b8" font-family="monospace" font-size="11" text-anchor="middle">Behringer #2 -&gt; Studio Stereo</text>
+  <rect x="580" y="20" width="220" height="180" rx="8" fill="#162127" stroke="#2ecc40" stroke-width="2"/>
+  <text x="690" y="48" fill="#2ecc40" font-family="monospace" font-size="13" font-weight="bold" text-anchor="middle">RF &amp; AUDIO OUTPUTS</text>
+  <text x="690" y="78" fill="#e8dec8" font-family="sans-serif" font-size="12" text-anchor="middle">2x Onboard UHF (VOX)</text>
+  <text x="690" y="106" fill="#38bdf8" font-family="sans-serif" font-size="12" tex}-anchor="middle">VHF &amp; FRX#8 (Behringer #1)</text>
+  <text x="690" y="134" fill="#94a3b8" font-family="sans-serif" font-size="12" tex}-anchor="middle">Local Monitor (Behringer #2)</text>
+  <text x="690" y="164" fill="#ffdc00" font-family="monospace" font-size="11" tex}-anchor="middle">Auto-detects USB hot-plug</text>
+  <line x1="535" y1="110" x2="580" y2="110" stroke="#2ecc40" stroke-width="2"/>
+</svg>
+<div style="background:#0d1a12;color:#2ecc40;border:2px solid #2ecc40;border-radius:8px;padding:12px 14px;font-family:monospace;font-size:.86rem;margin-top:14px">
+  <div style="color:#ffdc00;font-weight:bold;margin-bottom:6px">[READ-ONLY PREVIEW] LOCAL DESK TATTLER RACK (127.0.0.1:8080/clips)</div>
+  <div><strong>HARD-L (Onboard Left):</strong> CH01 (simplex) &nbsp;|&nbsp; <strong>HARD-R (Onboard Right):</strong> CH04 (relay)</div>
+  <div style="color:#38bdf8"><strong>HARD-L2 (Behringer #1 Left):</strong> VHF Channel 1 (154.325 MHz) &nbsp;|&nbsp; <span style="color:#f0abfc"><strong>HARD-R2 (Behringer #1 Right):</strong> FRX#8 (462.5250 MHz)</span></div>
+  <div style="margin-top:6px;color:#94a3b8">Status: Behringer #1 LIVE (HARD-L2/R2) | Behringer #2 LIVE (Studio Stereo) | [STOP TX] &amp; [SILENCE] Independent</div>
+</div>
+<ul>
+  <li><strong>Zero-Error Hot-Plug Detection:</strong> USB DACs are recognized in hot-plug order -- the first Behringer 202 maps to <code>HARD-L2</code> and <code>HARD-R2</code>, and an optional second Behringer 202 maps to Studio Stereo. If unplugged, the desk falls back cleanly with zero errors.</li>
+  <li><strong>Independent Silence Controls:</strong> <code>[STOP TX]</code> halts active RF radio playback immediately so the operator can speak live, while <code>SILENCE</code> stops local Studio voice readout without interrupting on-air traffic.</li>
+</ul>
+</div>
 
   <section class="card">
     <h2>North Island Emergency &amp; Working Frequency Table</h2>
