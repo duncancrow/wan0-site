@@ -52,8 +52,8 @@ textarea,select{background:var(--bg);color:var(--txt);border:1px solid var(--bdr
   </div>
   <div style="display:flex;gap:12px;align-items:center;">
     <a href="/" style="color:#ffd000;font-weight:700;text-decoration:none;">&larr; Home</a>
-    <a href="/wan0-offline-studio.html" style="color:#7fdbff;font-weight:700;text-decoration:none;">Console</a>
-    <a href="/radio_hat.html" style="color:#38bdf8;font-weight:700;text-decoration:none;">Clips</a>
+    <a href="/console" style="color:#7fdbff;font-weight:700;text-decoration:none;">Console</a>
+    <a href="/clips" style="color:#38bdf8;font-weight:700;text-decoration:none;">Clips</a>
     <a href="/radio_hat.html" style="color:#a7f3d0;font-weight:700;text-decoration:none;">Radio HAT</a>
     <a href="/manuals/eoc_playbook.html" style="color:#fde68a;font-weight:700;text-decoration:none;">Manuals</a>
     <button class="btn btn-alt" onclick="toggleChirp()">CHIRP Table</button>
@@ -434,8 +434,14 @@ async function askGemini(){
   }
 }
 
-function speakText(txt){ if(window.speakText) window.speakText(txt); }
-function stopSpeak(){ if("speechSynthesis" in window) window.window.stopSpeak(); }
+function speakText(txt){
+  if(!("speechSynthesis" in window) || !txt) return;
+  window.speechSynthesis.cancel();
+  const u = new SpeechSynthesisUtterance(txt.replace(/[*#_`]/g, ""));
+  u.rate = 1.02;
+  window.speechSynthesis.speak(u);
+}
+function stopSpeak(){ if("speechSynthesis" in window) window.speechSynthesis.cancel(); }
 
 function tick(){
   document.getElementById("live-clock").textContent = new Date().toLocaleTimeString("en-CA",{timeZone:"America/Vancouver",hour12:false}) + " PT";

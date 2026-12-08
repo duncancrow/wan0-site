@@ -124,11 +124,39 @@ function speakCurrentTour(){speak(STEPS[tourIdx][2]);}
 function endTour(){document.getElementById("tourBox").style.display="none";}
 
 let cachedVoice=null;
-function speak(txt){if(voiceOn&&window.speakText)window.speakText(txt);}
+function pickVoice(){if(!("speechSynthesis" in window))return null;
+const vs=window.speechSynthesis.getVoices();
+return vs.find(v=>/en[-_](CA|US|GB)/i.test(v.lang)&&/natural|google|english|ryan|jenny/i.test(v.name))||vs.find(v=>/^en/i.test(v.lang))||vs||null;}
+if("speechSynthesis" in window){window.speechSynthesis.onvoiceschanged=()=>{cachedVoice=pickVoice();};cachedVoice=pickVoice();}
+
+let activeAudio = null;
+function playClip(key, fallbackTxt) {
+  if (!voiceOn) return;
+  const b = document.getElementById("voiceBtn");
+  if (activeAudio) { activeAudio.pause(); activeAudio = null; }
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (key) {
+    if (b) { b.textContent = "SPEAKING (PIPER LIVE)"; b.style.background = "#2ecc40"; b.style.color = "#000"; }
+    activeAudio = new Audio("audio/" + key + ".ogg");
+    activeAudio.onended = activeAudio.onerror = () => { if (b && voiceOn) { b.textContent = "Voice Tour: ON"; b.style.background = ""; b.style.color = ""; } };
+    activeAudio.play().catch(() => speak(fallbackTxt));
+    return;
+  }
+  speak(fallbackTxt);
+}
+
+	function speak(txt){const clean=String(txt||"").replace(/\[.*?\]/g,"").trim().slice(0,300);if(!voiceOn||!clean)return;
+const b=document.getElementById("voiceBtn");if(b)b.textContent="Speaking...";
+if(/^(127\.0\.0\.1|localhost)$/.test(location.hostname)){
+  fetch("/speak?text="+encodeURIComponent(clean)).then(()=>{if(b)b.textContent="Voice Tour: ON";}).catch(()=>{});return;}
+if("speechSynthesis" in window){window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(clean);
+const v=cachedVoice||pickVoice();if(v)u.voice=v;u.rate=1.0;
+u.onend=u.onerror=()=>{if(b&&voiceOn)b.textContent="Voice Tour: ON";};
+window.speechSynthesis.speak(u);}}
 document.querySelectorAll("[data-tip]").forEach(el=>{
   el.addEventListener("mouseenter",()=>{const tb=document.getElementById("tipBar");if(tb)tb.textContent="TIP: "+el.getAttribute("data-tip");});
   el.addEventListener("focus",()=>{const tb=document.getElementById("tipBar");if(tb)tb.textContent="TIP: "+el.getAttribute("data-tip");});
 });
 
 const ft=document.createElement("div");ft.id="floatTip";document.body.appendChild(ft);document.querySelectorAll("[data-tip]").forEach(el=>{const show=()=>{ft.textContent=el.getAttribute("data-tip");ft.style.display="block";const r=el.getBoundingClientRect();ft.style.left=Math.min(window.innerWidth-315,Math.max(10,r.left))+"px";ft.style.top=Math.max(10,r.top-ft.offsetHeight-10)+"px";};el.addEventListener("mouseenter",show);el.addEventListener("click",show);el.addEventListener("mouseleave",()=>{ft.style.display="none";});});
-</script><script src="../wan0_voice.js"></script></body></html>
+</script></body></html>

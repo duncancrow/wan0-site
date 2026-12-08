@@ -10,7 +10,13 @@ h2{color:#80deea;font-size:17px;margin-top:26px}
 a.btn,a.btn2,button{display:inline-block;font-weight:bold;padding:7px 14px;border-radius:4px;text-decoration:none;margin:8px 8px 0 0;font-size:13px;cursor:pointer;border:none}
 a.btn{background:#ffb300;color:#000}a.btn2{background:#263238;color:#00e5ff;border:1px solid #00e5ff}button{background:#2ec4b6;color:#000}
 pre{white-space:pre-wrap;background:#0b1015;padding:12px;border-radius:4px;font-size:13.5px;color:#cfd8dc}
-@media print{body{background:#fff!important;color:#111!important;font-size:10pt}.card,.spoken,pre{background:#f8f9fa!important;color:#111!important;border:1px solid #ccc!important;page-break-inside:avoid}h1,h2,strong{color:#000!important}a.btn,a.btn2,button{display:none!important}}</style><link rel='stylesheet' href='wan0_theme.css'></head><body>
+@media print{body{background:#fff!important;color:#111!important;font-size:10pt}.card,.spoken,pre{background:#f8f9fa!important;color:#111!important;border:1px solid #ccc!important;page-break-inside:avoid}h1,h2,strong{color:#000!important}a.btn,a.btn2,button{display:none!important}}</style><link rel='stylesheet' href='wan0_theme.css'><style id="wan0-print-tight">
+@page { size: letter; margin: 0.55in 0.6in; }
+body { font-family: 'Quicksand', sans-serif !important; line-height: 1.48; }
+h1, h2, h3, h4 { break-after: avoid; page-break-after: avoid; margin-top: 1.1em; margin-bottom: 0.35em; }
+.card, .box, .tray, table, pre, blockquote, section { break-inside: avoid; page-break-inside: avoid; }
+</style>
+</head><body>
 <p><button onclick='window.print()'>&#128424; Print Catalog / Save PDF</button></p>
 <h1>WAN0.FYI // 7 Operator Manuals & HAT Editions</h1>
 <div class='spoken'><strong>Spoken Preamble - Why There Are Seven Manuals:</strong><p>Welcome to the WAN0 dot FYI offline operator library. You are looking at seven distinct operator manuals built on one shared offline engine. Why seven manuals? Because training the person under the hat properly, rather than filling more empty hats, is essential to the success of our civilization. Why spend twenty dollars on this Sovereign Kit? Because for the price of two burgers, you turn any old laptop into a self-contained offline radio, voice, and reference library that never charges a subscription and never fails when the fiber cable breaks. And for coastal neighbors like Alert Bay on unceded land, a free pre-loaded node means local hands own the gear, the frequencies, and the training before the next storm hits.</p><a class='btn' href='/speak?text=Welcome%20to%20the%20WAN0%20dot%20FYI%20offline%20operator%20library.%20You%20are%20looking%20at%20seven%20distinct%20operator%20manuals%20built%20on%20one%20shared%20offline%20engine.%20Why%20seven%20manuals%3F%20Because%20training%20the%20person%20under%20the%20hat%20properly%2C%20rather%20than%20filling%20more%20empty%20hats%2C%20is%20essential%20to%20the%20success%20of%20our%20civilization.%20Why%20spend%20twenty%20dollars%20on%20this%20Sovereign%20Kit%3F%20Because%20for%20the%20price%20of%20two%20burgers%2C%20you%20turn%20any%20old%20laptop%20into%20a%20self-contained%20offline%20radio%2C%20voice%2C%20and%20reference%20library%20that%20never%20charges%20a%20subscription%20and%20never%20fails%20when%20the%20fiber%20cable%20breaks.%20And%20for%20coastal%20neighbors%20like%20Alert%20Bay%20on%20unceded%20land%2C%20a%20free%20pre-loaded%20node%20means%20local%20hands%20own%20the%20gear%2C%20the%20frequencies%2C%20and%20the%20training%20before%20the%20next%20storm%20hits.' target='_blank'>&#128266; Read Preamble Aloud (Piper TTS)</a></div>
@@ -47,4 +53,22 @@ document.addEventListener("click", function(e){
   box.querySelector(".cc-go").onclick = run;
   box.querySelector(".cc-q").onkeydown = (ev) => { if(ev.key==="Enter") run(); };
 });
-</script><script src='../wan0_voice.js'></script></body></html>
+</script><script src='../wan0_voice.js'></script><section id="linux-install-arch" style="margin-top:24px;padding:16px 18px;border:1px solid #00E5FF;border-left:5px solid #2ecc40;background:#0d161f;color:#e2e8f0;border-radius:6px;break-inside:avoid;">
+<h2 style="color:#2ecc40;margin-top:0;">Canonical Linux Install Architecture &amp; Startup Control</h2>
+<p><strong>Why <code>/opt/hat/</code> Separates Runtime, Manuals &amp; Rollback:</strong> Isolating operational daemons under <code>/opt/hat/app/</code> keeps live SQLite state (<code>hat_matrix.db</code>) and RF captures (<code>frs_records/</code>) decoupled from static documentation (<code>/opt/hat/manuals/</code>), public web exports (<code>/opt/hat/site/</code>), and verified snapshots (<code>/opt/hat/rollback_snap/</code>).</p>
+<ul>
+<li><strong>Core Web &amp; Seed Tray Matrix (Port 8080):</strong> <code>systemctl --user restart hat-matrix.service</code></li>
+<li><strong>SDR Dual-Band Capture Engine:</strong> <code>systemctl --user restart radio-hat.service</code> (<code>/opt/hat/app/rtl_airband.conf</code>)</li>
+<li><strong>Newest-First Clip Scrutiny &amp; Whisper Queue:</strong> <code>/opt/hat/app/clip_gate.py</code></li>
+<li><strong>Always-On-Top 4-Channel Desktop Tattler Rack:</strong> <code>nohup python3 /opt/hat/app/hat_status_rack.py &gt;/dev/null 2&gt;&amp;1 &amp;</code></li>
+</ul>
+</section>
+<section id="wan0-publishing-guide" style="margin-top:20px;padding:16px 18px;border:1px solid #FFB300;border-left:5px solid #00E5FF;background:#0d161f;color:#e2e8f0;border-radius:6px;break-inside:avoid;">
+<h2 style="color:#00E5FF;margin-top:0;">Publishing, GitHub Storage &amp; Offline Package Downloads</h2>
+<ul>
+<li><strong>Zero-Click GitHub &amp; Site Publishing:</strong> Running <code>bash /opt/hat/app/publish_site.sh</code> on the primary workstation syncs <code>site_build/</code> into <code>~/wan0_site/</code> and pushes via SSH straight to <code>https://github.com</code>, updating <code>https://wan0.fyi</code> live.</li>
+<li><strong>Two GitHub Storage Tiers:</strong> Standard repo files (<code>wan0.fyi</code> pages &amp; lightweight kits) allow up to <strong>100 MB per file</strong> (keep total repo under <strong>1 GB</strong>). Heavy offline Piper <code>.onnx</code> voice packs or bootable distro archives attach to <strong>GitHub Releases</strong> (up to <strong>2 GB per file</strong>).</li>
+<li><strong>Downloading &amp; Installing on Any Laptop or Field Node:</strong> Operators never need to navigate GitHub manually—open <code>https://wan0.fyi</code> in any browser or run <code>wget https://wan0.fyi</code>, unzip, and launch.</li>
+</ul>
+</section>
+</body></html>
