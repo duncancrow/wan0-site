@@ -1,0 +1,11 @@
+@font-face{font-family:'Quicksand';src:url('/fonts/Quicksand-Regular.ttf') format('truetype');font-weight:400;}
+@font-face{font-family:'Quicksand';src:url('/fonts/Quicksand-Bold.ttf') format('truetype');font-weight:700;}
+:root{--bg:#0b1110;--panel:#111a18;--olive:#4d5d2a;--cyan:#00e5ff;--text:#e6f2ef;--muted:#8fa8a2;--line:#233531;}
+*{box-sizing:border-box;}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Quicksand',system-ui,sans-serif;line-height:1.5;}
+.win{max-width:960px;margin:28px auto;padding:24px 28px;background:var(--panel);border:1px solid var(--line);border-radius:16px;}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:#111a18;border:1px solid var(--line);color:var(--text);text-decoration:none;font-weight:700;font-size:14px;}
+.pill:hover,.pill.pri{border-color:var(--cyan);color:var(--cyan);}
+footer.pmrrg{margin:40px auto 24px;max-width:960px;padding:24px 20px;border-top:1px solid var(--line);text-align:center;}
+footer.pmrrg .brand{font-size:1.22rem;font-weight:700;color:var(--cyan);}
+footer.pmrrg .sub{margin-top:6px;font-size:.95rem;color:var(--muted);}

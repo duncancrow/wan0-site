@@ -1,21 +1,43 @@
 (function(){
+window.pop = function(el){
+  try{ fetch(el.href, {mode:"no-cors"}); }catch(e){}
+  return false;
+};
   const PIPER_BASE = "http://" + "127.0." + "0.1:5002";
+  let _spkCtrl = null, _spkLock = 0;
   window.stopSpeak = function(){
+    if(_spkCtrl){ try{_spkCtrl.abort();}catch(e){} _spkCtrl = null; }
     fetch(PIPER_BASE + "/stop", {method:"POST"}).catch(()=>{});
+    fetch("/review_stop").catch(()=>{});
     if("speechSynthesis" in window) window.speechSynthesis.cancel();
   };
   window.speakText = async function(txt){
+    const now = Date.now();
+    if(now - _spkLock < 650) return;
+    _spkLock = now;
     const clean = String(txt || "").replace(/[*#_`>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 1200);
     if(!clean) return;
-    window.stopSpeak();
-    if(location.hostname==="127.0.0.1"||location.hostname==="localhost"){
-      try{const r=await fetch("/speak?text="+encodeURIComponent(clean));if(r.ok)return;}catch(e){}
-    }
+    if(_spkCtrl){try{_spkCtrl.abort();}catch(e){}}
+    _spkCtrl = new AbortController();
+    try{
+      const ac = new AbortController();
+      const tm = setTimeout(()=>ac.abort(), 450);
+      const r = await fetch(PIPER_BASE, {
+        method:"POST",
+        headers:{"Content-Type":"application/json"},
+        body:JSON.stringify({text:clean}),
+        signal:ac.signal
+      });
+      clearTimeout(tm);
+      if(r.ok) return;
+    }catch(e){}
     if("speechSynthesis" in window){
+      try{window.speechSynthesis.resume();}catch(e){}
       const u = new SpeechSynthesisUtterance(clean);
       window.speechSynthesis.speak(u);
     }
   };
+
   window.addEventListener("DOMContentLoaded", function(){
     if(document.getElementById("wan0-voice-dock")) return;
     const d = document.createElement("div");
@@ -135,5 +157,41 @@ fetch("/api/lan_ip").then(r=>r.json()).then(d=>{ const t=document.getElementById
       alert(ans);
     } catch(e){ window.speakText(selTxt); }
     btn.textContent = "🧠 Ask AI";
+  };
+})();
+
+(function(){
+  let _unlocked = false;
+  function _prime(){
+    if(_unlocked || !("speechSynthesis" in window)) return;
+    _unlocked = true;
+    try{ const u = new SpeechSynthesisUtterance(" "); u.volume = 0; window.speechSynthesis.speak(u); }catch(e){}
+  }
+  window.addEventListener("touchstart", _prime, {passive:true, once:true});
+  window.addEventListener("click", _prime, {passive:true, once:true});
+  window.wan0VoiceChat = function(){
+    _prime();
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if(!SR){
+      const txt = (document.querySelector("main, .wrap, .card") || document.body).innerText.slice(0, 600);
+      if(window.speakText) window.speakText(txt);
+      return;
+    }
+    const hb = document.getElementById("w0-hdr-ptt");
+    const rec = new SR(); rec.lang = "en-CA"; rec.interimResults = false;
+    if(hb){ hb.textContent = "👂 Listening..."; hb.style.background = "#f59e0b"; hb.style.color = "#000"; }
+    rec.onresult = async function(ev){
+      const q = ev.results[0][0].transcript;
+      if(hb){ hb.textContent = "🧠 Thinking..."; }
+      const ctx = (document.querySelector("main, .wrap, .card") || document.body).innerText.slice(0, 1000);
+      const ans = window.wan0Ask ? await window.wan0Ask(q, ctx) : q;
+      if(hb){ hb.textContent = "🔊 Speaking..."; hb.style.background = "#2b6353"; hb.style.color = "#fff"; }
+      if(window.speakText) await window.speakText(ans);
+      if(hb){ hb.textContent = "🎙️ Talk"; hb.style.background = "#16a34a"; hb.style.color = "#fff"; }
+    };
+    rec.onerror = rec.onend = function(){
+      if(hb && hb.textContent.includes("Listening")){ hb.textContent = "🎙️ Talk"; hb.style.background = "#16a34a"; hb.style.color = "#fff"; }
+    };
+    rec.start();
   };
 })();

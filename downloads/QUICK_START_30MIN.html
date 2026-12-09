@@ -1,0 +1,18 @@
+<!doctype html><html><head><meta charset="utf-8"><title>HAT 30-Minute Second-Node Quick Start</title>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:28px auto;color:#111;line-height:1.45}h1{font-size:20px;border-bottom:2px solid #111;padding-bottom:6px}h2{font-size:15px;margin:16px 0 4px;color:#0d4a3f}li{margin-bottom:5px}.box{background:#f4f7fa;border:1px solid #cbd5e1;border-radius:6px;padding:10px 14px;margin-top:14px}code{background:#e2e8f0;padding:1px 5px;border-radius:3px}</style></head><body>
+<h1>HAT Project &amp; PM.R.R.G. &mdash; 30-Minute Second-Node Quick Start</h1>
+<p><b>Port Hardy / Broughton Strait Community Relay Kit</b> &bull; wan0.fyi</p>
+<h2>1. Hardware Hookup (2 Minutes)</h2>
+<ol><li>Connect the <b>UHF J-pole coax</b> to the <b>RTL-SDR SMA port</b> before plugging the USB dongle into the PC.</li>
+<li><b>Never transmit into the RTL-SDR</b>; keep handhelds at least 15 feet away during 0.5W Low tests.</li></ol>
+<h2>2. Launch the Software (5 Minutes)</h2>
+<ol><li>Unzip <code>wan0_portable_RC1.zip</code> onto the Desktop and open the folder.</li>
+<li><b>Linux / macOS:</b> Open Terminal in that folder and run <code>python3 hat_server.py</code>.</li>
+<li><b>Windows:</b> Double-click <code>wan0-offline-studio.html</code> (for instant offline AI + voice) or run <code>python hat_server.py</code>.</li></ol>
+<h2>3. Verify Live Reception &amp; CHIRP Crate Channels (3 Minutes)</h2>
+<ol><li>Open <code>http://127.0.0</code> in any browser to view the 22-channel FRS/FRX live board.</li>
+<li><b>Click 1: FRX #8 (467.5625 MHz, NFM, Low)</b> &mdash; Discreet Elder &amp; Protohealth Wellness Check-In.</li>
+<li><b>Click 2: FRX #9 (467.5875 MHz, NFM, Low)</b> &mdash; Primary Broughton Strait / Harbour Relay.</li>
+<li><b>Click 3: FRX #11 (467.6375 MHz, NFM, Low)</b> &mdash; Clean Backup Relay.</li></ol>
+<div class="box"><b>Operational Note:</b> Keep standard emergency services on landline or cell phone as primary life-safety dispatch; this node is a community backup relay. For wired VOX TX (BF-888S / Retevis RT22), enable <code>VOX = ON</code> (Gain 3, Delay 0.5s) in CHIRP.</div>
+</body></html>
