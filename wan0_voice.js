@@ -15,7 +15,7 @@ window.pop = function(el){
     const now = Date.now();
     if(now - _spkLock < 650) return;
     _spkLock = now;
-    const clean = String(txt || "").replace(/[*#_`>]/g, " ").replace(/\s+/g, " ").trim().slice(0, 1200);
+    const clean = String(txt || "").replace(/https?:{\/\/}[^\gs"]+/g, " ").replace(/\/[\w.-\/]+/g, " ").replace(/_\d{6}_\d{6}/g, " ").replace(/\.(mp3|wav|ogg|webm|html|json|txt|py|sh)/gi, " ").replace(/[**#_`>\/\|:]/g, " ").replace(/\s+/g, " ").trim().slice(0, 1200);
     if(!clean) return;
     if(_spkCtrl){try{_spkCtrl.abort();}catch(e){}}
     _spkCtrl = new AbortController();
