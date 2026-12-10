@@ -1,0 +1,17 @@
+{
+  "updated": "2026-12-09",
+  "trays": [
+    {
+      "id": "global-framing",
+      "title": "Widdershins Action Network: Global Framing & Instructor Bias",
+      "file": "trays/global_framing.md",
+      "default": true
+    },
+    {
+      "id": "session-01-shinin-smud",
+      "title": "Session 01: Shinin Smud, Terpenes & Vagal Tone (Feynman Protocol)",
+      "file": "trays/session_01_shinin_smud.md",
+      "default": false
+    }
+  ]
+}
