@@ -18,3 +18,7 @@ pre{white-space:pre-wrap !important;font-family:'Quicksand',system-ui,-webkit-sy
 
 
 header svg, nav svg, .brand svg { max-width: 100%; height: auto; flex-shrink: 0; }
+
+.wan0-top-nav{display:flex;flex-wrap:wrap;gap:6px;padding:8px 12px;background:#152026;border-bottom:1px solid #293c47;margin-bottom:10px;align-items:center;}
+.wan0-top-nav a{padding:4px 10px;border-radius:6px;background:#1e2e36;color:#dce8ee;text-decoration:none;font-size:.82rem;font-weight:700;border:1px solid #2e4450;}
+.wan0-top-nav a:hover{background:#2b6353;color:#fff;}

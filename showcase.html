@@ -15,7 +15,18 @@ iframe{width:100%;height:74vh;border:0;display:block;background:#fff;}
 .dots{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:12px;}
 .dot{padding:5px 10px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:.82rem;font-weight:700;cursor:pointer;}
 .dot.on{background:var(--accent);color:#fff;border-color:var(--accent);}
-</style></head><body><div class="wrap">
+</style><link rel='stylesheet' href='/wan0_theme.css'><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('wan0_theme')||'dark');}catch(e){}</script></head><body>
+<nav class='wan0-top-nav' style='display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#142026;border:1px solid #2b414d;border-radius:8px;margin:8px 0;'>
+<a href='/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Home</a>
+<a href='/wan0-offline-studio.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Live Console</a>
+<a href='/radio_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Radio HAT</a>
+<a href='/pmrrg/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>EOC HAT</a>
+<a href='/web_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Web HAT</a>
+<a href='/maven_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Maven &amp; Tech</a><a href='http://localhost:8090' target='_blank' onclick="event.preventDefault();var u='http://'+location.hostname+':8090';fetch(u,{mode:'no-cors'}).then(()=>window.open(u,'_blank')).catch(()=>alert('DVR (:8090) is currently stopped — start /opt/AgentDVR/Agent or configure your LOREX/ONVIF DVR first.'));" style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#38bdf8;border:1px solid #38bdf8;text-decoration:none;font-weight:700;'>🎥 DVR</a>
+<a href='/console.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Matrix</a>
+</nav>
+
+<div class="wrap">
 <div class="bar">
   <div><strong id="stitle" style="font-size:1.1rem;">1 / 10 — Live Console</strong><div id="ssub" style="font-size:.85rem;color:var(--muted);">960px Bounded Seed Tray Matrix &amp; Tactical Radio Desk</div></div>
   <div style="display:flex;flex-wrap:wrap;gap:8px;">

@@ -11,6 +11,16 @@ a.btn,a.btn2,button{display:inline-block;font-weight:bold;padding:7px 14px;borde
 a.btn{background:#ffb300;color:#000}a.btn2{background:#263238;color:#00e5ff;border:1px solid #00e5ff}button{background:#2ec4b6;color:#000}
 pre{white-space:pre-wrap;background:#0b1015;padding:12px;border-radius:4px;font-size:13.5px;color:#cfd8dc}
 @media print{body{background:#fff!important;color:#111!important;font-size:10pt}.card,.spoken,pre{background:#f8f9fa!important;color:#111!important;border:1px solid #ccc!important;page-break-inside:avoid}h1,h2,strong{color:#000!important}a.btn,a.btn2,button{display:none!important}}</style><link rel='stylesheet' href='wan0_theme.css'></head><body>
+<nav class='wan0-top-nav' style='display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#142026;border:1px solid #2b414d;border-radius:8px;margin:8px 0;'>
+<a href='/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Home</a>
+<a href='/wan0-offline-studio.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Live Console</a>
+<a href='/radio_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Radio HAT</a>
+<a href='/pmrrg/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>EOC HAT</a>
+<a href='/web_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Web HAT</a>
+<a href='/maven_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Maven &amp; Tech</a>
+<a href='/console.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Matrix</a>
+</nav>
+
 <p><button onclick='window.print()'>&#128424; Print / Save PDF</button> <a class='btn2' href='index.html'>&larr; All 7 Operator Manuals</a> <button onclick="window.speakText(document.querySelector('.spoken').innerText)">🔊 Read Edition Brief</button></p>
 <div class='card'><strong>1. North Island Tender &amp; Crown Surplus Watchlist</strong> <a class='badge' href='https://www.bcbid.gov.bc.ca/' target='_blank'>BC BID &rarr;</a><pre>&bull; Municipal &amp; Regional RFPs: Monitor Port Hardy, Port McNeill, Alert Bay, Sointula, and RDMW postings under $75k invitational and open thresholds.
 &bull; BC Crown Assets &amp; Surplus: Track local forestry trucks, generators, boats, and telecom surplus before down-island resellers.</pre></div><div class='card'><strong>2. Marine, Forestry &amp; Regulatory Feeds</strong> <span class='badge'>BCTS / DFO</span><pre>&bull; BC Timber Sales (BCTS): Strait of Georgia / North Island timber blocks, road maintenance &amp; salvage permits.
@@ -44,4 +54,4 @@ document.addEventListener("click", function(e){
   box.querySelector(".cc-go").onclick = run;
   box.querySelector(".cc-q").onkeydown = (ev) => { if(ev.key==="Enter") run(); };
 });
-</script><script src='../wan0_voice.js'></script></body></html>
+</script><script src="/speak_select.js"></script></body></html>
