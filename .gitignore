@@ -1,4 +1,3 @@
-
-downloads/
-*.bak*
 *.iso
+*.iso.md5
+downloads/wan0_portable_crossplatform.zip
