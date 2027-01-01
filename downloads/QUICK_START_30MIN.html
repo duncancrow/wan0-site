@@ -1,5 +1,15 @@
 <!doctype html><html><head><meta charset="utf-8"><title>HAT 30-Minute Second-Node Quick Start</title>
-<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:28px auto;color:#111;line-height:1.45}h1{font-size:20px;border-bottom:2px solid #111;padding-bottom:6px}h2{font-size:15px;margin:16px 0 4px;color:#0d4a3f}li{margin-bottom:5px}.box{background:#f4f7fa;border:1px solid #cbd5e1;border-radius:6px;padding:10px 14px;margin-top:14px}code{background:#e2e8f0;padding:1px 5px;border-radius:3px}</style></head><body>
+<style>body{font-family:system-ui,sans-serif;max-width:720px;margin:28px auto;color:#111;line-height:1.45}h1{font-size:20px;border-bottom:2px solid #111;padding-bottom:6px}h2{font-size:15px;margin:16px 0 4px;color:#0d4a3f}li{margin-bottom:5px}.box{background:#f4f7fa;border:1px solid #cbd5e1;border-radius:6px;padding:10px 14px;margin-top:14px}code{background:#e2e8f0;padding:1px 5px;border-radius:3px}</style><link rel='stylesheet' href='/wan0_theme.css'><script>try{document.documentElement.setAttribute('data-theme',localStorage.getItem('wan0_theme')||'dark');}catch(e){}</script></head><body>
+<nav class='wan0-top-nav' style='display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#142026;border:1px solid #2b414d;border-radius:8px;margin:8px 0;'>
+<a href='/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Home</a>
+<a href='/wan0-offline-studio.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Live Console</a>
+<a href='/radio_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Radio HAT</a>
+<a href='/pmrrg/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>EOC HAT</a>
+<a href='/web_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Web HAT</a>
+<a href='/maven_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Maven &amp; Tech</a>
+<a href='/console.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Matrix</a>
+</nav>
+
 <h1>HAT Project &amp; PM.R.R.G. &mdash; 30-Minute Second-Node Quick Start</h1>
 <p><b>Port Hardy / Broughton Strait Community Relay Kit</b> &bull; wan0.fyi</p>
 <h2>1. Hardware Hookup (2 Minutes)</h2>
@@ -10,9 +20,10 @@
 <li><b>Linux / macOS:</b> Open Terminal in that folder and run <code>python3 hat_server.py</code>.</li>
 <li><b>Windows:</b> Double-click <code>wan0-offline-studio.html</code> (for instant offline AI + voice) or run <code>python hat_server.py</code>.</li></ol>
 <h2>3. Verify Live Reception &amp; CHIRP Crate Channels (3 Minutes)</h2>
-<ol><li>Open <code>http://127.0.0</code> in any browser to view the 22-channel FRS/FRX live board.</li>
+<ol><li>Open <code>http://localhost:8080/</code> in any browser to view the 22-channel FRS/FRX live board.</li>
 <li><b>Click 1: FRX #8 (467.5625 MHz, NFM, Low)</b> &mdash; Discreet Elder &amp; Protohealth Wellness Check-In.</li>
 <li><b>Click 2: FRX #9 (467.5875 MHz, NFM, Low)</b> &mdash; Primary Broughton Strait / Harbour Relay.</li>
 <li><b>Click 3: FRX #11 (467.6375 MHz, NFM, Low)</b> &mdash; Clean Backup Relay.</li></ol>
 <div class="box"><b>Operational Note:</b> Keep standard emergency services on landline or cell phone as primary life-safety dispatch; this node is a community backup relay. For wired VOX TX (BF-888S / Retevis RT22), enable <code>VOX = ON</code> (Gain 3, Delay 0.5s) in CHIRP.</div>
+<script src="/speak_select.js"></script>
 </body></html>
