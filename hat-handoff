@@ -1,0 +1,28 @@
+#!/usr/bin/env python3
+import ast, os, re, sqlite3, subprocess
+
+def skim_codebase(app_dir="/opt/hat/app"):
+    out = []
+    for fn in sorted(os.listdir(app_dir)):
+        if not fn.endswith(".py"): continue
+        fp = os.path.join(app_dir, fn)
+        src = open(fp, "r", encoding="utf-8", errors="ignore").read()
+        tree = ast.parse(src)
+        funcs = [n.name for n in tree.body if isinstance(n, ast.FunctionDef)]
+        routes = sorted(set(re.findall(r'p\.path\s*==\s*[\'"]([^\'"]+)[\'"]', src)))
+        r_txt = f" | routes: {', '.join(routes)}" if routes else ""
+        out.append(f"- {fn}: funcs({', '.join(funcs[:12])}){r_txt}")
+    return "\n".join(out)
+
+conn = sqlite3.connect("/opt/hat/app/hat_matrix.db")
+r = conn.execute("SELECT title, ally_frame, hard_mechanisms, whodunit_leads FROM seed_trays WHERE slug='programmers-hat-system-schema'").fetchone()
+conn.close()
+msg = f"=== HAT LIVE CODE SKIM & SCHEMA ===\n{r[0]}\n\nRULES: {r[1]}\n\nSCHEMA: {r[2]}\n\nLIVE CODE MAP (/opt/hat/app):\n{skim_codebase()}\n\nFLOW & NEXT: {r[3]}\n=== END HANDOFF ==="
+print(msg)
+for cmd in (["xclip", "-selection", "clipboard"], ["xsel", "-b"]):
+    try:
+        subprocess.run(cmd, input=msg.encode(), check=True, stderr=subprocess.DEVNULL)
+        print("\n[LIVE CODE SKIM COPIED TO CLIPBOARD]")
+        break
+    except Exception:
+        pass

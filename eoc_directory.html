@@ -33,6 +33,16 @@
 </style>
 <link rel='stylesheet' href='/wan0_theme.css'></head>
 <body>
+<nav class='wan0-top-nav' style='display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#142026;border:1px solid #2b414d;border-radius:8px;margin:8px 0;'>
+<a href='/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Home</a>
+<a href='/wan0-offline-studio.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Live Console</a>
+<a href='/radio_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Radio HAT</a>
+<a href='/pmrrg/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>EOC HAT</a>
+<a href='/web_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Web HAT</a>
+<a href='/maven_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Maven &amp; Tech</a><a href='http://localhost:8090' target='_blank' onclick="event.preventDefault();var u='http://'+location.hostname+':8090';fetch(u,{mode:'no-cors'}).then(()=>window.open(u,'_blank')).catch(()=>alert('DVR (:8090) is currently stopped — start /opt/AgentDVR/Agent or configure your LOREX/ONVIF DVR first.'));" style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#38bdf8;border:1px solid #38bdf8;text-decoration:none;font-weight:700;'>🎥 DVR</a>
+<a href='/console.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Matrix</a>
+</nav>
+
 <header>
   <div class="tag">REGIONAL RESPONSE MATRIX // NORTH ISLAND &amp; MOUNT WADDINGTON</div>
   <h1>WAN0.FYI // Regional EOC &amp; Hub Directory</h1>
@@ -44,7 +54,7 @@
 </header>
 <main>
   <div class="card">
-    <h2>Active North Island Subdomain Hubs</h2>
+    <h2>Active Regional Subdomain Hubs</h2>
     <table>
       <thead>
         <tr>
@@ -59,7 +69,7 @@
         <!-- COPY ANY <tr> BLOCK BELOW TO ADD A NEW TOWN OR EOC MEMBER -->
         <tr>
           <td><a class="hub-link" href="https://wan0.fyi">wan0.fyi/pmrrg</a><br><span style="color:var(--muted);font-size:12px;">PMRRG Training &amp; Relay</span></td>
-          <td>Port McNeill Regional Resource Group<br><span style="color:var(--muted);font-size:12px;">HAT 65% Intake &amp; Seed Bank Hub</span></td>
+          <td>Local Community Regional Resource Group<br><span style="color:var(--muted);font-size:12px;">HAT 65% Intake &amp; Seed Bank Hub</span></td>
           <td>FRS CH 09 (0.5W) Mine Rd<br>FRS CH 02 (2.0W) Bowl / VHF 16</td>
           <td>ID: <strong>PMRRG-01</strong><br>Tel: <em>(Add local desk #)</em></td>
           <td><span class="status">UP &amp; ON</span></td>
@@ -101,8 +111,8 @@
 </main>
 <footer>WAN0.FYI • Regional EOC &amp; HAT Directory • Unceded Kwakwaka'wakw Territory</footer>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
-<script src="wan0_voice.js"></script>
-<script src="wan0_hub.js"></script>
+<script src="/speak_select.js"></script>
+<script src="/speak_select.js"></script>
 
 </body>
 </html>

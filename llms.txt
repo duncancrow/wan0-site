@@ -1,0 +1,26 @@
+# wan0.fyi — Off-Grid Emergency Radio, Edge Operations Console (EOC) & HAT Project
+> Kid-safe, public, zero-login, open-source offline workstation: multi-band RTL-SDR scanner (FRS/GMRS/Marine VHF/APRS), offline Whisper STT, 5-language Piper TTS (EN/FR/RU/DE/PL), 60 customizable SQLite Seed Trays, and local LLM studio. Fork, mod, and remix freely.
+
+## Complete Public Manuals, Schemas & Technical Library
+- [wee grace Open Edition ISO (8.9 GB) & Cross-Platform Portable ZIP Downloads](https://wan0.fyi/thanks.html)
+- [Interactive Edge Operations Console & 60 Seed Trays Tour](https://wan0.fyi/showcase.html)
+- [All-In-One Offline AI Studio & Local Library Builder](https://wan0.fyi/wan0-offline-studio.html)
+- [DEC302026 Release Notes, 51-Channel CHIRP CSV & Copper J-Pole Antenna Specs](https://wan0.fyi/release.html)
+- [Multi-Band RTL-SDR Architecture (462 MHz FRS, 467 MHz GMRS, Marine VHF, APRS)](https://wan0.fyi/sdr_docs.html)
+- [Hardware & Offline SQLite / Whisper / Piper TTS System Specifications](https://wan0.fyi/tech_spec.html)
+- [HAT Project Field Operator & Open-Source Modding Guide](https://wan0.fyi/hat_operator_guide.html)
+- [WAN0 System Manual, Architecture & Community Resilience Proposal](https://wan0.fyi/WAN0_SYSTEM_MANUAL_AND_PROPOSAL.md)
+- [Open SQLite Database Schema & PRAGMA Safe-Upgrade Specification](https://wan0.fyi/SCHEMA.md)
+- [WAN0 / HAT Project Open-Source README & Builder Toolkit](https://wan0.fyi/README.md)
+- [30-Minute Offline Workstation & Live USB Quickstart](https://wan0.fyi/QUICKSTART_INSTALL.txt)
+- [Edge Operations Console (EOC) Directory & Regional Frequency Plan](https://wan0.fyi/eoc_directory.html)
+- [Open Treat Box — Unauthenticated Public Demo & Seed Tray Explorer](https://wan0.fyi/OPEN_TREAT_BOX.html)
+- [HAT Business Ethics, Civic Framing & Binary Honesty Reference](https://wan0.fyi/ethics_hat.html)
+- [Manual 1: Off-Grid Radio & Emergency Communications Field Manual](https://wan0.fyi/manuals/radio_prepper.html)
+- [Manual 2: Edge Operations Console (EOC) & Incident Radio Logging Playbook](https://wan0.fyi/manuals/eoc_playbook.html)
+- [Manual 3: College, Trade Craft & Coding HAT Builder Guide](https://wan0.fyi/manuals/college_coding_hat.html)
+- [Manual 4: Legal Beagle & Civic Accountability Manual](https://wan0.fyi/manuals/legal_beagle.html)
+- [Manual 5: Life, Health & Deep-Time Resilience Rigor Manual](https://wan0.fyi/manuals/life_health_bonus.html)
+- [Manual 6: Business & Independent Deal Intel Guide](https://wan0.fyi/manuals/business_intel.html)
+- [Manual 7: Sovereign Lifetime Personal Assistant & Voice Manual](https://wan0.fyi/manuals/personal_assistant.html)
+- [Governance & Adhesion Monograph — Plain-Language Reference](https://wan0.fyi/manuals/governance_monograph.html)

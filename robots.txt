@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://wan0.fyi/sitemap.xml

@@ -68,6 +68,16 @@ footer { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.5
 </style>
 <link rel='stylesheet' href='/wan0_theme.css'></head>
 <body>
+<nav class='wan0-top-nav' style='display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#142026;border:1px solid #2b414d;border-radius:8px;margin:8px 0;'>
+<a href='/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Home</a>
+<a href='/wan0-offline-studio.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Live Console</a>
+<a href='/radio_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Radio HAT</a>
+<a href='/pmrrg/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>EOC HAT</a>
+<a href='/web_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Web HAT</a>
+<a href='/maven_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Maven &amp; Tech</a><a href='http://localhost:8090' target='_blank' onclick="event.preventDefault();var u='http://'+location.hostname+':8090';fetch(u,{mode:'no-cors'}).then(()=>window.open(u,'_blank')).catch(()=>alert('DVR (:8090) is currently stopped — start /opt/AgentDVR/Agent or configure your LOREX/ONVIF DVR first.'));" style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#38bdf8;border:1px solid #38bdf8;text-decoration:none;font-weight:700;'>🎥 DVR</a>
+<a href='/console.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Matrix</a>
+</nav>
+
 <div class="wrap">
   <header>
     <a class="brand" href="index.html">
@@ -95,7 +105,7 @@ footer { border-top: 1px solid var(--border); padding-top: 1rem; margin-top: 1.5
 
   <section class="hero">
     <h1>Peer-Level Feynman Training in Public Procurement &amp; Fiduciary Ethics</h1>
-    <p>Built for experienced practitioners, auditors, and community mentors—not introductory guesswork. Master the exact statutory mechanics of BC Bid tendering, fiduciary duties, and high-consequence hazard triage, then teach them back in plain English so rigorous accountability propagates across North Island communities.</p>
+    <p>Built for experienced practitioners, auditors, and community mentors—not introductory guesswork. Master the exact statutory mechanics of BC Bid tendering, fiduciary duties, and high-consequence hazard triage, then teach them back in plain English so rigorous accountability propagates across Regional communities.</p>
   </section>
 
   <div id="hazard-banner" class="alert-banner">
@@ -177,7 +187,7 @@ State clearly that this is statutory education, not formal legal representation.
     code: "HAT-ETHICS // 03",
     title: "High-Consequence Hazard Triage & Escalation",
     summary: "Filters out routine low-damage wildlife noise (everyday bears) while triggering immediate glowing alerts, email dispatches, and FRS/VHF broadcasts for dangerous predators (cougars).",
-    seed: `Operate as the North Island Hazard Triage & Escalation Desk under the Human Assisted Training (HAT) framework. Enforce strict signal-to-noise discipline so community alerts retain immediate credibility.
+    seed: `Operate as the Regional Hazard Triage & Escalation Desk under the Human Assisted Training (HAT) framework. Enforce strict signal-to-noise discipline so community alerts retain immediate credibility.
 
 TIERED ESCALATION RULES:
 1. Below-the-Radar Logging (Routine Noise): Everyday black bear sightings with no aggressive behaviour or property breach are logged quietly in the local database without triggering pop-up alarms or public FRS broadcasts—preventing alert fatigue.
@@ -223,9 +233,9 @@ function copySeed(idx) {
 
 function triggerCougar() {
   const now = new Date().toLocaleTimeString("en-CA", { timeZone: "America/Vancouver", hour12: false }) + " PT";
-  const msg = `[${now}] CONFIRMED COUGAR SIGHTING — Port McNeill upland trail / residential corridor. High-consequence predator alert: bring children and pets indoors immediately, avoid wooded shortcuts, and report tracks or sightings to BC Conservation RAPP (1-877-952-7277) and FRS Ch. 1.`;
+  const msg = `[${now}] CONFIRMED COUGAR SIGHTING — Local Community upland trail / residential corridor. High-consequence predator alert: bring children and pets indoors immediately, avoid wooded shortcuts, and report tracks or sightings to BC Conservation RAPP (1-877-952-7277) and FRS Ch. 1.`;
   document.getElementById("hazard-body").textContent = msg;
-  const subj = encodeURIComponent("URGENT PMRRG ALERT: Cougar Sighting in Port McNeill (" + now + ")");
+  const subj = encodeURIComponent("URGENT PMRRG ALERT: Cougar Sighting in Local Community (" + now + ")");
   const body = encodeURIComponent(msg + "
 
 -- Sent via HAT Hazard Triage Desk (wan0.fyi)");
@@ -289,8 +299,8 @@ function toggleTheme() {
 renderTrays();
 </script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
-<script src="wan0_voice.js"></script>
-<script src="wan0_hub.js"></script>
+<script src="/speak_select.js"></script>
+<script src="/speak_select.js"></script>
 
 </body>
 </html>

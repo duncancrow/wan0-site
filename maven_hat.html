@@ -26,25 +26,31 @@ header{display:flex;justify-content:space-between;align-items:center;border-bott
 </style>
 <link rel='stylesheet' href='/wan0_theme.css'></head>
 <body>
+<nav class='wan0-top-nav' style='display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#142026;border:1px solid #2b414d;border-radius:8px;margin:8px 0;'>
+<a href='/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Home</a>
+<a href='/wan0-offline-studio.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Live Console</a>
+<a href='/radio_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Radio HAT</a>
+<a href='/pmrrg/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>EOC HAT</a>
+<a href='/web_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Web HAT</a>
+<a href='/maven_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Maven &amp; Tech</a><a href='http://localhost:8090' target='_blank' onclick="event.preventDefault();var u='http://'+location.hostname+':8090';fetch(u,{mode:'no-cors'}).then(()=>window.open(u,'_blank')).catch(()=>alert('DVR (:8090) is currently stopped — start /opt/AgentDVR/Agent or configure your LOREX/ONVIF DVR first.'));" style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#38bdf8;border:1px solid #38bdf8;text-decoration:none;font-weight:700;'>🎥 DVR</a>
+<a href='/matrix.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Matrix</a>
+</nav>
+
 <div class="wrap">
-  <header>
-    <div><strong>MAVEN HEALTH &amp; CRAFT HAT</strong> // First-Principles Physiology &amp; Boreal Rigor</div>
-    <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="btn" href="index.html">&larr; wan0.fyi Home</a>
-      <a class="btn btn-accent" href="/matrix">Seed Tray Matrix</a>
-      <a class="btn" href="pmrrg/index.html">PMRRG Field Index</a>
-      <a class="btn" href="https://wan0.fyi">PMRRG Ops Node</a>
-      <button class="btn" onclick="toggleTheme()">Dark / Light</button>
-    </div>
-  </header>
+  
+  <section class="card">
+    <h2 style="margin-top:0;">Enthusiast Subsections: Tech HAT &amp; Coding HAT</h2>
+    <p><strong>Tech HAT (Radio &amp; Hardware):</strong> RTL-SDR array tuning, 12 AWG copper J-pole builds, and CHIRP programming &rarr; <a class="btn" href="sdr_docs.html">SDR HAT Docs</a> <a class="btn" href="radio_hat.html">Radio &amp; RF HAT</a></p>
+    <p style="margin-bottom:0;"><strong>Coding HAT (System Schema &amp; AI Continuity):</strong> Inspect live Python routes via <code>hat-handoff</code>, read the directory schema, and safely modify <code>hat_server.py</code> without context rot &rarr; <a class="btn btn-accent" href="/matrix#programmers-hat-system-schema">Coding HAT Seed Tray</a></p>
+  </section>
   <section class="card" data-tray="maven-tension" data-title="Threshold Tension &amp; Isometric Mechanotransduction">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
       <h2 style="margin:0;">1. Threshold Tension vs. The Sedentary Cascade</h2>
-      <span class="tag">Seed Tray: MAVEN-01</span>
+      
     </div>
     <p>Low-tension daily movement noise does not signal DNA to preserve lean tissue or bone density past age 70. Brief, high-tension isometric squeezes (such as wall sits and 10-second maximal holds) generate piezoelectric bone charges and counter the sedentary drop in Growth Hormone and intracellular Glutathione.</p>
     <div class="actions">
-      <button class="btn btn-accent" onclick="feedTray(this)">+ Feed Seed Tray</button>
+      <button class="btn btn-accent" onclick="startMavenConvo(this)">Start Convo on This Brief</button><button class="btn" onclick="feedTray(this)">+ Save to Matrix</button>
       <button class="btn" onclick="copySeed(this)">&#128203; Copy &le;2000-Char Seed</button>
       <a class="btn" href="index.html?view=guides">Related: Off-Grid Readiness Guides</a>
       <a class="btn" href="pmrrg/index.html">Explore 37 Field Trays &rarr;</a>
@@ -54,11 +60,11 @@ header{display:flex;justify-content:space-between;align-items:center;border-bott
   <section class="card" data-tray="maven-redox" data-title="Redox &amp; Mitochondrial Fuel Switching">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
       <h2 style="margin:0;">2. Metabolic Flexibility Without Starvation Stress</h2>
-      <span class="tag">Seed Tray: MAVEN-02</span>
+      
     </div>
     <p>Prolonged fasting mobilizes stored inflammatory cytokines and free iron while starving cells of cysteine, glycine, and glutamine needed to synthesize Glutathione (GSH). Pairing undenatured cold-processed whey isolate (native cystine + lactoferrin) with selenium, B2/B3 cofactors, and brief whole-body vibration pulses supports mitochondrial fuel switching without oxidative stress.</p>
     <div class="actions">
-      <button class="btn btn-accent" onclick="feedTray(this)">+ Feed Seed Tray</button>
+      <button class="btn btn-accent" onclick="startMavenConvo(this)">Start Convo on This Brief</button><button class="btn" onclick="feedTray(this)">+ Save to Matrix</button>
       <button class="btn" onclick="copySeed(this)">&#128203; Copy &le;2000-Char Seed</button>
       <a class="btn" href="index.html?view=emergency">Related: 72-Hour Cold-Weather Rations</a>
       <a class="btn" href="/matrix">Open Matrix Tray View &rarr;</a>
@@ -68,13 +74,13 @@ header{display:flex;justify-content:space-between;align-items:center;border-bott
   <section class="card" data-tray="maven-boreal" data-title="Northern Boreal Resin &amp; Pyrolysis Craft">
     <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
       <h2 style="margin:0;">3. Northern Boreal Respiratory &amp; Pyrolysis Craft</h2>
-      <span class="tag">Seed Tray: MAVEN-03</span>
+      
     </div>
     <p>Controlled traditional use of boreal conifer resins, birch polypore, and <em>Artemisia</em> species released volatile antimicrobial terpenes and phenols that reduced airborne pathogen loads in enclosed winter dwellings—distinct from modern industrial diesel particulates.</p>
     <div class="actions">
-      <button class="btn btn-accent" onclick="feedTray(this)">+ Feed Seed Tray</button>
+      <button class="btn btn-accent" onclick="startMavenConvo(this)">Start Convo on This Brief</button><button class="btn" onclick="feedTray(this)">+ Save to Matrix</button>
       <button class="btn" onclick="copySeed(this)">&#128203; Copy &le;2000-Char Seed</button>
-      <a class="btn" href="index.html?view=local">Related: North Island Shelter &amp; Air</a>
+      <a class="btn" href="index.html?view=local">Related: Regional Shelter &amp; Air</a>
       <a class="btn" href="pmrrg/index.html">Boreal Field Notes &rarr;</a>
     </div>
   </section>
@@ -82,11 +88,43 @@ header{display:flex;justify-content:space-between;align-items:center;border-bott
 <div id="toast"></div>
 <script>
 const SEEDS = {
-  "maven-tension": "SYSTEM SEED [MAVEN-01 // THRESHOLD TENSION]: Analyze brief high-tension isometric loading (10s maximal holds, wall sits) vs low-tension movement noise on mechanotransduction, piezoelectric bone signaling, GH release, and intracellular GSH preservation in older adults. Keep reasoning mechanistic, concise, and grounded in primary physiology.",
-  "maven-redox": "SYSTEM SEED [MAVEN-02 // REDOX & FUEL SWITCHING]: Examine glutathione (GSH) precursor demand (cysteine, glycine, glutamine), undenatured whey cystine/lactoferrin, selenium/B2/B3 cofactors, and brief mechanical vibration vs prolonged fasting iron/cytokine mobilization. Keep analysis mechanistic and first-principles.",
-  "maven-boreal": "SYSTEM SEED [MAVEN-03 // BOREAL PYROLYSIS & TERPENES]: Compare volatile antimicrobial terpenes and phenols from controlled boreal conifer resins, birch polypore (Fomitopsis betulina), and Artemisia species in enclosed winter shelters against modern fossil-fuel particulates. Ground in ethnobotany and atmospheric chemistry."
+  "maven-tension": "Analyze brief high-tension isometric loading (10s maximal holds, wall sits) vs low-tension movement noise on mechanotransduction, piezoelectric bone signaling, GH release, and intracellular GSH preservation in older adults. Keep reasoning mechanistic, concise, and grounded in primary physiology.",
+  "maven-redox": "Examine glutathione (GSH) precursor demand (cysteine, glycine, glutamine), undenatured whey cystine/lactoferrin, selenium/B2/B3 cofactors, and brief mechanical vibration vs prolonged fasting iron/cytokine mobilization. Keep analysis mechanistic and first-principles.",
+  "maven-grease": "Examine Protohealth Mavens, Ancient North Eurasian smudging rigor, phase-locking, herbalism, nutrition, and Feynman tenacity methods along the coastal grease trail. Keep analysis mechanistic and first-principles.",
+  "maven-boreal": "Compare volatile antimicrobial terpenes and phenols from controlled boreal conifer resins, birch polypore (Fomitopsis betulina), and Artemisia species in enclosed winter shelters against modern fossil-fuel particulates. Ground in ethnobotany and atmospheric chemistry."
 };
 
+
+function startMavenConvo(btn){
+  const card = btn.closest(".card"), key = card.dataset.tray, title = card.dataset.title;
+  let box = card.querySelector(".m-convo");
+  if(!box){
+    box = document.createElement("div"); box.className = "m-convo";
+    box.style.cssText = "margin-top:12px;padding:12px;background:#0f171c;border:1px solid #14b8a6;border-radius:8px;";
+    box.innerHTML = `<div class="m-tk" style="font-family:monospace;font-size:.82em;color:#fde68a;margin-bottom:6px;"></div>
+      <div class="m-log" style="white-space:pre-wrap;max-height:240px;overflow-y:auto;margin-bottom:8px;font-size:.93em;"></div>
+      <div style="display:flex;gap:6px;"><input class="m-in" type="text" placeholder="Ask a follow-up grounded in HDD vault & brief..." style="flex:1;padding:7px;background:#162127;color:#fff;border:1px solid #35505c;border-radius:5px;" onkeydown="if(event.key==='Enter')askMaven(this.closest('.card'))"><button class="btn btn-accent" style="margin:0;" onclick="askMaven(this.closest('.card'))">Send</button></div>`;
+    card.appendChild(box);
+  }
+  box.style.display = "block";
+  box.querySelector(".m-in").value = "Walk me through the core mechanism and practical takeaways in: " + title;
+  askMaven(card);
+}
+async function askMaven(card){
+  const key = card.dataset.tray, inp = card.querySelector(".m-in"), log = card.querySelector(".m-log"), tk = card.querySelector(".m-tk");
+  const q = inp.value.trim(); if(!q) return; inp.value = "";
+  log.innerHTML += `\n\n<b>YOU:</b> ${q}\n<i>[Searching HDD Vault & Ally...]</i>`; log.scrollTop = log.scrollHeight;
+  try {
+    const r = await fetch("/ask", {method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({tray_id:1, question:(SEEDS[key]||"") + "\n\nUser Question: " + q})});
+    if(!r.ok) throw 0; const d = await r.json();
+    tk.textContent = "[HDD VAULT + AI ACTIVE] Grounded in local SQLite/Vault";
+    log.innerHTML = log.innerHTML.replace("<i>[Searching HDD Vault & Ally...]</i>", "<b>ALLY:</b> " + d.reply);
+  } catch(e) {
+    tk.textContent = "[OFFLINE BRIEF MODE] Static web mirror — 0 API tokens spent";
+    log.innerHTML = log.innerHTML.replace("<i>[Searching HDD Vault & Ally...]</i>", "<b>BRIEF SUMMARY:</b> " + (SEEDS[key] || card.querySelector("p").innerText));
+  }
+  log.scrollTop = log.scrollHeight;
+}
 function showToast(msg){
   const t = document.getElementById("toast");
   t.textContent = msg;
@@ -124,7 +162,7 @@ function toggleTheme(){
   document.documentElement.setAttribute("data-theme", next);
   localStorage.setItem("wan0_theme", next);
 }
-document.documentElement.setAttribute("data-theme", localStorage.getItem("wan0_theme") || "light");
+document.documentElement.setAttribute("data-theme", localStorage.getItem("wan0_theme") || "dark");
 </script>
 <script>if("serviceWorker"in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});</script>
 <script src="wan0_voice.js"></script>

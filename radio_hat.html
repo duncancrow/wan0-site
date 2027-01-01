@@ -25,9 +25,19 @@ th{background:var(--surface-alt);}
 </style>
 <link rel='stylesheet' href='/wan0_theme.css'></head>
 <body>
+<nav class='wan0-top-nav' style='display:flex;flex-wrap:wrap;gap:6px;padding:8px;background:#142026;border:1px solid #2b414d;border-radius:8px;margin:8px 0;'>
+<a href='/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Home</a>
+<a href='/wan0-offline-studio.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Live Console</a>
+<a href='/radio_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Radio HAT</a>
+<a href='/pmrrg/index.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>EOC HAT</a>
+<a href='/web_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Web HAT</a>
+<a href='/maven_hat.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Maven &amp; Tech</a><a href='http://localhost:8090' target='_blank' onclick="event.preventDefault();var u='http://'+location.hostname+':8090';fetch(u,{mode:'no-cors'}).then(()=>window.open(u,'_blank')).catch(()=>alert('DVR (:8090) is currently stopped — start /opt/AgentDVR/Agent or configure your LOREX/ONVIF DVR first.'));" style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#38bdf8;border:1px solid #38bdf8;text-decoration:none;font-weight:700;'>🎥 DVR</a>
+<a href='/console.html' style='padding:5px 10px;border-radius:6px;background:#1e3038;color:#e6f2f5;border:1px solid #35505c;text-decoration:none;font-weight:700;'>Matrix</a>
+</nav>
+
 <div class="wrap">
   <header>
-    <div><strong>RADIO &amp; HARDWARE HAT</strong> // Off-Grid RF &amp; North Island Channel Matrix</div>
+    <div><strong>RADIO &amp; HARDWARE HAT</strong> // Off-Grid RF &amp; Regional Channel Matrix</div>
     <div style="display:flex;gap:10px;">
       <a class="btn" href="index.html">&larr; wan0.fyi Home</a>
       <a class="btn" href="pmrrg/index.html">PMRRG Ops Node</a>
@@ -71,7 +81,7 @@ th{background:var(--surface-alt);}
 </div>
 
   <section class="card">
-    <h2>North Island Emergency &amp; Working Frequency Table</h2>
+    <h2>Regional Emergency &amp; Working Frequency Table</h2>
 <p><strong>Channel Discipline (FRS Ch 1&ndash;14 Only):</strong> Operate exclusively on <code>FRS01&ndash;FRS14</code> (25 kHz spacing). Avoid interstitial <code>FRS15&ndash;FRS22</code> (&plusmn;12.5 kHz) so wide FM bubble-pack radios never bleed across adjacent channels or misreport channel numbers in RECALL-CLIPS.</p>
     <p>Keep VHF Channel 16 (156.800 MHz) strictly clear for distress and initial hailing. Unplug unused handheld microphones so stuck keys never jam the distress frequency.</p>
     <table>
@@ -81,7 +91,7 @@ th{background:var(--surface-alt);}
         <tr><td>FRS 2–7</td><td>LOCAL-2..7</td><td>462.5875–462.7125</td><td>Neighbourhood &amp; Upland Muster Check-In Channels</td></tr>
         <tr><td>MAR 16</td><td>DISTRESS</td><td>156.8000</td><td>Maritime Distress, Safety &amp; Calling Only (Listen Only)</td></tr>
         <tr><td>MAR 06</td><td>SAFETY</td><td>156.3000</td><td>Inter-Ship Safety, Floatplane &amp; Water Taxi Coordination</td></tr>
-        <tr><td>MAR 66A</td><td>HARBOUR</td><td>156.3250</td><td>Port McNeill Harbour &amp; Marina Operations</td></tr>
+        <tr><td>MAR 66A</td><td>HARBOUR</td><td>156.3250</td><td>Local Harbour &amp; Marina Operations</td></tr>
         <tr><td>MAR 68</td><td>WORK-68</td><td>156.4250</td><td>Non-Commercial Marine Working Channel</td></tr>
       </tbody>
     </table>

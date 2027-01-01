@@ -1,4 +1,4 @@
-<!DOCTYPE html><html lang="en-CA"><head><meta charset="UTF-8">
+<!DOCTYPE html><html lang="en-CA" data-theme="dark"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>wan0.fyi // Subpage Tour</title>
 <style>
@@ -26,17 +26,17 @@ iframe{width:100%;height:74vh;border:0;display:block;background:#fff;}
     <a class="btn" style="background:#4e6963;" href="/">Home</a>
   </div>
 </div>
-<div class="frame-box"><iframe id="viewer" src="/console"></iframe></div>
+<div class="frame-box"><iframe id="viewer" src="/wan0-offline-studio.html"></iframe></div>
 <div class="dots" id="dots"></div>
 </div><script>
 const S=[
-  {t:"PMRRG Live Console",u:"/pmrrg/index.html",d:"960px Bounded Seed Tray Matrix & Tactical Radio Desk"},
+  {t:"Offline Live Studio",u:"/wan0-offline-studio.html",d:"960px Bounded Seed Tray Matrix & Tactical Radio Desk"},
   {t:"SDR HAT Docs & Tuner",u:"/sdr_docs.html",d:"RTL-SDR Blog V3 Spreadsheet Parameters, Q&A & Reset to Stock"},
-  {t:"Radio & Recall Guide",u:"/radio_hat.html",d:"Local-Time Synced RF Captures & Whisper Transcripts"},
-  {t:"Radio & RF HAT",u:"/radio_hat.html",d:"North Island CHIRP Tables, FRS Guide & 12 AWG J-Pole Plans"},
+  {t:"Interactive Field Sandbox",u:"/demo/index.html",d:"Local-Time Synced RF Captures & Whisper Transcripts"},
+  {t:"Radio & RF HAT",u:"/radio_hat.html",d:"Regional CHIRP Tables, FRS Guide & 12 AWG J-Pole Plans"},
   {t:"PMRRG Ops Node",u:"/pmrrg/index.html",d:"Emergency Checklists, Muster Routing & Civic Records"},
   {t:"Web HAT",u:"/web_hat.html",d:"Offline Research, Local Briefs & Procurement Index"},
-  {t:"Maven HAT",u:"/maven_hat.html",d:"Field Science, Coastal Hydrology & Northern Craft"},
+  {t:"Maven HAT (Tech & Code)",u:"/maven_hat.html",d:"Enthusiast Track: Radio Tech, System Schema, Coding Labs & Practical Craft"},
   {t:"7 Operator Manuals",u:"/manuals/eoc_playbook.html",d:"Field Playbooks & Sovereign Comms SOPs"},
   {t:"Legal Beagle",u:"/ethics_hat.html",d:"Governance, Privacy & Civilian RF Compliance"},
   {t:"Offline Studio",u:"/wan0-offline-studio.html",d:"Cross-Platform Library Builder & AI Support Demo"}
@@ -48,4 +48,4 @@ function togglePlay(){if(tm){clearInterval(tm);tm=null;document.getElementById("
 const db=document.getElementById("dots");S.forEach((s,k)=>{const b=document.createElement("button");b.className="dot";b.textContent=s.t;b.onclick=()=>show(k);db.appendChild(b);});
 document.addEventListener("keydown",e=>{if(e.key==="ArrowRight")step(1);if(e.key==="ArrowLeft")step(-1);});
 show(0);togglePlay();
-</script><script src="wan0_voice.js"></script></body></html>
+</script><script src="/speak_select.js"></script></body></html>

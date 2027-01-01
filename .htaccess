@@ -1,0 +1,6 @@
+RewriteEngine On
+RewriteRule ^matrix/?$ /matrix.html [L]
+RewriteRule ^console/?$ /console.html [L]
+RewriteRule ^live-console/?$ /wan0-offline-studio.html [L]
+RewriteRule ^console(\.html)?$ /matrix.html [R=301,L]
+RewriteRule ^matrix$ /matrix.html [L]

@@ -30,9 +30,7 @@ select,input,textarea{color:#e6f0f8;border:1px solid #233342;border-radius:8px;}
 .tip-bar{background:#102230;border:1px solid #3a5a78;border-left:4px solid #ffdc00;border-radius:8px;
 padding:8px 12px;margin-bottom:14px;font-size:13.5px;color:#ffdc00;}
 [data-tip]{position:relative;}
-[data-tip]:hover::after{content:attr(data-tip);position:absolute;left:0;bottom:110%;background:#0f171e;
-color:#ffdc00;border:1px solid #ffdc00;padding:7px 10px;border-radius:8px;font-size:12.5px;
-width:260px;white-space:normal;z-index:99;box-shadow:0 6px 18px rgba(0,0,0,.65);}
+
 
 #floatTip{position:fixed;display:none;max-width:300px;background:#0f171e;color:#ffdc00;
 border:2px solid #ffdc00;border-radius:10px;padding:10px 13px;font-size:13px;line-height:1.45;
@@ -54,7 +52,7 @@ box-shadow:0 10px 28px rgba(0,0,0,.75);z-index:9999;pointer-events:none;}
 <div class="grid"><div><div class="box" id="step1">
 <h2>1. Seed Tray Dropdown &amp; Moving Response</h2>
 <label>Select Training Seed Tray:</label>
-<select id="traySel" data-tip="Select any curated North Island Seed Tray to ground answers in verified local SOPs." onchange="loadTray()"></select>
+<select id="traySel" data-tip="Select any curated Regional Seed Tray to ground answers in verified local SOPs." onchange="loadTray()"></select>
 <div id="trayExplain" class="explain"></div>
 <button class="go" onclick="runAnimatedSample()" data-tip="Streams a 3-stage grounded field brief and speaks the final action aloud.">Run Animated Field Demo</button>
 <button onclick="speakOut()" data-tip="Reads the current response box aloud using Piper TTS locally or Web Speech online.">Speak Response</button>
@@ -99,9 +97,14 @@ function runAnimatedSample(){const t=TRAYS[sel.value]||TRAYS[0]||{};
 const p=(t.guidance_text||"Verify channel spacing.").split("\n").filter(Boolean);
 streamLines(["[1/3] Locking Tray: "+(t.title||"SOP"),"[2/3] Filtering off-topic noise...",
 "[3/3] BRIEF: "+p.slice(0,2).join(" ")]);}
-function runCustomAsk(){const t=TRAYS[sel.value]||TRAYS[0]||{};
-const q=document.getElementById("qInput").value.trim()||"Primary field action?";
-streamLines(["[1/3] Tray: "+(t.title||"SOP"),"[2/3] Q: "+q,"[3/3] Ready offline."]);}
+function runCustomAsk(){
+  const t=TRAYS[sel.value]||TRAYS[0]||{};
+  const q=document.getElementById("qInput").value.trim()||"Primary field action?";
+  const full=(t.title+" "+t.guidance_text).split(/\n+/).filter(Boolean);
+  const qw=q.toLowerCase().split(/\W+/).filter(w=>w.length>2);
+  const hit=full.find(l=>qw.some(w=>l.toLowerCase().includes(w)))||full[1]||full[0]||"Verify channel and check in.";
+  streamLines(["[1/3] Tray: "+(t.title||"SOP"),"[2/3] Q: "+q,"[3/3] "+hit.slice(0,260)]);
+}
 function speakOut(){speak(document.getElementById("askOut").textContent);}
 const CLIPS=[{ch:"CH08",ts:"21:14",msg:"Port McNeill mobile: clean 25 kHz spacing.",s:false},
 {ch:"CH04",ts:"14:57",msg:"2W test [CH18/19/05 sideband noise collapsed].",s:true}];
